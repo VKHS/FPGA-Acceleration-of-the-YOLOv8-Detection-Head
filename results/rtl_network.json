@@ -1,0 +1,576 @@
+{
+ "layers": [
+  {
+   "name": "model.0",
+   "part": "backbone",
+   "macs": 44236800,
+   "clocks": 718185,
+   "model": 718185,
+   "words": 204800,
+   "errors": 0
+  },
+  {
+   "name": "model.1",
+   "part": "backbone",
+   "macs": 117964800,
+   "clocks": 488235,
+   "model": 488235,
+   "words": 102400,
+   "errors": 0
+  },
+  {
+   "name": "model.2.cv1",
+   "part": "backbone",
+   "macs": 26214400,
+   "clocks": 205707,
+   "model": 205707,
+   "words": 102400,
+   "errors": 0
+  },
+  {
+   "name": "model.2.m.0.cv1",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 206011,
+   "model": 206011,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.2.m.0.cv2",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 206011,
+   "model": 206011,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.2.cv2",
+   "part": "backbone",
+   "macs": 39321600,
+   "clocks": 205709,
+   "model": 205709,
+   "words": 102400,
+   "errors": 0
+  },
+  {
+   "name": "model.3",
+   "part": "backbone",
+   "macs": 117964800,
+   "clocks": 432399,
+   "model": 432399,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.4.cv1",
+   "part": "backbone",
+   "macs": 26214400,
+   "clocks": 103631,
+   "model": 103631,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.4.m.0.cv1",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 206895,
+   "model": 206895,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.4.m.0.cv2",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 206895,
+   "model": 206895,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.4.m.1.cv1",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 206895,
+   "model": 206895,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.4.m.1.cv2",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 206895,
+   "model": 206895,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.4.cv2",
+   "part": "backbone",
+   "macs": 52428800,
+   "clocks": 206615,
+   "model": 206615,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.5",
+   "part": "backbone",
+   "macs": 117964800,
+   "clocks": 424983,
+   "model": 424983,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.6.cv1",
+   "part": "backbone",
+   "macs": 26214400,
+   "clocks": 105431,
+   "model": 105431,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.6.m.0.cv1",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.6.m.0.cv2",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.6.m.1.cv1",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.6.m.1.cv2",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.6.cv2",
+   "part": "backbone",
+   "macs": 52428800,
+   "clocks": 210151,
+   "model": 210151,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.7",
+   "part": "backbone",
+   "macs": 117964800,
+   "clocks": 449175,
+   "model": 449175,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.8.cv1",
+   "part": "backbone",
+   "macs": 26214400,
+   "clocks": 112487,
+   "model": 112487,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.8.m.0.cv1",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 224295,
+   "model": 224295,
+   "words": 6400,
+   "errors": 0
+  },
+  {
+   "name": "model.8.m.0.cv2",
+   "part": "backbone",
+   "macs": 58982400,
+   "clocks": 224295,
+   "model": 224295,
+   "words": 6400,
+   "errors": 0
+  },
+  {
+   "name": "model.8.cv2",
+   "part": "backbone",
+   "macs": 39321600,
+   "clocks": 168311,
+   "model": 168311,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.9.cv1",
+   "part": "backbone",
+   "macs": 13107200,
+   "clocks": 56551,
+   "model": 56551,
+   "words": 6400,
+   "errors": 0
+  },
+  {
+   "name": "model.9.cv2",
+   "part": "backbone",
+   "macs": 52428800,
+   "clocks": 224135,
+   "model": 224135,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.12.cv1",
+   "part": "neck",
+   "macs": 78643200,
+   "clocks": 314871,
+   "model": 314871,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.12.m.0.cv1",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.12.m.0.cv2",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.12.cv2",
+   "part": "neck",
+   "macs": 39321600,
+   "clocks": 157791,
+   "model": 157791,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.15.cv1",
+   "part": "neck",
+   "macs": 78643200,
+   "clocks": 309599,
+   "model": 309599,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.15.m.0.cv1",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 206895,
+   "model": 206895,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.15.m.0.cv2",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 206895,
+   "model": 206895,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.15.cv2",
+   "part": "neck",
+   "macs": 39321600,
+   "clocks": 206611,
+   "model": 206611,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.16",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 215511,
+   "model": 215511,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.18.cv1",
+   "part": "neck",
+   "macs": 39321600,
+   "clocks": 157791,
+   "model": 157791,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.18.m.0.cv1",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.18.m.0.cv2",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.18.cv2",
+   "part": "neck",
+   "macs": 39321600,
+   "clocks": 157791,
+   "model": 157791,
+   "words": 25600,
+   "errors": 0
+  },
+  {
+   "name": "model.19",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 225815,
+   "model": 225815,
+   "words": 6400,
+   "errors": 0
+  },
+  {
+   "name": "model.21.cv1",
+   "part": "neck",
+   "macs": 39321600,
+   "clocks": 168311,
+   "model": 168311,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.21.m.0.cv1",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 224295,
+   "model": 224295,
+   "words": 6400,
+   "errors": 0
+  },
+  {
+   "name": "model.21.m.0.cv2",
+   "part": "neck",
+   "macs": 58982400,
+   "clocks": 224295,
+   "model": 224295,
+   "words": 6400,
+   "errors": 0
+  },
+  {
+   "name": "model.21.cv2",
+   "part": "neck",
+   "macs": 39321600,
+   "clocks": 168311,
+   "model": 168311,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.0.0",
+   "part": "head",
+   "macs": 235929600,
+   "clocks": 825111,
+   "model": 825111,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.0.1",
+   "part": "head",
+   "macs": 235929600,
+   "clocks": 825111,
+   "model": 825111,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.0.2",
+   "part": "head",
+   "macs": 26214400,
+   "clocks": 103119,
+   "model": 103119,
+   "words": 51200,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.1.0",
+   "part": "head",
+   "macs": 117964800,
+   "clocks": 420135,
+   "model": 420135,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.1.1",
+   "part": "head",
+   "macs": 58982400,
+   "clocks": 210391,
+   "model": 210391,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.1.2",
+   "part": "head",
+   "macs": 6553600,
+   "clocks": 26319,
+   "model": 26319,
+   "words": 12800,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.2.0",
+   "part": "head",
+   "macs": 58982400,
+   "clocks": 224583,
+   "model": 224583,
+   "words": 3200,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.2.1",
+   "part": "head",
+   "macs": 14745600,
+   "clocks": 56631,
+   "model": 56631,
+   "words": 3200,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv2.2.2",
+   "part": "head",
+   "macs": 1638400,
+   "clocks": 7119,
+   "model": 7119,
+   "words": 3200,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.0.0",
+   "part": "head",
+   "macs": 294912000,
+   "clocks": 1031079,
+   "model": 1031079,
+   "words": 64000,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.0.1",
+   "part": "head",
+   "macs": 368640000,
+   "clocks": 1288683,
+   "model": 1288683,
+   "words": 64000,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.0.2",
+   "part": "head",
+   "macs": 40960000,
+   "clocks": 257601,
+   "model": 257601,
+   "words": 64000,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.1.0",
+   "part": "head",
+   "macs": 147456000,
+   "clocks": 524855,
+   "model": 524855,
+   "words": 16000,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.1.1",
+   "part": "head",
+   "macs": 92160000,
+   "clocks": 328283,
+   "model": 328283,
+   "words": 16000,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.1.2",
+   "part": "head",
+   "macs": 10240000,
+   "clocks": 65601,
+   "model": 65601,
+   "words": 16000,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.2.0",
+   "part": "head",
+   "macs": 73728000,
+   "clocks": 280407,
+   "model": 280407,
+   "words": 4000,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.2.1",
+   "part": "head",
+   "macs": 23040000,
+   "clocks": 88083,
+   "model": 88083,
+   "words": 4000,
+   "errors": 0
+  },
+  {
+   "name": "model.22.cv3.2.2",
+   "part": "head",
+   "macs": 2560000,
+   "clocks": 17601,
+   "model": 17601,
+   "words": 4000,
+   "errors": 0
+  }
+ ],
+ "total": {
+  "backbone": 6641461,
+  "neck": 3786346,
+  "head": 6580712
+ }
+}

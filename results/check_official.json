@@ -1,0 +1,10 @@
+{
+ "images": 8,
+ "torch": "2.16.0+cu132",
+ "ultralytics": "8.4.247",
+ "largest_difference": {
+  "features": 2.6226043701171875e-05,
+  "box_px": 0.002227783203125,
+  "score": 3.919005393981934e-06
+ }
+}

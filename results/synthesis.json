@@ -1,0 +1,209 @@
+{
+ "device": {
+  "LUT": 53200,
+  "FF": 106400,
+  "DSP": 220,
+  "BRAM36": 140
+ },
+ "blocks": {
+  "y8_dsp_pair": {
+   "LUT": 0,
+   "lut_logic": 0,
+   "lut_memory": 0,
+   "FF": 16,
+   "CARRY4": 0,
+   "DSP": 2,
+   "BRAM36": 0.0
+  },
+  "y8_mac_array": {
+   "LUT": 2738,
+   "lut_logic": 2738,
+   "lut_memory": 0,
+   "FF": 2296,
+   "CARRY4": 770,
+   "DSP": 144,
+   "BRAM36": 0.0
+  },
+  "y8_linebuf": {
+   "LUT": 1171,
+   "lut_logic": 1160,
+   "lut_memory": 11,
+   "FF": 1977,
+   "CARRY4": 1,
+   "DSP": 0,
+   "BRAM36": 12.0
+  },
+  "y8_weights": {
+   "LUT": 46,
+   "lut_logic": 36,
+   "lut_memory": 10,
+   "FF": 4729,
+   "CARRY4": 0,
+   "DSP": 0,
+   "BRAM36": 64.0
+  },
+  "y8_requant": {
+   "LUT": 211,
+   "lut_logic": 209,
+   "lut_memory": 2,
+   "FF": 107,
+   "CARRY4": 9,
+   "DSP": 1,
+   "BRAM36": 0.5
+  },
+  "y8_class_filter": {
+   "LUT": 81,
+   "lut_logic": 67,
+   "lut_memory": 14,
+   "FF": 72,
+   "CARRY4": 9,
+   "DSP": 0,
+   "BRAM36": 1.0
+  },
+  "y8_marks": {
+   "LUT": 1256,
+   "lut_logic": 616,
+   "lut_memory": 640,
+   "FF": 358,
+   "CARRY4": 14,
+   "DSP": 0,
+   "BRAM36": 0.0
+  },
+  "y8_box_decoder": {
+   "LUT": 1191,
+   "lut_logic": 1180,
+   "lut_memory": 11,
+   "FF": 1099,
+   "CARRY4": 117,
+   "DSP": 0,
+   "BRAM36": 0.0
+  },
+  "y8_fifo": {
+   "LUT": 103,
+   "lut_logic": 15,
+   "lut_memory": 88,
+   "FF": 25,
+   "CARRY4": 6,
+   "DSP": 0,
+   "BRAM36": 0.0
+  }
+ },
+ "core": {
+  "no4": {
+   "params": {
+    "NO": 4
+   },
+   "LUT": 9139,
+   "lut_logic": 8095,
+   "lut_memory": 1044,
+   "FF": 12420,
+   "CARRY4": 680,
+   "DSP": 148,
+   "BRAM36": 79.0
+  },
+  "no4_w512": {
+   "params": {
+    "NO": 4,
+    "WAW": 9
+   },
+   "LUT": 9148,
+   "lut_logic": 8105,
+   "lut_memory": 1043,
+   "FF": 12288,
+   "CARRY4": 680,
+   "DSP": 148,
+   "BRAM36": 47.0
+  },
+  "no2": {
+   "params": {
+    "NO": 2,
+    "DECODE": 0
+   },
+   "LUT": 4362,
+   "lut_logic": 4122,
+   "lut_memory": 240,
+   "FF": 6938,
+   "CARRY4": 316,
+   "DSP": 74,
+   "BRAM36": 45.0
+  },
+  "no4_plain": {
+   "params": {
+    "NO": 4,
+    "DECODE": 0
+   },
+   "LUT": 6426,
+   "lut_logic": 6054,
+   "lut_memory": 372,
+   "FF": 10858,
+   "CARRY4": 528,
+   "DSP": 148,
+   "BRAM36": 78.0
+  },
+  "no8": {
+   "params": {
+    "NO": 8,
+    "DECODE": 0
+   },
+   "LUT": 10582,
+   "lut_logic": 9946,
+   "lut_memory": 636,
+   "FF": 18699,
+   "CARRY4": 952,
+   "DSP": 296,
+   "BRAM36": 144.0
+  }
+ },
+ "lut_mac": {
+  "3": {
+   "LUT": 3324,
+   "lut_logic": 3324,
+   "lut_memory": 0,
+   "FF": 1983,
+   "CARRY4": 473,
+   "DSP": 0,
+   "BRAM36": 0.0,
+   "lut_per_mac": 46.166666666666664
+  },
+  "4": {
+   "LUT": 5139,
+   "lut_logic": 5139,
+   "lut_memory": 0,
+   "FF": 2151,
+   "CARRY4": 511,
+   "DSP": 0,
+   "BRAM36": 0.0,
+   "lut_per_mac": 71.375
+  },
+  "5": {
+   "LUT": 5397,
+   "lut_logic": 5397,
+   "lut_memory": 0,
+   "FF": 2319,
+   "CARRY4": 589,
+   "DSP": 0,
+   "BRAM36": 0.0,
+   "lut_per_mac": 74.95833333333333
+  },
+  "6": {
+   "LUT": 7107,
+   "lut_logic": 7107,
+   "lut_memory": 0,
+   "FF": 2487,
+   "CARRY4": 595,
+   "DSP": 0,
+   "BRAM36": 0.0,
+   "lut_per_mac": 98.70833333333333
+  },
+  "8": {
+   "LUT": 10410,
+   "lut_logic": 10410,
+   "lut_memory": 0,
+   "FF": 2823,
+   "CARRY4": 651,
+   "DSP": 0,
+   "BRAM36": 0.0,
+   "lut_per_mac": 144.58333333333334
+  }
+ }
+}

@@ -1,0 +1,4944 @@
+[
+ {
+  "image": "000000000009.jpg",
+  "mode": "gated",
+  "memory": "ideal",
+  "candidates": 29,
+  "ok": true,
+  "clocks": 4011015,
+  "words": 169135,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257729,
+    "run": 256011,
+    "load": 1522,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65734,
+    "run": 64011,
+    "load": 1522,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 35891,
+    "run": 26029,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 72,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 7087,
+    "run": 1833,
+    "load": 5188,
+    "words_in": 5002,
+    "words_out": 8,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 2334,
+    "run": 1624,
+    "load": 644,
+    "words_in": 650,
+    "words_out": 3,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17869,
+    "run": 16011,
+    "load": 1522,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 72114,
+    "run": 53036,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 768,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 9328,
+    "run": 4074,
+    "load": 5188,
+    "words_in": 5698,
+    "words_out": 224,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1539,
+    "run": 829,
+    "load": 644,
+    "words_in": 866,
+    "words_out": 57,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000009.jpg",
+  "mode": "gated",
+  "memory": "stutter",
+  "candidates": 29,
+  "ok": true,
+  "clocks": 4074706,
+  "words": 169135,
+  "layers": [
+   {
+    "clocks": 1034216,
+    "run": 1025062,
+    "load": 9088,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292584,
+    "run": 1281312,
+    "load": 11206,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258716,
+    "run": 256165,
+    "load": 2355,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 530459,
+    "run": 513058,
+    "load": 17335,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 332076,
+    "run": 320757,
+    "load": 11253,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66658,
+    "run": 64166,
+    "load": 2291,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 50579,
+    "run": 36592,
+    "load": 13921,
+    "words_in": 35138,
+    "words_out": 72,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 9387,
+    "run": 1864,
+    "load": 7457,
+    "words_in": 5002,
+    "words_out": 8,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 2746,
+    "run": 1624,
+    "load": 1056,
+    "words_in": 650,
+    "words_out": 3,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 291112,
+    "run": 257183,
+    "load": 33863,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91752,
+    "run": 80474,
+    "load": 11212,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18808,
+    "run": 16163,
+    "load": 2309,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 81921,
+    "run": 54743,
+    "load": 27112,
+    "words_in": 31554,
+    "words_out": 768,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 11685,
+    "run": 4180,
+    "load": 7439,
+    "words_in": 5698,
+    "words_out": 224,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 2007,
+    "run": 891,
+    "load": 1050,
+    "words_in": 866,
+    "words_out": 57,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000009.jpg",
+  "mode": "dense",
+  "memory": "ideal",
+  "candidates": 29,
+  "ok": true,
+  "clocks": 6580712,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257601,
+    "run": 256011,
+    "load": 1524,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103119,
+    "run": 102409,
+    "load": 644,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65601,
+    "run": 64011,
+    "load": 1524,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 420135,
+    "run": 410273,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 210391,
+    "run": 205137,
+    "load": 5188,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26319,
+    "run": 25609,
+    "load": 644,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17601,
+    "run": 16011,
+    "load": 1524,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 224583,
+    "run": 205505,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 56631,
+    "run": 51377,
+    "load": 5188,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7119,
+    "run": 6409,
+    "load": 644,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000009.jpg",
+  "mode": "dense",
+  "memory": "stutter",
+  "candidates": 29,
+  "ok": true,
+  "clocks": 6639714,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1034216,
+    "run": 1025062,
+    "load": 9088,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292584,
+    "run": 1281312,
+    "load": 11206,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258588,
+    "run": 256165,
+    "load": 2357,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 827811,
+    "run": 820286,
+    "load": 7459,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 827734,
+    "run": 820265,
+    "load": 7403,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103697,
+    "run": 102559,
+    "load": 1072,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530483,
+    "run": 513123,
+    "load": 17294,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 332049,
+    "run": 320762,
+    "load": 11221,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66562,
+    "run": 64163,
+    "load": 2333,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 424842,
+    "run": 410708,
+    "load": 14068,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 213023,
+    "run": 205433,
+    "load": 7524,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26903,
+    "run": 25758,
+    "load": 1079,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 291018,
+    "run": 257144,
+    "load": 33808,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91731,
+    "run": 80479,
+    "load": 11186,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18591,
+    "run": 16164,
+    "load": 2361,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 233182,
+    "run": 205956,
+    "load": 27160,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 59018,
+    "run": 51603,
+    "load": 7349,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7682,
+    "run": 6564,
+    "load": 1052,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000025.jpg",
+  "mode": "gated",
+  "memory": "ideal",
+  "candidates": 10,
+  "ok": true,
+  "clocks": 3933222,
+  "words": 168328,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257729,
+    "run": 256011,
+    "load": 1522,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65729,
+    "run": 64011,
+    "load": 1522,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17779,
+    "run": 16011,
+    "load": 1522,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 42295,
+    "run": 23217,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 224,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 7031,
+    "run": 1777,
+    "load": 5188,
+    "words_in": 5154,
+    "words_out": 80,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1269,
+    "run": 559,
+    "load": 644,
+    "words_in": 722,
+    "words_out": 21,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000025.jpg",
+  "mode": "gated",
+  "memory": "stutter",
+  "candidates": 10,
+  "ok": true,
+  "clocks": 3981109,
+  "words": 168328,
+  "layers": [
+   {
+    "clocks": 1034232,
+    "run": 1025120,
+    "load": 9046,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292561,
+    "run": 1281306,
+    "load": 11189,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258664,
+    "run": 256167,
+    "load": 2301,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 530485,
+    "run": 513108,
+    "load": 17311,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 331997,
+    "run": 320759,
+    "load": 11172,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66685,
+    "run": 64162,
+    "load": 2327,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 290736,
+    "run": 257180,
+    "load": 33490,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91746,
+    "run": 80471,
+    "load": 11209,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18715,
+    "run": 16164,
+    "load": 2305,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 54290,
+    "run": 27138,
+    "load": 27086,
+    "words_in": 31554,
+    "words_out": 224,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 9307,
+    "run": 1819,
+    "load": 7422,
+    "words_in": 5154,
+    "words_out": 80,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1691,
+    "run": 562,
+    "load": 1063,
+    "words_in": 722,
+    "words_out": 21,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000025.jpg",
+  "mode": "dense",
+  "memory": "ideal",
+  "candidates": 10,
+  "ok": true,
+  "clocks": 6580712,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257601,
+    "run": 256011,
+    "load": 1524,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103119,
+    "run": 102409,
+    "load": 644,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65601,
+    "run": 64011,
+    "load": 1524,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 420135,
+    "run": 410273,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 210391,
+    "run": 205137,
+    "load": 5188,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26319,
+    "run": 25609,
+    "load": 644,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17601,
+    "run": 16011,
+    "load": 1524,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 224583,
+    "run": 205505,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 56631,
+    "run": 51377,
+    "load": 5188,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7119,
+    "run": 6409,
+    "load": 644,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000025.jpg",
+  "mode": "dense",
+  "memory": "stutter",
+  "candidates": 10,
+  "ok": true,
+  "clocks": 6639484,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1034232,
+    "run": 1025120,
+    "load": 9046,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292561,
+    "run": 1281306,
+    "load": 11189,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258538,
+    "run": 256167,
+    "load": 2305,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 827824,
+    "run": 820307,
+    "load": 7451,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 827702,
+    "run": 820258,
+    "load": 7378,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103739,
+    "run": 102566,
+    "load": 1107,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530545,
+    "run": 513098,
+    "load": 17381,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 332107,
+    "run": 320783,
+    "load": 11258,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66579,
+    "run": 64167,
+    "load": 2346,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 424717,
+    "run": 410724,
+    "load": 13927,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 212968,
+    "run": 205429,
+    "load": 7473,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26898,
+    "run": 25761,
+    "load": 1071,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 290775,
+    "run": 257146,
+    "load": 33563,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91653,
+    "run": 80445,
+    "load": 11142,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18564,
+    "run": 16163,
+    "load": 2335,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 233363,
+    "run": 205990,
+    "load": 27307,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 59035,
+    "run": 51586,
+    "load": 7383,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7684,
+    "run": 6562,
+    "load": 1056,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000030.jpg",
+  "mode": "gated",
+  "memory": "ideal",
+  "candidates": 13,
+  "ok": true,
+  "clocks": 3937375,
+  "words": 168438,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257729,
+    "run": 256011,
+    "load": 1522,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65729,
+    "run": 64011,
+    "load": 1522,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17794,
+    "run": 16011,
+    "load": 1522,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 46010,
+    "run": 26932,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 304,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 7409,
+    "run": 2155,
+    "load": 5188,
+    "words_in": 5234,
+    "words_out": 104,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1314,
+    "run": 604,
+    "load": 644,
+    "words_in": 746,
+    "words_out": 27,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000030.jpg",
+  "mode": "gated",
+  "memory": "stutter",
+  "candidates": 13,
+  "ok": true,
+  "clocks": 3985287,
+  "words": 168438,
+  "layers": [
+   {
+    "clocks": 1034279,
+    "run": 1025084,
+    "load": 9129,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292522,
+    "run": 1281323,
+    "load": 11133,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258718,
+    "run": 256165,
+    "load": 2357,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 530470,
+    "run": 513136,
+    "load": 17268,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 331990,
+    "run": 320736,
+    "load": 11188,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66675,
+    "run": 64162,
+    "load": 2317,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 291202,
+    "run": 257138,
+    "load": 33998,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91694,
+    "run": 80482,
+    "load": 11146,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18805,
+    "run": 16163,
+    "load": 2381,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 57467,
+    "run": 30267,
+    "load": 27134,
+    "words_in": 31554,
+    "words_out": 304,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 9708,
+    "run": 2204,
+    "load": 7438,
+    "words_in": 5234,
+    "words_out": 104,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1757,
+    "run": 607,
+    "load": 1084,
+    "words_in": 746,
+    "words_out": 27,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000030.jpg",
+  "mode": "dense",
+  "memory": "ideal",
+  "candidates": 13,
+  "ok": true,
+  "clocks": 6580712,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257601,
+    "run": 256011,
+    "load": 1524,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103119,
+    "run": 102409,
+    "load": 644,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65601,
+    "run": 64011,
+    "load": 1524,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 420135,
+    "run": 410273,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 210391,
+    "run": 205137,
+    "load": 5188,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26319,
+    "run": 25609,
+    "load": 644,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17601,
+    "run": 16011,
+    "load": 1524,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 224583,
+    "run": 205505,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 56631,
+    "run": 51377,
+    "load": 5188,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7119,
+    "run": 6409,
+    "load": 644,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000030.jpg",
+  "mode": "dense",
+  "memory": "stutter",
+  "candidates": 13,
+  "ok": true,
+  "clocks": 6639942,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1034279,
+    "run": 1025084,
+    "load": 9129,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292522,
+    "run": 1281323,
+    "load": 11133,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258590,
+    "run": 256165,
+    "load": 2359,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 827724,
+    "run": 820257,
+    "load": 7401,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 827798,
+    "run": 820264,
+    "load": 7468,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103685,
+    "run": 102563,
+    "load": 1056,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530648,
+    "run": 513102,
+    "load": 17480,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 331987,
+    "run": 320753,
+    "load": 11168,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66582,
+    "run": 64161,
+    "load": 2355,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 424854,
+    "run": 410698,
+    "load": 14090,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 212993,
+    "run": 205456,
+    "load": 7471,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26880,
+    "run": 25760,
+    "load": 1054,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 291119,
+    "run": 257165,
+    "load": 33888,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91733,
+    "run": 80484,
+    "load": 11183,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18576,
+    "run": 16169,
+    "load": 2341,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 233118,
+    "run": 205980,
+    "load": 27072,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 59132,
+    "run": 51616,
+    "load": 7450,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7722,
+    "run": 6565,
+    "load": 1091,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000034.jpg",
+  "mode": "gated",
+  "memory": "ideal",
+  "candidates": 10,
+  "ok": true,
+  "clocks": 3933005,
+  "words": 168328,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257729,
+    "run": 256011,
+    "load": 1522,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65729,
+    "run": 64011,
+    "load": 1522,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17779,
+    "run": 16011,
+    "load": 1522,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 42078,
+    "run": 23000,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 224,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 7031,
+    "run": 1777,
+    "load": 5188,
+    "words_in": 5154,
+    "words_out": 80,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1269,
+    "run": 559,
+    "load": 644,
+    "words_in": 722,
+    "words_out": 21,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000034.jpg",
+  "mode": "gated",
+  "memory": "stutter",
+  "candidates": 10,
+  "ok": true,
+  "clocks": 3981569,
+  "words": 168328,
+  "layers": [
+   {
+    "clocks": 1034326,
+    "run": 1025067,
+    "load": 9193,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292670,
+    "run": 1281325,
+    "load": 11279,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258713,
+    "run": 256166,
+    "load": 2351,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 530528,
+    "run": 513091,
+    "load": 17371,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 332075,
+    "run": 320742,
+    "load": 11267,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66660,
+    "run": 64161,
+    "load": 2303,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 291070,
+    "run": 257190,
+    "load": 33814,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91620,
+    "run": 80449,
+    "load": 11105,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18699,
+    "run": 16163,
+    "load": 2290,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 54112,
+    "run": 26760,
+    "load": 27286,
+    "words_in": 31554,
+    "words_out": 224,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 9398,
+    "run": 1833,
+    "load": 7499,
+    "words_in": 5154,
+    "words_out": 80,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1698,
+    "run": 567,
+    "load": 1065,
+    "words_in": 722,
+    "words_out": 21,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000034.jpg",
+  "mode": "dense",
+  "memory": "ideal",
+  "candidates": 10,
+  "ok": true,
+  "clocks": 6580712,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257601,
+    "run": 256011,
+    "load": 1524,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103119,
+    "run": 102409,
+    "load": 644,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65601,
+    "run": 64011,
+    "load": 1524,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 420135,
+    "run": 410273,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 210391,
+    "run": 205137,
+    "load": 5188,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26319,
+    "run": 25609,
+    "load": 644,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17601,
+    "run": 16011,
+    "load": 1524,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 224583,
+    "run": 205505,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 56631,
+    "run": 51377,
+    "load": 5188,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7119,
+    "run": 6409,
+    "load": 644,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000034.jpg",
+  "mode": "dense",
+  "memory": "stutter",
+  "candidates": 10,
+  "ok": true,
+  "clocks": 6639773,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1034326,
+    "run": 1025067,
+    "load": 9193,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292670,
+    "run": 1281325,
+    "load": 11279,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258585,
+    "run": 256166,
+    "load": 2353,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 827863,
+    "run": 820283,
+    "load": 7514,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 827786,
+    "run": 820274,
+    "load": 7446,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103699,
+    "run": 102561,
+    "load": 1072,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530589,
+    "run": 513127,
+    "load": 17396,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 331994,
+    "run": 320741,
+    "load": 11187,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66522,
+    "run": 64163,
+    "load": 2293,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 424788,
+    "run": 410713,
+    "load": 14009,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 212908,
+    "run": 205411,
+    "load": 7431,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26891,
+    "run": 25758,
+    "load": 1067,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 290945,
+    "run": 257172,
+    "load": 33707,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91614,
+    "run": 80468,
+    "load": 11080,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18557,
+    "run": 16164,
+    "load": 2327,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 233251,
+    "run": 205944,
+    "load": 27241,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 59094,
+    "run": 51611,
+    "load": 7417,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7691,
+    "run": 6560,
+    "load": 1065,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000036.jpg",
+  "mode": "gated",
+  "memory": "ideal",
+  "candidates": 17,
+  "ok": true,
+  "clocks": 3943159,
+  "words": 168598,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257729,
+    "run": 256011,
+    "load": 1522,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65729,
+    "run": 64011,
+    "load": 1522,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17814,
+    "run": 16011,
+    "load": 1522,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 51164,
+    "run": 32086,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 424,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 7959,
+    "run": 2705,
+    "load": 5188,
+    "words_in": 5354,
+    "words_out": 136,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1374,
+    "run": 664,
+    "load": 644,
+    "words_in": 778,
+    "words_out": 35,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000036.jpg",
+  "mode": "gated",
+  "memory": "stutter",
+  "candidates": 17,
+  "ok": true,
+  "clocks": 3990514,
+  "words": 168598,
+  "layers": [
+   {
+    "clocks": 1034353,
+    "run": 1025115,
+    "load": 9172,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292666,
+    "run": 1281317,
+    "load": 11283,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258750,
+    "run": 256163,
+    "load": 2391,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 530570,
+    "run": 513085,
+    "load": 17419,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 332089,
+    "run": 320788,
+    "load": 11235,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66729,
+    "run": 64163,
+    "load": 2370,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 290994,
+    "run": 257168,
+    "load": 33760,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91896,
+    "run": 80483,
+    "load": 11347,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18776,
+    "run": 16166,
+    "load": 2329,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 61458,
+    "run": 34320,
+    "load": 27072,
+    "words_in": 31554,
+    "words_out": 424,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 10342,
+    "run": 2827,
+    "load": 7449,
+    "words_in": 5354,
+    "words_out": 136,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1891,
+    "run": 708,
+    "load": 1117,
+    "words_in": 778,
+    "words_out": 35,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000036.jpg",
+  "mode": "dense",
+  "memory": "ideal",
+  "candidates": 17,
+  "ok": true,
+  "clocks": 6580712,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257601,
+    "run": 256011,
+    "load": 1524,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103119,
+    "run": 102409,
+    "load": 644,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65601,
+    "run": 64011,
+    "load": 1524,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 420135,
+    "run": 410273,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 210391,
+    "run": 205137,
+    "load": 5188,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26319,
+    "run": 25609,
+    "load": 644,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17601,
+    "run": 16011,
+    "load": 1524,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 224583,
+    "run": 205505,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 56631,
+    "run": 51377,
+    "load": 5188,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7119,
+    "run": 6409,
+    "load": 644,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000036.jpg",
+  "mode": "dense",
+  "memory": "stutter",
+  "candidates": 17,
+  "ok": true,
+  "clocks": 6640063,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1034353,
+    "run": 1025115,
+    "load": 9172,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292666,
+    "run": 1281317,
+    "load": 11283,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258622,
+    "run": 256163,
+    "load": 2393,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 827766,
+    "run": 820311,
+    "load": 7389,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 827879,
+    "run": 820296,
+    "load": 7517,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103726,
+    "run": 102558,
+    "load": 1102,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530487,
+    "run": 513114,
+    "load": 17307,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 331898,
+    "run": 320728,
+    "load": 11104,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66502,
+    "run": 64163,
+    "load": 2273,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 424869,
+    "run": 410729,
+    "load": 14074,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 212912,
+    "run": 205420,
+    "load": 7426,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26921,
+    "run": 25762,
+    "load": 1093,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 290952,
+    "run": 257146,
+    "load": 33740,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91779,
+    "run": 80452,
+    "load": 11261,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18562,
+    "run": 16165,
+    "load": 2331,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 233321,
+    "run": 205981,
+    "load": 27274,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 59134,
+    "run": 51606,
+    "load": 7462,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7714,
+    "run": 6568,
+    "load": 1080,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000042.jpg",
+  "mode": "gated",
+  "memory": "ideal",
+  "candidates": 11,
+  "ok": true,
+  "clocks": 3939810,
+  "words": 168474,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257729,
+    "run": 256011,
+    "load": 1522,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65729,
+    "run": 64011,
+    "load": 1522,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17784,
+    "run": 16011,
+    "load": 1522,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 48648,
+    "run": 29570,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 360,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 7246,
+    "run": 1992,
+    "load": 5188,
+    "words_in": 5290,
+    "words_out": 88,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1284,
+    "run": 574,
+    "load": 644,
+    "words_in": 730,
+    "words_out": 23,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000042.jpg",
+  "mode": "gated",
+  "memory": "stutter",
+  "candidates": 11,
+  "ok": true,
+  "clocks": 3987554,
+  "words": 168474,
+  "layers": [
+   {
+    "clocks": 1034322,
+    "run": 1025071,
+    "load": 9185,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292541,
+    "run": 1281325,
+    "load": 11150,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258702,
+    "run": 256163,
+    "load": 2343,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 530435,
+    "run": 513095,
+    "load": 17274,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 332041,
+    "run": 320758,
+    "load": 11217,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66641,
+    "run": 64165,
+    "load": 2280,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 291281,
+    "run": 257140,
+    "load": 34075,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91736,
+    "run": 80463,
+    "load": 11207,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18754,
+    "run": 16161,
+    "load": 2342,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 59764,
+    "run": 32467,
+    "load": 27231,
+    "words_in": 31554,
+    "words_out": 360,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 9586,
+    "run": 2070,
+    "load": 7450,
+    "words_in": 5290,
+    "words_out": 88,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1751,
+    "run": 576,
+    "load": 1109,
+    "words_in": 730,
+    "words_out": 23,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000042.jpg",
+  "mode": "dense",
+  "memory": "ideal",
+  "candidates": 11,
+  "ok": true,
+  "clocks": 6580712,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257601,
+    "run": 256011,
+    "load": 1524,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103119,
+    "run": 102409,
+    "load": 644,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65601,
+    "run": 64011,
+    "load": 1524,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 420135,
+    "run": 410273,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 210391,
+    "run": 205137,
+    "load": 5188,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26319,
+    "run": 25609,
+    "load": 644,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17601,
+    "run": 16011,
+    "load": 1524,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 224583,
+    "run": 205505,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 56631,
+    "run": 51377,
+    "load": 5188,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7119,
+    "run": 6409,
+    "load": 644,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000042.jpg",
+  "mode": "dense",
+  "memory": "stutter",
+  "candidates": 11,
+  "ok": true,
+  "clocks": 6639961,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1034322,
+    "run": 1025071,
+    "load": 9185,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292541,
+    "run": 1281325,
+    "load": 11150,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258575,
+    "run": 256163,
+    "load": 2346,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 827881,
+    "run": 820279,
+    "load": 7536,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 827765,
+    "run": 820288,
+    "load": 7411,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103697,
+    "run": 102560,
+    "load": 1071,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530601,
+    "run": 513127,
+    "load": 17408,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 332026,
+    "run": 320774,
+    "load": 11186,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66615,
+    "run": 64162,
+    "load": 2387,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 424686,
+    "run": 410695,
+    "load": 13925,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 212913,
+    "run": 205408,
+    "load": 7439,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26899,
+    "run": 25760,
+    "load": 1073,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 290956,
+    "run": 257132,
+    "load": 33758,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91758,
+    "run": 80473,
+    "load": 11219,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18556,
+    "run": 16162,
+    "load": 2328,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 233272,
+    "run": 205957,
+    "load": 27249,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 59195,
+    "run": 51609,
+    "load": 7520,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7703,
+    "run": 6561,
+    "load": 1076,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000049.jpg",
+  "mode": "gated",
+  "memory": "ideal",
+  "candidates": 39,
+  "ok": true,
+  "clocks": 4077875,
+  "words": 169628,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257789,
+    "run": 256011,
+    "load": 1522,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 59020,
+    "run": 53766,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 432,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 13394,
+    "run": 8140,
+    "load": 5188,
+    "words_in": 5362,
+    "words_out": 96,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 7299,
+    "run": 6589,
+    "load": 644,
+    "words_in": 738,
+    "words_out": 25,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65794,
+    "run": 64011,
+    "load": 1522,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 42128,
+    "run": 32266,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 392,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 8686,
+    "run": 3432,
+    "load": 5188,
+    "words_in": 5322,
+    "words_out": 104,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 2514,
+    "run": 1804,
+    "load": 644,
+    "words_in": 746,
+    "words_out": 27,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17799,
+    "run": 16011,
+    "load": 1522,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 53180,
+    "run": 34102,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 408,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 7553,
+    "run": 2299,
+    "load": 5188,
+    "words_in": 5338,
+    "words_out": 112,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1329,
+    "run": 619,
+    "load": 644,
+    "words_in": 754,
+    "words_out": 29,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000049.jpg",
+  "mode": "gated",
+  "memory": "stutter",
+  "candidates": 39,
+  "ok": true,
+  "clocks": 4166743,
+  "words": 169628,
+  "layers": [
+   {
+    "clocks": 1034352,
+    "run": 1025110,
+    "load": 9176,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292552,
+    "run": 1281308,
+    "load": 11178,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258756,
+    "run": 256163,
+    "load": 2337,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 81599,
+    "run": 74033,
+    "load": 7500,
+    "words_in": 56130,
+    "words_out": 432,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 15688,
+    "run": 8210,
+    "load": 7412,
+    "words_in": 5362,
+    "words_out": 96,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 7740,
+    "run": 6592,
+    "load": 1082,
+    "words_in": 738,
+    "words_out": 25,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530705,
+    "run": 513091,
+    "load": 17548,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 331912,
+    "run": 320749,
+    "load": 11097,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66716,
+    "run": 64165,
+    "load": 2290,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 54820,
+    "run": 40815,
+    "load": 13939,
+    "words_in": 35138,
+    "words_out": 392,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 10982,
+    "run": 3532,
+    "load": 7384,
+    "words_in": 5322,
+    "words_out": 104,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 2952,
+    "run": 1810,
+    "load": 1076,
+    "words_in": 746,
+    "words_out": 27,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 290998,
+    "run": 257145,
+    "load": 33787,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91712,
+    "run": 80464,
+    "load": 11182,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18713,
+    "run": 16166,
+    "load": 2281,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 64832,
+    "run": 37710,
+    "load": 27056,
+    "words_in": 31554,
+    "words_out": 408,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 9917,
+    "run": 2341,
+    "load": 7510,
+    "words_in": 5338,
+    "words_out": 112,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1797,
+    "run": 621,
+    "load": 1110,
+    "words_in": 754,
+    "words_out": 29,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000049.jpg",
+  "mode": "dense",
+  "memory": "ideal",
+  "candidates": 39,
+  "ok": true,
+  "clocks": 6580712,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257601,
+    "run": 256011,
+    "load": 1524,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103119,
+    "run": 102409,
+    "load": 644,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65601,
+    "run": 64011,
+    "load": 1524,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 420135,
+    "run": 410273,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 210391,
+    "run": 205137,
+    "load": 5188,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26319,
+    "run": 25609,
+    "load": 644,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17601,
+    "run": 16011,
+    "load": 1524,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 224583,
+    "run": 205505,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 56631,
+    "run": 51377,
+    "load": 5188,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7119,
+    "run": 6409,
+    "load": 644,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000049.jpg",
+  "mode": "dense",
+  "memory": "stutter",
+  "candidates": 39,
+  "ok": true,
+  "clocks": 6639366,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1034352,
+    "run": 1025110,
+    "load": 9176,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292552,
+    "run": 1281308,
+    "load": 11178,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258568,
+    "run": 256163,
+    "load": 2339,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 827836,
+    "run": 820269,
+    "load": 7501,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 827812,
+    "run": 820265,
+    "load": 7481,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103688,
+    "run": 102564,
+    "load": 1058,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530544,
+    "run": 513102,
+    "load": 17376,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 331840,
+    "run": 320743,
+    "load": 11031,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66486,
+    "run": 64165,
+    "load": 2255,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 424809,
+    "run": 410711,
+    "load": 14032,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 212915,
+    "run": 205439,
+    "load": 7410,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26898,
+    "run": 25760,
+    "load": 1072,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 290789,
+    "run": 257173,
+    "load": 33550,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91676,
+    "run": 80471,
+    "load": 11139,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18512,
+    "run": 16163,
+    "load": 2283,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 233195,
+    "run": 205964,
+    "load": 27165,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 59202,
+    "run": 51616,
+    "load": 7520,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7692,
+    "run": 6563,
+    "load": 1063,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000061.jpg",
+  "mode": "gated",
+  "memory": "ideal",
+  "candidates": 9,
+  "ok": true,
+  "clocks": 4050238,
+  "words": 168456,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257739,
+    "run": 256011,
+    "load": 1522,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 56455,
+    "run": 51201,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 96,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 12054,
+    "run": 6800,
+    "load": 5188,
+    "words_in": 5026,
+    "words_out": 16,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 7149,
+    "run": 6439,
+    "load": 644,
+    "words_in": 658,
+    "words_out": 5,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65744,
+    "run": 64011,
+    "load": 1522,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 36521,
+    "run": 26659,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 120,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 7355,
+    "run": 2101,
+    "load": 5188,
+    "words_in": 5050,
+    "words_out": 24,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 2364,
+    "run": 1654,
+    "load": 644,
+    "words_in": 666,
+    "words_out": 7,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17749,
+    "run": 16011,
+    "load": 1522,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 38270,
+    "run": 19192,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 144,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 6269,
+    "run": 1015,
+    "load": 5188,
+    "words_in": 5074,
+    "words_out": 32,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1179,
+    "run": 469,
+    "load": 644,
+    "words_in": 674,
+    "words_out": 9,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000061.jpg",
+  "mode": "gated",
+  "memory": "stutter",
+  "candidates": 9,
+  "ok": true,
+  "clocks": 4143243,
+  "words": 168456,
+  "layers": [
+   {
+    "clocks": 1034211,
+    "run": 1025061,
+    "load": 9084,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292582,
+    "run": 1281276,
+    "load": 11240,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258678,
+    "run": 256162,
+    "load": 2310,
+    "words_in": 65522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 80608,
+    "run": 73168,
+    "load": 7374,
+    "words_in": 56130,
+    "words_out": 96,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 14317,
+    "run": 6823,
+    "load": 7428,
+    "words_in": 5026,
+    "words_out": 16,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 7565,
+    "run": 6441,
+    "load": 1058,
+    "words_in": 658,
+    "words_out": 5,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530496,
+    "run": 513091,
+    "load": 17339,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 331993,
+    "run": 320757,
+    "load": 11170,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66677,
+    "run": 64166,
+    "load": 2300,
+    "words_in": 17522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 50954,
+    "run": 36805,
+    "load": 14083,
+    "words_in": 35138,
+    "words_out": 120,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 9599,
+    "run": 2148,
+    "load": 7385,
+    "words_in": 5050,
+    "words_out": 24,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 2794,
+    "run": 1656,
+    "load": 1072,
+    "words_in": 666,
+    "words_out": 7,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 291053,
+    "run": 257175,
+    "load": 33812,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91885,
+    "run": 80463,
+    "load": 11356,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18713,
+    "run": 16169,
+    "load": 2328,
+    "words_in": 5522,
+    "words_out": 1,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 50812,
+    "run": 23612,
+    "load": 27134,
+    "words_in": 31554,
+    "words_out": 144,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 8672,
+    "run": 1053,
+    "load": 7553,
+    "words_in": 5074,
+    "words_out": 32,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 1634,
+    "run": 473,
+    "load": 1095,
+    "words_in": 674,
+    "words_out": 9,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000061.jpg",
+  "mode": "dense",
+  "memory": "ideal",
+  "candidates": 9,
+  "ok": true,
+  "clocks": 6580712,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1031079,
+    "run": 1024657,
+    "load": 6356,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1288683,
+    "run": 1280821,
+    "load": 7796,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 257601,
+    "run": 256011,
+    "load": 1524,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 825111,
+    "run": 819857,
+    "load": 5188,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103119,
+    "run": 102409,
+    "load": 644,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 524855,
+    "run": 512673,
+    "load": 12116,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 328283,
+    "run": 320421,
+    "load": 7796,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 65601,
+    "run": 64011,
+    "load": 1524,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 420135,
+    "run": 410273,
+    "load": 9796,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 210391,
+    "run": 205137,
+    "load": 5188,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26319,
+    "run": 25609,
+    "load": 644,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 280407,
+    "run": 256705,
+    "load": 23636,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 88083,
+    "run": 80221,
+    "load": 7796,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 17601,
+    "run": 16011,
+    "load": 1524,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 224583,
+    "run": 205505,
+    "load": 19012,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 56631,
+    "run": 51377,
+    "load": 5188,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7119,
+    "run": 6409,
+    "load": 644,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ },
+ {
+  "image": "000000000061.jpg",
+  "mode": "dense",
+  "memory": "stutter",
+  "candidates": 9,
+  "ok": true,
+  "clocks": 6639980,
+  "words": 453600,
+  "layers": [
+   {
+    "clocks": 1034211,
+    "run": 1025061,
+    "load": 9084,
+    "words_in": 57298,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls1"
+   },
+   {
+    "clocks": 1292582,
+    "run": 1281276,
+    "load": 11240,
+    "words_in": 71538,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls2"
+   },
+   {
+    "clocks": 258541,
+    "run": 256162,
+    "load": 2313,
+    "words_in": 65522,
+    "words_out": 64000,
+    "errors": 0,
+    "name": "P3.cls3"
+   },
+   {
+    "clocks": 827852,
+    "run": 820284,
+    "load": 7502,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box1"
+   },
+   {
+    "clocks": 827849,
+    "run": 820296,
+    "load": 7487,
+    "words_in": 56130,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box2"
+   },
+   {
+    "clocks": 103716,
+    "run": 102564,
+    "load": 1086,
+    "words_in": 51842,
+    "words_out": 51200,
+    "errors": 0,
+    "name": "P3.box3"
+   },
+   {
+    "clocks": 530492,
+    "run": 513098,
+    "load": 17328,
+    "words_in": 37458,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls1"
+   },
+   {
+    "clocks": 332004,
+    "run": 320750,
+    "load": 11188,
+    "words_in": 23538,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls2"
+   },
+   {
+    "clocks": 66555,
+    "run": 64163,
+    "load": 2326,
+    "words_in": 17522,
+    "words_out": 16000,
+    "errors": 0,
+    "name": "P4.cls3"
+   },
+   {
+    "clocks": 424835,
+    "run": 410715,
+    "load": 14054,
+    "words_in": 35138,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box1"
+   },
+   {
+    "clocks": 212940,
+    "run": 205405,
+    "load": 7469,
+    "words_in": 17730,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box2"
+   },
+   {
+    "clocks": 26859,
+    "run": 25759,
+    "load": 1034,
+    "words_in": 13442,
+    "words_out": 12800,
+    "errors": 0,
+    "name": "P4.box3"
+   },
+   {
+    "clocks": 291185,
+    "run": 257178,
+    "load": 33941,
+    "words_in": 36178,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls1"
+   },
+   {
+    "clocks": 91612,
+    "run": 80467,
+    "load": 11079,
+    "words_in": 11538,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls2"
+   },
+   {
+    "clocks": 18538,
+    "run": 16168,
+    "load": 2304,
+    "words_in": 5522,
+    "words_out": 4000,
+    "errors": 0,
+    "name": "P5.cls3"
+   },
+   {
+    "clocks": 233332,
+    "run": 205946,
+    "load": 27320,
+    "words_in": 31554,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box1"
+   },
+   {
+    "clocks": 59192,
+    "run": 51599,
+    "load": 7527,
+    "words_in": 8130,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box2"
+   },
+   {
+    "clocks": 7685,
+    "run": 6564,
+    "load": 1055,
+    "words_in": 3842,
+    "words_out": 3200,
+    "errors": 0,
+    "name": "P5.box3"
+   }
+  ]
+ }
+]

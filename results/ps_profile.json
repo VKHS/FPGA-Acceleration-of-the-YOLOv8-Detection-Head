@@ -1,0 +1,290 @@
+{
+ "clock_hz": 650000000.0,
+ "l2_ns": [
+  11.82,
+  50.8
+ ],
+ "ddr_ns": [
+  33.88,
+  136.6
+ ],
+ "two_core_speedup": 1.92,
+ "image": "000000000009.jpg",
+ "runs": {
+  "int8_640": {
+   "arena_bytes": 5286400,
+   "data_bytes": 3331968,
+   "macs": 4371456000,
+   "clocks": 1473720000.0,
+   "instructions": 1540749991,
+   "neon_share": 0.751908,
+   "cache": {
+    "accesses": 666951275,
+    "bytes": 4502414485,
+    "stores": 78263908,
+    "l1_misses": 5504944,
+    "l2_misses": 1797868,
+    "l2_sequential": 740886
+   },
+   "seconds": {
+    "backbone": {
+     "compute": 0.935054,
+     "stall_low": 0.0408158,
+     "stall_high": 0.168298
+    },
+    "neck": {
+     "compute": 0.479645,
+     "stall_low": 0.0208806,
+     "stall_high": 0.0870055
+    },
+    "head": {
+     "compute": 0.830576,
+     "stall_low": 0.0284041,
+     "stall_high": 0.11957
+    },
+    "post": {
+     "compute": 0.00110453,
+     "stall_low": 0.00141777,
+     "stall_high": 0.00571007
+    },
+    "post_naive": {
+     "compute": 0.0861544,
+     "stall_low": 0.011077,
+     "stall_high": 0.0447003
+    },
+    "handoff": {
+     "compute": 0.000788078,
+     "stall_low": 0.00189005,
+     "stall_high": 0.00767054
+    }
+   },
+   "one_core": [
+    2.3379,
+    2.62696
+   ],
+   "two_cores": [
+    1.21766,
+    1.36821
+   ],
+   "functions": {
+    "_ZN2y8L9kernel_i8EPKPKaS3_S1_iiPiS4_": 1190480000.0,
+    "_ZN2y86Engine7conv_i8ERKNS_2OpEii": 254168000.0,
+    "_ZL9read_filePKc": 12288800.0,
+    "_ZN2y86Engine4execERKNS_2OpE": 9526000.0,
+    "__memcpy_neon": 4721580.0,
+    "memset": 1736750.0,
+    "_ZN2y86Engine3runEPKhi": 542236.0,
+    ".iplt": 98733.2,
+    "__tunables_init": 69042.8,
+    "_int_malloc": 13388.2,
+    "_ZNSt6locale5_Impl16_M_install_facetEPKNS_2idEPKNS_5facetE": 6758.4,
+    "_ZNSt13basic_filebufIcSt11char_traitsIcEE9underflowEv": 5718.2
+   }
+  },
+  "float32_640": {
+   "arena_bytes": 11468800,
+   "data_bytes": 12607552,
+   "macs": 4371456000,
+   "clocks": 4249070000.0,
+   "instructions": 2705633969,
+   "neon_share": 0.737455,
+   "cache": {
+    "accesses": 1013451471,
+    "bytes": 7635882123,
+    "stores": 78607509,
+    "l1_misses": 77070820,
+    "l2_misses": 10033659,
+    "l2_sequential": 6357369
+   },
+   "seconds": {
+    "backbone": {
+     "compute": 2.85089,
+     "stall_low": 0.43042,
+     "stall_high": 1.80617
+    },
+    "neck": {
+     "compute": 1.41524,
+     "stall_low": 0.278546,
+     "stall_high": 1.17535
+    },
+    "head": {
+     "compute": 2.2452,
+     "stall_low": 0.392359,
+     "stall_high": 1.66955
+    },
+    "post": {
+     "compute": 0.00657277,
+     "stall_low": 0.00249238,
+     "stall_high": 0.00994503
+    },
+    "post_naive": {
+     "compute": 0.0906473,
+     "stall_low": 0.0136628,
+     "stall_high": 0.055132
+    }
+   },
+   "one_core": [
+    7.62172,
+    11.1789
+   ],
+   "two_cores": [
+    3.96965,
+    5.82235
+   ],
+   "functions": {
+    "_ZN2y86Engine8conv_f32ERKNS_2OpEii": 4104190000.0,
+    "__memcpy_neon": 84138800.0,
+    "_ZN2y86Engine4execERKNS_2OpE": 22686600.0,
+    "_ZN2y86Engine3runEPKhi": 17207800.0,
+    "_ZL9read_filePKc": 12288800.0,
+    "memset": 4781230.0,
+    ".iplt": 3621130.0,
+    "__tunables_init": 69042.8,
+    "_int_malloc": 12739.8,
+    "_ZNSt6locale5_Impl16_M_install_facetEPKNS_2idEPKNS_5facetE": 6758.4,
+    "_ZNSt13basic_filebufIcSt11char_traitsIcEE9underflowEv": 5718.2,
+    "__btowc": 5350.4
+   }
+  },
+  "int8_480": {
+   "arena_bytes": 2973600,
+   "data_bytes": 3331968,
+   "macs": 2458944000,
+   "clocks": 837991000.0,
+   "instructions": 876533556,
+   "neon_share": 0.751779,
+   "cache": {
+    "accesses": 379281572,
+    "bytes": 2560619475,
+    "stores": 44749219,
+    "l1_misses": 3449693,
+    "l2_misses": 1006943,
+    "l2_sequential": 503702
+   },
+   "seconds": {
+    "backbone": {
+     "compute": 0.532245,
+     "stall_low": 0.0241224,
+     "stall_high": 0.0998267
+    },
+    "neck": {
+     "compute": 0.274106,
+     "stall_low": 0.0129707,
+     "stall_high": 0.05434
+    },
+    "head": {
+     "compute": 0.470113,
+     "stall_low": 0.0165157,
+     "stall_high": 0.0696031
+    },
+    "post": {
+     "compute": 0.000733269,
+     "stall_low": 0.000828057,
+     "stall_high": 0.00334049
+    },
+    "post_naive": {
+     "compute": 0.0485541,
+     "stall_low": 0.00591025,
+     "stall_high": 0.0239068
+    },
+    "handoff": {
+     "compute": 0.000445626,
+     "stall_low": 0.000919027,
+     "stall_high": 0.00377266
+    }
+   },
+   "one_core": [
+    1.33163,
+    1.50431
+   ],
+   "two_cores": [
+    0.693559,
+    0.783493
+   ],
+   "functions": {
+    "_ZN2y8L9kernel_i8EPKPKaS3_S1_iiPiS4_": 677361000.0,
+    "_ZN2y86Engine7conv_i8ERKNS_2OpEii": 143954000.0,
+    "_ZL9read_filePKc": 6912490.0,
+    "_ZN2y86Engine4execERKNS_2OpE": 5347000.0,
+    "__memcpy_neon": 2631830.0,
+    "memset": 1267600.0,
+    "_ZN2y86Engine3runEPKhi": 307036.0,
+    "__tunables_init": 69042.8,
+    ".iplt": 56239.0,
+    "_int_malloc": 12712.2,
+    "_ZNSt6locale5_Impl16_M_install_facetEPKNS_2idEPKNS_5facetE": 6758.4,
+    "__btowc": 5350.4
+   }
+  },
+  "int8_320": {
+   "arena_bytes": 1321600,
+   "data_bytes": 3331968,
+   "macs": 1092864000,
+   "clocks": 369440000.0,
+   "instructions": 387068072,
+   "neon_share": 0.748257,
+   "cache": {
+    "accesses": 167892492,
+    "bytes": 1130137282,
+    "stores": 20463119,
+    "l1_misses": 1961580,
+    "l2_misses": 435115,
+    "l2_sequential": 328749
+   },
+   "seconds": {
+    "backbone": {
+     "compute": 0.234137,
+     "stall_low": 0.0110018,
+     "stall_high": 0.0460785
+    },
+    "neck": {
+     "compute": 0.120133,
+     "stall_low": 0.00697334,
+     "stall_high": 0.0293983
+    },
+    "head": {
+     "compute": 0.207857,
+     "stall_low": 0.00875771,
+     "stall_high": 0.0370448
+    },
+    "post": {
+     "compute": 0.000454515,
+     "stall_low": 0.000362853,
+     "stall_high": 0.00146593
+    },
+    "post_naive": {
+     "compute": 0.0216889,
+     "stall_low": 0.00248403,
+     "stall_high": 0.0100709
+    },
+    "handoff": {
+     "compute": 0.000200396,
+     "stall_low": 0.000377046,
+     "stall_high": 0.00154862
+    }
+   },
+   "one_core": [
+    0.589678,
+    0.676569
+   ],
+   "two_cores": [
+    0.307124,
+    0.35238
+   ],
+   "functions": {
+    "_ZN2y8L9kernel_i8EPKPKaS3_S1_iiPiS4_": 297620000.0,
+    "_ZN2y86Engine7conv_i8ERKNS_2OpEii": 63955700.0,
+    "_ZL9read_filePKc": 3072260.0,
+    "_ZN2y86Engine4execERKNS_2OpE": 2366590.0,
+    "__memcpy_neon": 1199290.0,
+    "memset": 910270.0,
+    "_ZN2y86Engine3runEPKhi": 139036.0,
+    "__tunables_init": 69042.8,
+    ".iplt": 25647.6,
+    "_int_malloc": 12744.4,
+    "_ZNSt6locale5_Impl16_M_install_facetEPKNS_2idEPKNS_5facetE": 6758.4,
+    "__btowc": 5350.4
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+[
+ {
+  "image": "000000000009.jpg",
+  "features_equal": true,
+  "records_equal": true,
+  "detections_equal": true,
+  "feature_bytes": 716800,
+  "candidates": 21,
+  "detections": 4,
+  "clocks": 3953585,
+  "layers": 12,
+  "transfers": 36
+ }
+]

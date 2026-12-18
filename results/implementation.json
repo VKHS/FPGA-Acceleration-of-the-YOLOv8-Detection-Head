@@ -1,0 +1,870 @@
+{
+ "device": "xc7z020clg400-1",
+ "tool": "nextpnr-himbaechel, Xilinx",
+ "runs": [
+  {
+   "target_mhz": 125,
+   "seed": 1,
+   "max_mhz": 139.98,
+   "met": true,
+   "utilisation": {
+    "SLICE_LUTX": [
+     14828,
+     106400
+    ],
+    "SLICE_FFX": [
+     12259,
+     106400
+    ],
+    "CARRY4": [
+     1066,
+     13300
+    ],
+    "PSEUDO_GND": [
+     1,
+     1
+    ],
+    "PSEUDO_VCC": [
+     1,
+     1
+    ],
+    "HARD0": [
+     0,
+     1584
+    ],
+    "RAMB18E1_RAMB18E1": [
+     4,
+     280
+    ],
+    "FIFO18E1_FIFO18E1": [
+     0,
+     140
+    ],
+    "RAMBFIFO36E1_RAMBFIFO36E1": [
+     0,
+     140
+    ],
+    "RAMB36E1_RAMB36E1": [
+     77,
+     140
+    ],
+    "DSP48E1_DSP48E1": [
+     148,
+     220
+    ],
+    "PAD": [
+     4,
+     125
+    ],
+    "IOB33M_OUTBUF": [
+     0,
+     96
+    ],
+    "IOB33S_OUTBUF": [
+     0,
+     96
+    ],
+    "IOB33_OUTBUF": [
+     1,
+     200
+    ],
+    "IOB33M_INBUF_EN": [
+     0,
+     96
+    ],
+    "IOB33S_INBUF_EN": [
+     0,
+     96
+    ],
+    "IOB33_INBUF_EN": [
+     3,
+     200
+    ],
+    "IOB33M_TERM_OVERRIDE": [
+     0,
+     96
+    ],
+    "IOB33S_TERM_OVERRIDE": [
+     0,
+     96
+    ],
+    "IOB33_TERM_OVERRIDE": [
+     0,
+     200
+    ],
+    "PULL_OR_KEEP1": [
+     0,
+     392
+    ],
+    "IDELAYE2_IDELAYE2": [
+     0,
+     200
+    ],
+    "OLOGICE3_TFF": [
+     0,
+     200
+    ],
+    "OLOGICE3_OUTFF": [
+     0,
+     200
+    ],
+    "OLOGICE3_MISR": [
+     0,
+     200
+    ],
+    "OSERDESE2_OSERDESE2": [
+     0,
+     200
+    ],
+    "ILOGICE3_IFF": [
+     0,
+     200
+    ],
+    "ILOGICE3_ZHOLD_DELAY": [
+     0,
+     200
+    ],
+    "ISERDESE2_ISERDESE2": [
+     0,
+     200
+    ],
+    "BUFIO_BUFIO": [
+     0,
+     16
+    ],
+    "IDELAYCTRL_IDELAYCTRL": [
+     0,
+     4
+    ],
+    "BUFGCTRL": [
+     1,
+     32
+    ],
+    "PS7_PS7": [
+     0,
+     1
+    ],
+    "BUFG_BUFG": [
+     0,
+     32
+    ],
+    "INVERTER": [
+     0,
+     96
+    ],
+    "MMCME2_ADV_MMCME2_ADV": [
+     0,
+     4
+    ],
+    "OLOGICE2_TFF": [
+     0,
+     200
+    ],
+    "OLOGICE2_OUTFF": [
+     0,
+     200
+    ],
+    "PLLE2_ADV_PLLE2_ADV": [
+     0,
+     4
+    ],
+    "SELMUX2_1": [
+     583,
+     40700
+    ],
+    "BSCAN": [
+     0,
+     4
+    ],
+    "DCIRESET_DCIRESET": [
+     0,
+     1
+    ],
+    "FRAME_ECC_FRAME_ECC": [
+     0,
+     1
+    ],
+    "ICAP_ICAP": [
+     0,
+     2
+    ],
+    "STARTUP_STARTUP": [
+     0,
+     1
+    ],
+    "USR_ACCESS_USR_ACCESS": [
+     0,
+     1
+    ],
+    "DNA_PORT_DNA_PORT": [
+     0,
+     1
+    ],
+    "EFUSE_USR_EFUSE_USR": [
+     0,
+     1
+    ],
+    "BUFHCE_BUFHCE": [
+     0,
+     72
+    ],
+    "ILOGICE2_IFF": [
+     0,
+     200
+    ],
+    "OLOGICE2_MISR": [
+     0,
+     200
+    ]
+   }
+  },
+  {
+   "target_mhz": 125,
+   "seed": 2,
+   "max_mhz": 133.65,
+   "met": true,
+   "utilisation": {
+    "SLICE_LUTX": [
+     14828,
+     106400
+    ],
+    "SLICE_FFX": [
+     12259,
+     106400
+    ],
+    "CARRY4": [
+     1066,
+     13300
+    ],
+    "PSEUDO_GND": [
+     1,
+     1
+    ],
+    "PSEUDO_VCC": [
+     1,
+     1
+    ],
+    "HARD0": [
+     0,
+     1584
+    ],
+    "RAMB18E1_RAMB18E1": [
+     4,
+     280
+    ],
+    "FIFO18E1_FIFO18E1": [
+     0,
+     140
+    ],
+    "RAMBFIFO36E1_RAMBFIFO36E1": [
+     0,
+     140
+    ],
+    "RAMB36E1_RAMB36E1": [
+     77,
+     140
+    ],
+    "DSP48E1_DSP48E1": [
+     148,
+     220
+    ],
+    "PAD": [
+     4,
+     125
+    ],
+    "IOB33M_OUTBUF": [
+     0,
+     96
+    ],
+    "IOB33S_OUTBUF": [
+     0,
+     96
+    ],
+    "IOB33_OUTBUF": [
+     1,
+     200
+    ],
+    "IOB33M_INBUF_EN": [
+     0,
+     96
+    ],
+    "IOB33S_INBUF_EN": [
+     0,
+     96
+    ],
+    "IOB33_INBUF_EN": [
+     3,
+     200
+    ],
+    "IOB33M_TERM_OVERRIDE": [
+     0,
+     96
+    ],
+    "IOB33S_TERM_OVERRIDE": [
+     0,
+     96
+    ],
+    "IOB33_TERM_OVERRIDE": [
+     0,
+     200
+    ],
+    "PULL_OR_KEEP1": [
+     0,
+     392
+    ],
+    "IDELAYE2_IDELAYE2": [
+     0,
+     200
+    ],
+    "OLOGICE3_TFF": [
+     0,
+     200
+    ],
+    "OLOGICE3_OUTFF": [
+     0,
+     200
+    ],
+    "OLOGICE3_MISR": [
+     0,
+     200
+    ],
+    "OSERDESE2_OSERDESE2": [
+     0,
+     200
+    ],
+    "ILOGICE3_IFF": [
+     0,
+     200
+    ],
+    "ILOGICE3_ZHOLD_DELAY": [
+     0,
+     200
+    ],
+    "ISERDESE2_ISERDESE2": [
+     0,
+     200
+    ],
+    "BUFIO_BUFIO": [
+     0,
+     16
+    ],
+    "IDELAYCTRL_IDELAYCTRL": [
+     0,
+     4
+    ],
+    "BUFGCTRL": [
+     1,
+     32
+    ],
+    "PS7_PS7": [
+     0,
+     1
+    ],
+    "BUFG_BUFG": [
+     0,
+     32
+    ],
+    "INVERTER": [
+     0,
+     96
+    ],
+    "MMCME2_ADV_MMCME2_ADV": [
+     0,
+     4
+    ],
+    "OLOGICE2_TFF": [
+     0,
+     200
+    ],
+    "OLOGICE2_OUTFF": [
+     0,
+     200
+    ],
+    "PLLE2_ADV_PLLE2_ADV": [
+     0,
+     4
+    ],
+    "SELMUX2_1": [
+     583,
+     40700
+    ],
+    "BSCAN": [
+     0,
+     4
+    ],
+    "DCIRESET_DCIRESET": [
+     0,
+     1
+    ],
+    "FRAME_ECC_FRAME_ECC": [
+     0,
+     1
+    ],
+    "ICAP_ICAP": [
+     0,
+     2
+    ],
+    "STARTUP_STARTUP": [
+     0,
+     1
+    ],
+    "USR_ACCESS_USR_ACCESS": [
+     0,
+     1
+    ],
+    "DNA_PORT_DNA_PORT": [
+     0,
+     1
+    ],
+    "EFUSE_USR_EFUSE_USR": [
+     0,
+     1
+    ],
+    "BUFHCE_BUFHCE": [
+     0,
+     72
+    ],
+    "ILOGICE2_IFF": [
+     0,
+     200
+    ],
+    "OLOGICE2_MISR": [
+     0,
+     200
+    ]
+   }
+  },
+  {
+   "target_mhz": 125,
+   "seed": 3,
+   "max_mhz": 141.58,
+   "met": true,
+   "utilisation": {
+    "SLICE_LUTX": [
+     14828,
+     106400
+    ],
+    "SLICE_FFX": [
+     12259,
+     106400
+    ],
+    "CARRY4": [
+     1066,
+     13300
+    ],
+    "PSEUDO_GND": [
+     1,
+     1
+    ],
+    "PSEUDO_VCC": [
+     1,
+     1
+    ],
+    "HARD0": [
+     0,
+     1584
+    ],
+    "RAMB18E1_RAMB18E1": [
+     4,
+     280
+    ],
+    "FIFO18E1_FIFO18E1": [
+     0,
+     140
+    ],
+    "RAMBFIFO36E1_RAMBFIFO36E1": [
+     0,
+     140
+    ],
+    "RAMB36E1_RAMB36E1": [
+     77,
+     140
+    ],
+    "DSP48E1_DSP48E1": [
+     148,
+     220
+    ],
+    "PAD": [
+     4,
+     125
+    ],
+    "IOB33M_OUTBUF": [
+     0,
+     96
+    ],
+    "IOB33S_OUTBUF": [
+     0,
+     96
+    ],
+    "IOB33_OUTBUF": [
+     1,
+     200
+    ],
+    "IOB33M_INBUF_EN": [
+     0,
+     96
+    ],
+    "IOB33S_INBUF_EN": [
+     0,
+     96
+    ],
+    "IOB33_INBUF_EN": [
+     3,
+     200
+    ],
+    "IOB33M_TERM_OVERRIDE": [
+     0,
+     96
+    ],
+    "IOB33S_TERM_OVERRIDE": [
+     0,
+     96
+    ],
+    "IOB33_TERM_OVERRIDE": [
+     0,
+     200
+    ],
+    "PULL_OR_KEEP1": [
+     0,
+     392
+    ],
+    "IDELAYE2_IDELAYE2": [
+     0,
+     200
+    ],
+    "OLOGICE3_TFF": [
+     0,
+     200
+    ],
+    "OLOGICE3_OUTFF": [
+     0,
+     200
+    ],
+    "OLOGICE3_MISR": [
+     0,
+     200
+    ],
+    "OSERDESE2_OSERDESE2": [
+     0,
+     200
+    ],
+    "ILOGICE3_IFF": [
+     0,
+     200
+    ],
+    "ILOGICE3_ZHOLD_DELAY": [
+     0,
+     200
+    ],
+    "ISERDESE2_ISERDESE2": [
+     0,
+     200
+    ],
+    "BUFIO_BUFIO": [
+     0,
+     16
+    ],
+    "IDELAYCTRL_IDELAYCTRL": [
+     0,
+     4
+    ],
+    "BUFGCTRL": [
+     1,
+     32
+    ],
+    "PS7_PS7": [
+     0,
+     1
+    ],
+    "BUFG_BUFG": [
+     0,
+     32
+    ],
+    "INVERTER": [
+     0,
+     96
+    ],
+    "MMCME2_ADV_MMCME2_ADV": [
+     0,
+     4
+    ],
+    "OLOGICE2_TFF": [
+     0,
+     200
+    ],
+    "OLOGICE2_OUTFF": [
+     0,
+     200
+    ],
+    "PLLE2_ADV_PLLE2_ADV": [
+     0,
+     4
+    ],
+    "SELMUX2_1": [
+     583,
+     40700
+    ],
+    "BSCAN": [
+     0,
+     4
+    ],
+    "DCIRESET_DCIRESET": [
+     0,
+     1
+    ],
+    "FRAME_ECC_FRAME_ECC": [
+     0,
+     1
+    ],
+    "ICAP_ICAP": [
+     0,
+     2
+    ],
+    "STARTUP_STARTUP": [
+     0,
+     1
+    ],
+    "USR_ACCESS_USR_ACCESS": [
+     0,
+     1
+    ],
+    "DNA_PORT_DNA_PORT": [
+     0,
+     1
+    ],
+    "EFUSE_USR_EFUSE_USR": [
+     0,
+     1
+    ],
+    "BUFHCE_BUFHCE": [
+     0,
+     72
+    ],
+    "ILOGICE2_IFF": [
+     0,
+     200
+    ],
+    "OLOGICE2_MISR": [
+     0,
+     200
+    ]
+   }
+  },
+  {
+   "target_mhz": 150,
+   "seed": 1,
+   "max_mhz": 128.5,
+   "met": false,
+   "utilisation": {
+    "SLICE_LUTX": [
+     14828,
+     106400
+    ],
+    "SLICE_FFX": [
+     12259,
+     106400
+    ],
+    "CARRY4": [
+     1066,
+     13300
+    ],
+    "PSEUDO_GND": [
+     1,
+     1
+    ],
+    "PSEUDO_VCC": [
+     1,
+     1
+    ],
+    "HARD0": [
+     0,
+     1584
+    ],
+    "RAMB18E1_RAMB18E1": [
+     4,
+     280
+    ],
+    "FIFO18E1_FIFO18E1": [
+     0,
+     140
+    ],
+    "RAMBFIFO36E1_RAMBFIFO36E1": [
+     0,
+     140
+    ],
+    "RAMB36E1_RAMB36E1": [
+     77,
+     140
+    ],
+    "DSP48E1_DSP48E1": [
+     148,
+     220
+    ],
+    "PAD": [
+     4,
+     125
+    ],
+    "IOB33M_OUTBUF": [
+     0,
+     96
+    ],
+    "IOB33S_OUTBUF": [
+     0,
+     96
+    ],
+    "IOB33_OUTBUF": [
+     1,
+     200
+    ],
+    "IOB33M_INBUF_EN": [
+     0,
+     96
+    ],
+    "IOB33S_INBUF_EN": [
+     0,
+     96
+    ],
+    "IOB33_INBUF_EN": [
+     3,
+     200
+    ],
+    "IOB33M_TERM_OVERRIDE": [
+     0,
+     96
+    ],
+    "IOB33S_TERM_OVERRIDE": [
+     0,
+     96
+    ],
+    "IOB33_TERM_OVERRIDE": [
+     0,
+     200
+    ],
+    "PULL_OR_KEEP1": [
+     0,
+     392
+    ],
+    "IDELAYE2_IDELAYE2": [
+     0,
+     200
+    ],
+    "OLOGICE3_TFF": [
+     0,
+     200
+    ],
+    "OLOGICE3_OUTFF": [
+     0,
+     200
+    ],
+    "OLOGICE3_MISR": [
+     0,
+     200
+    ],
+    "OSERDESE2_OSERDESE2": [
+     0,
+     200
+    ],
+    "ILOGICE3_IFF": [
+     0,
+     200
+    ],
+    "ILOGICE3_ZHOLD_DELAY": [
+     0,
+     200
+    ],
+    "ISERDESE2_ISERDESE2": [
+     0,
+     200
+    ],
+    "BUFIO_BUFIO": [
+     0,
+     16
+    ],
+    "IDELAYCTRL_IDELAYCTRL": [
+     0,
+     4
+    ],
+    "BUFGCTRL": [
+     1,
+     32
+    ],
+    "PS7_PS7": [
+     0,
+     1
+    ],
+    "BUFG_BUFG": [
+     0,
+     32
+    ],
+    "INVERTER": [
+     0,
+     96
+    ],
+    "MMCME2_ADV_MMCME2_ADV": [
+     0,
+     4
+    ],
+    "OLOGICE2_TFF": [
+     0,
+     200
+    ],
+    "OLOGICE2_OUTFF": [
+     0,
+     200
+    ],
+    "PLLE2_ADV_PLLE2_ADV": [
+     0,
+     4
+    ],
+    "SELMUX2_1": [
+     582,
+     40700
+    ],
+    "BSCAN": [
+     0,
+     4
+    ],
+    "DCIRESET_DCIRESET": [
+     0,
+     1
+    ],
+    "FRAME_ECC_FRAME_ECC": [
+     0,
+     1
+    ],
+    "ICAP_ICAP": [
+     0,
+     2
+    ],
+    "STARTUP_STARTUP": [
+     0,
+     1
+    ],
+    "USR_ACCESS_USR_ACCESS": [
+     0,
+     1
+    ],
+    "DNA_PORT_DNA_PORT": [
+     0,
+     1
+    ],
+    "EFUSE_USR_EFUSE_USR": [
+     0,
+     1
+    ],
+    "BUFHCE_BUFHCE": [
+     0,
+     72
+    ],
+    "ILOGICE2_IFF": [
+     0,
+     200
+    ],
+    "OLOGICE2_MISR": [
+     0,
+     200
+    ]
+   }
+  }
+ ]
+}

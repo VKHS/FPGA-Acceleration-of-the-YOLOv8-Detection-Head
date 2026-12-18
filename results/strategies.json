@@ -1,0 +1,109 @@
+{
+ "mhz": 125,
+ "macs": 1810636800,
+ "weights": 895488,
+ "weight_bytes_8bit": 895488,
+ "ladder": [
+  {
+   "name": "innermost loop pipelined",
+   "adds": "one product per clock",
+   "mac": 1,
+   "dsp": 1,
+   "clocks": 1810636800,
+   "ms": 14485.0944,
+   "utilisation": 1.0
+  },
+  {
+   "name": "+ unroll 8 inputs \u00d7 4 outputs",
+   "adds": "loop unrolling, memories split to match",
+   "mac": 32,
+   "dsp": 32,
+   "clocks": 56695596,
+   "ms": 453.56476799999996,
+   "utilisation": 0.9980034428070921
+  },
+  {
+   "name": "+ all 9 kernel positions",
+   "adds": "line buffer and window; half the outputs, because 288 slices do not exist",
+   "mac": 144,
+   "dsp": 144,
+   "clocks": 17585196,
+   "ms": 140.681568,
+   "utilisation": 0.7150256765216985
+  },
+  {
+   "name": "+ two products per DSP slice",
+   "adds": "packing; four outputs again",
+   "mac": 288,
+   "dsp": 144,
+   "clocks": 8849196,
+   "ms": 70.793568,
+   "utilisation": 0.710452490071791
+  },
+  {
+   "name": "+ 1 \u00d7 1 layers on nine words",
+   "adds": "the window carries 72 channels",
+   "mac": 288,
+   "dsp": 144,
+   "clocks": 6580712,
+   "ms": 52.645696,
+   "utilisation": 0.9553576168252513
+  },
+  {
+   "name": "+ boxes only at candidates",
+   "adds": "class branch first; mean over COCO val2017 at a threshold of 0.25",
+   "mac": 288,
+   "dsp": 144,
+   "clocks": 4014000,
+   "dataset": "coco2017val",
+   "ms": 32.112,
+   "utilisation": 1.5662514532469691
+  }
+ ],
+ "streaming": {
+  "weights": {
+   "8": {
+    "weight_bytes": 895488.0,
+    "bram_bytes": 645120,
+    "share": 1.388095238095238
+   },
+   "6": {
+    "weight_bytes": 671616.0,
+    "bram_bytes": 645120,
+    "share": 1.0410714285714286
+   },
+   "4": {
+    "weight_bytes": 447744.0,
+    "bram_bytes": 645120,
+    "share": 0.694047619047619
+   }
+  },
+  "dsp": 220,
+  "best_clocks": 4115083.6363636362,
+  "products_per_dsp": 2
+ },
+ "scaling": {
+  "2": {
+   "clocks": 13031912,
+   "ms": 104.255296,
+   "mac": 144
+  },
+  "4": {
+   "clocks": 6580712,
+   "ms": 52.645696,
+   "mac": 288
+  },
+  "8": {
+   "clocks": 3355112,
+   "ms": 26.840896,
+   "mac": 576
+  }
+ },
+ "lut_per_mac": {
+  "3": 46.166666666666664,
+  "4": 71.375,
+  "5": 74.95833333333333,
+  "6": 98.70833333333333,
+  "8": 144.58333333333334
+ }
+}
