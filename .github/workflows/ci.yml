@@ -1,0 +1,133 @@
+name: verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: "dataset study to run on the runner's CPUs and keep as an artifact"
+        type: choice
+        options: [none, coco128, voc07test, coco2017val]
+        default: none
+permissions:
+  contents: read
+jobs:
+  unit:
+    name: unit tests, random layers on the RTL and the HLS C++
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Verilator and the Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          pip install -r requirements.txt
+      - name: Lint the RTL, AXI shell on top
+        run: verilator --lint-only -Wall -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-PINCONNECTEMPTY --top-module y8_head_axis rtl/*.v
+      - name: Arithmetic, evaluation code, a whole head with random weights
+        run: python -m pytest -q tests
+
+  coco8:
+    name: COCO8, real weights and photographs, every word compared
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: yolov8n-coco8
+      - name: Install Verilator and the Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          pip install -r requirements.txt
+      - name: Accuracy in floating point and in integers
+        run: |
+          python experiments/float_reference.py coco8
+          python experiments/full_network.py coco8:640
+      - name: HLS C++ in C simulation
+        run: python sim/test_hls.py --images 2
+      - name: RTL, ideal and irregular memory
+        run: python sim/test_rtl.py --images 2
+      - name: The clock model against the RTL
+        run: python sim/test_clocks.py
+      - name: All 63 convolutions of YOLOv8n on the RTL
+        run: python sim/test_rtl_network.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-coco8
+          path: results/*.json
+
+  system:
+    name: ARM code in QEMU, board driver and RTL in one loop
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: yolov8n-coco8
+      - name: Install Verilator, QEMU, the ARM compiler and the Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator qemu-user g++-arm-linux-gnueabihf
+          pip install -r requirements.txt
+      - name: The processor-only engine against the references
+        run: python sim/test_ps.py --images 1
+      - name: Pixels to boxes through processor code, driver and logic
+        run: python sim/test_system.py --images 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-system
+          path: |
+            results/ps_engine.json
+            results/system_sim.json
+
+  synthesis:
+    name: Yosys synthesis for the Zynq-7020
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Yosys
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y yosys
+      - name: Every block and the complete accelerator
+        run: python syn/synth.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthesis
+          path: results/synthesis.json
+
+  study:
+    name: dataset study
+    if: github.event_name == 'workflow_dispatch' && inputs.study != 'none'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the Python packages
+        run: pip install -r requirements.txt
+      - name: Integer pipeline, thresholds and candidate limits
+        run: |
+          python experiments/full_network.py ${{ inputs.study }}:640
+          python experiments/candidate_study.py ${{ inputs.study }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ inputs.study }}
+          path: results/*.json
