@@ -2,6 +2,7 @@
 
 [![verification](https://github.com/VKHS/FPGA-Acceleration-of-the-YOLOv8-Detection-Head/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/FPGA-Acceleration-of-the-YOLOv8-Detection-Head/actions/workflows/ci.yml)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--4870--2768-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0003-4870-2768)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Abdolvahab Khalili Sadaghiani** · ORCID [0000-0003-4870-2768](https://orcid.org/0000-0003-4870-2768) ·
 Department of Electrical Engineering, Linköping University
@@ -123,7 +124,11 @@ dataset (*Actions → verification → Run workflow*).
 | [`experiments/`](experiments/README.md), [`results/`](results/README.md), [`figures/`](figures/README.md) | studies, numbers, figures |
 | [`docs/`](docs/README.md), [`data/`](data/README.md) | the twelve chapters; datasets and weights (downloaded, not stored) |
 
-## Credits
+## License and credits
 
-The network and its weights are [Ultralytics YOLOv8n](https://docs.ultralytics.com/models/yolov8/) (AGPL-3.0); the weights are downloaded, not redistributed, and all code here is written from scratch. Datasets: COCO and PASCAL VOC.
-Photographs: COCO val2017, CC BY 2.0, [credited one by one](docs/references.md#photographs).
+The code, the text and the diagrams of this repository are under the [MIT License](LICENSE), © 2026 Abdolvahab Khalili Sadaghiani. Three things that it uses have terms of their own:
+
+* **Network and weights**: [Ultralytics YOLOv8n](https://docs.ultralytics.com/models/yolov8/), AGPL-3.0. The scripts download `yolov8n.pt`; neither the weights nor files made from them (`yolov8n_int8.bin`, `head_program.npz`) are stored here. Whoever passes such files on does so under the terms of
+  Ultralytics.
+* **Datasets**: COCO and PASCAL VOC, downloaded by the scripts and used for evaluation.
+* **Photographs in the figures**: COCO val2017, CC BY 2.0, [credited one by one](docs/references.md#photographs).
