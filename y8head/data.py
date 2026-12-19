@@ -8,10 +8,14 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
-import cv2
 import numpy as np
 
-cv2.setNumThreads(1)
+try:
+    import cv2
+
+    cv2.setNumThreads(1)
+except ImportError:                      # on a board without OpenCV only the annotations are needed
+    cv2 = None
 BASE = "https://github.com/ultralytics/assets/releases/download/v0.0.0/"
 ARCHIVES = {
     "coco8": ["coco8.zip"],
@@ -65,13 +69,22 @@ def _pack(rows):
                 area=a[:, 6], crowd=a[:, 7].astype(np.uint8), ignore=a[:, 8].astype(np.uint8))
 
 
+def _size(path):
+    """(height, width) of an image file."""
+    if cv2 is not None:
+        return cv2.imread(str(path)).shape[:2]
+    from PIL import Image
+
+    return Image.open(path).size[::-1]
+
+
 def _yolo_labels(images, label_of):
     rows = []
     for i, p in enumerate(images):
         lab = label_of(p)
         if not lab.exists():
             continue
-        h, w = cv2.imread(str(p)).shape[:2]
+        h, w = _size(p)
         for line in lab.read_text().splitlines():
             v = [float(t) for t in line.split()]
             if len(v) < 5:
