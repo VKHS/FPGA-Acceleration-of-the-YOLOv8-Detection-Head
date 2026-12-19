@@ -30,18 +30,19 @@ Three versions of the detector, one class per cell as in the hardware:
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | COCO8 | 8 | 30 | 72.67 | 90.34 | 79.08 | 71.61 | 79.09 | 70.95 | 76.81 |
 | COCO128 | 128 | 929 | 44.45 | 59.46 | 47.39 | 44.31 | 47.57 | 43.25 | 47.59 |
-| VOC2007 test | 4,952 | 12,032 | 60.36 | 81.72 | 67.01 |  |  |  |  |
-| COCO val2017 | 5,000 | 36,335 | 36.71 | 51.64 | 39.87 |  |  |  |  |
+| VOC2007 test | 4,952 | 12,032 | 60.36 | 81.72 | 67.01 | 60.28 | 66.94 | 59.72 | 66.48 |
+| COCO val2017 | 5,000 | 36,335 | 36.71 | 51.64 | 39.87 | 36.64 | 39.81 | 36.13 | 39.18 |
 <!-- end -->
 
-On COCO128 the integer head is 0.1 points below floating point, and integers in the backbone and the neck take about one point more. The two large datasets are still being evaluated; their rows and bars appear here when the runs are finished.
+**The integer head costs almost nothing.** On COCO val2017 it is 0.07 points below floating point, and 0.1 at an IoU of 0.90; on VOC2007, photographs of another origin, 0.08 and 0.3. Integers in the backbone and the neck take half a
+point more on both, because every one of the 45 layers before the head adds its rounding errors. On the small datasets the same steps look larger: on COCO8 a single object moves the AP by a point.
 
 ## 10.3 On photographs
 
 <p align="center"><img src="../figures/results/qualitative.png" width="100%"></p>
 
-Solid boxes come from the integer head and decoder, dashed ones from floating point. On these five photographs the integer head finds 27 of 29 objects; the two others had scores of 0.256 and 0.259 in floating point and end just below the threshold of
-0.25. Where both versions report an object the boxes are hard to tell apart.
+Solid boxes come from the integer head and decoder, dashed ones from floating point. On these five photographs the integer head finds 27 of 29 objects; the two others, a second box on the airplane and a traffic light, had scores of 0.256 and 0.259
+in floating point and end just below the threshold of 0.25. The corners of all other boxes differ by 0.26 pixels on average. The one difference that can be seen is the right edge of the large chair, which moves by 8 pixels.
 
 ## 10.4 Time of the head
 
@@ -70,7 +71,7 @@ The class branch costs the same in both modes. The box branch shrinks with the n
 | COCO val2017 | 5,000 | 35 | 115 | 4.014 M | **32.1** | 33.4 | 34.5 |
 <!-- end -->
 
-The mean hardly changes from one dataset to the next, because the class branch sets the pace: it takes 31.1 of the 32 ms. Between an empty scene and a crowd lie three milliseconds. The slowest of 5,000 photographs needs 34.5 ms, so the head
+The mean hardly changes from one dataset to the next, because the class branch sets the pace: it takes 31.1 of the 32 ms. Between an empty scene and the fullest one lie three and a half milliseconds. The slowest of 5,000 photographs needs 34.5 ms, so the head
 can be planned with a fixed time although its work depends on the image.
 
 ## 10.5 All 63 convolutions on the same hardware
@@ -95,7 +96,7 @@ computing with them. Most of the others come from $1\times1$ layers whose 32, 48
 | block | LUT | FF | CARRY4 | DSP | BRAM36 |
 |---|---:|---:|---:|---:|---:|
 | `y8_dsp_pair` | 0 | 16 | 0 | 2 | 0 |
-| `y8_mac_array` | 2,738 | 2,296 | 770 | 144 | 0 |
+| `y8_mac_array` | 2,706 | 2,290 | 782 | 144 | 0 |
 | `y8_linebuf` | 1,171 | 1,977 | 1 | 0 | 12 |
 | `y8_weights` | 46 | 4,729 | 0 | 0 | 64 |
 | `y8_requant` | 211 | 107 | 9 | 1 | 0.5 |
@@ -103,8 +104,8 @@ computing with them. Most of the others come from $1\times1$ layers whose 32, 48
 | `y8_marks` | 1,256 | 358 | 14 | 0 | 0 |
 | `y8_box_decoder` | 1,191 | 1,099 | 117 | 0 | 0 |
 | `y8_fifo` | 103 | 25 | 6 | 0 | 0 |
-| **accelerator** | **9,139** | **12,420** | **680** | **148** | **79** |
-| share of the XC7Z020 | 17 % | 12 % |  | 67 % | 56 % |
+| **accelerator** | **8,970** | **12,162** | **1,088** | **148** | **79** |
+| share of the XC7Z020 | 17 % | 11 % |  | 67 % | 56 % |
 <!-- end -->
 
 The multiplications take two thirds of the DSP slices and hardly any logic. Nearly half of the chip's block RAM is weight memory. What is special about a *detection head* (class filter, marks, box decoder) costs 2,500 LUT, one block RAM and no DSP slice, and it
@@ -118,7 +119,7 @@ saves 2.6 million of 6.6 million clocks. Clock frequency and placed resources ar
 | clocks of the head | counted in the simulation of the Verilog on 8 photographs; from the clock model, equal in every layer, on the other images |
 | LUT, flip-flops, DSP, block RAM, clock frequency | synthesis, placement and routing with open-source tools for the XC7Z020-1 |
 | time on the processor | model of the Cortex-A9 that executes the real machine code (Section 3.4) |
-| frame time of the system | sum of the last two; the AXI interconnect and the driver's register writes are not included |
+| frame time of the system | sum of the last two. DMA, bus and register accesses are not included; in the simulation of the overlay they add 0.2 to 0.3 % to the clocks of the head |
 | anything on a real board | not measured yet; [Chapter 12](12-board.md) says how |
 
 ## 10.8 Repeat it

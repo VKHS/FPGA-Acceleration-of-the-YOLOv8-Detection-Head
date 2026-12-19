@@ -2,21 +2,41 @@
 
 An accelerator is as fast as the system around it. This chapter connects the engine to the processor, follows the data, and asks how much faster the whole detector becomes.
 
-## 11.1 The block design
+## 11.1 The overlay
 
 <p align="center"><img src="../figures/diagrams/block_design.png" width="100%"></p>
 
-* **One AXI DMA** in direct register mode moves everything: MM2S reads headers and pixels from DRAM, S2MM writes results back. Both channels are 64 bits wide and use one high-performance port.
-* **The accelerator has no AXI-Lite interface.** Its configuration travels in front of the data, so configuration and data cannot get out of step.
-* **The end of a result is unknown in advance** (compact maps, candidates). The receiver is started with room for the largest map, and TLAST ends the transfer; the DMA's length register then tells how many bytes have come.
+The overlay in [`overlay/`](../overlay/README.md) uses two ports of the processing system. Over **GP0** the processor reads and writes registers, 32 bits at a time; over **HP0** the logic reads and writes the DRAM, 64 bits per clock in
+each direction, without the processor.
 
-A layer is three transfers:
+* **One DMA** moves everything. One channel reads headers and pixels from DRAM, the other writes results back. It asks for up to 64 words in advance, in bursts of at most 16, so that a slow answer of the memory does not stop the accelerator.
+* **It has the registers of AMD's AXI DMA** in direct mode (control, status, address, length), plus counters for the clocks in which a layer is in work. The same driver runs with the block design of [`vivado/`](../vivado/README.md), where AMD's DMA and
+  interconnect take this place.
+* **The accelerator has no registers.** Its configuration travels in front of the data, so configuration and data cannot get out of step.
+* **The end of a result is unknown in advance** (compact maps, candidates). The receiver is started with room for the largest map, and TLAST ends the transfer; the length register then tells how many bytes have come.
+
+<!-- table:overlay -->
+| the overlay, after place and route |  | share of the XC7Z020 |
+|---|---|---|
+| look-up tables | 16,419 of 106,400 halves | 15 % |
+| flip-flops | 13,387 of 106,400 | 13 % |
+| DSP48E1 | 148 of 220 | 67 % |
+| block RAM, 36 Kb | 79 of 140 | 56 % |
+| clock | 127 MHz possible, **100 MHz used** |  |
+<!-- end -->
+
+<p align="center"><img src="../figures/diagrams/floorplan.png" width="100%"></p>
+
+The map shows where the cells lie on the chip. The processing system fills the upper left corner; the two ports enter the logic at its right edge. Block RAMs and DSP slices sit in fixed columns, and the adders, the
+requantisers and the control spread between them.
+
+### A layer is three transfers
 
 ```text
-S2MM:  start receiver, buffer B
-MM2S:  header of layer i             weights, multipliers, table: prepared once
-MM2S:  pixels from buffer A          where the previous layer left them
-wait for TLAST;  swap A and B
+receiver:  start with buffer B
+send:      header of layer i          weights, multipliers, table: prepared once
+send:      pixels from buffer A       where the previous layer left them
+wait for the end of the result;  swap A and B
 ```
 
 ## 11.2 Who owns which memory
@@ -55,8 +75,8 @@ Where the cut between logic and processor lies decides what the processor has to
 | all convolutions in logic, gated head | 10 to 19 | 115.5 | **126 to 134** | 9.7 × | 8.7 |
 <!-- end -->
 
-Processor times are those of the model in Section 3.4 (two cores, low and high memory latency), logic times are clock counts of the Verilog at 125 MHz. Register writes and cache
-maintenance of the driver come on top.
+Processor times are those of the model in Section 3.4 (two cores, low and high memory latency), logic times are clock counts of the Verilog at 125 MHz. Register accesses and cache
+maintenance of the driver come on top; in the simulation of the overlay, DMA, bus and registers add 0.2 to 0.3 % to the clocks of the head. The file in [`overlay/`](../overlay/README.md) runs its logic at 100 MHz, to leave a margin: the gated head then takes 40 ms instead of 32, and the frame one percent longer.
 
 ### Amdahl's law, twice
 
@@ -79,12 +99,15 @@ with two-dimensional transfers handles this without copies; with a plain DMA the
 ## 11.5 Input size
 
 <!-- table:sizes -->
-| input | AP on COCO128, integer throughout | small objects | processor only, ms | dense head in logic, ms | all convolutions in logic, ms |
+| input | AP on COCO val2017, integer throughout | small objects | processor only, ms | dense head in logic, ms | all convolutions in logic, ms |
 |---|---:|---:|---:|---:|---:|
-| 640 × 640 | 43.2 | 20.1 | 1,219 to 1,371 | 827 to 938 | 149 to 162 |
-| 480 × 480 | 43.0 | 13.9 | 694 to 785 | 472 to 539 | 86 to 93 |
-| 320 × 320 | 36.8 | 9.1 | 308 to 353 | 209 to 241 | 40 to 43 |
+| 640 × 640 | 36.1 | 17.4 | 1,219 to 1,371 | 827 to 938 | 149 to 162 |
+| 480 × 480 | 33.7 | 13.3 | 694 to 785 | 472 to 539 | 86 to 93 |
+| 320 × 320 | 27.6 | 6.2 | 308 to 353 | 209 to 241 | 40 to 43 |
 <!-- end -->
+
+From 640 to 480 pixels the detector loses 2.4 points of AP and needs 57 % of the time. At 320 it needs a quarter of the time and loses 8.5 points; the AP of small objects falls to about a third. The hardware is the same in all
+rows, because the size of a map is a field in the header of a layer.
 
 ---
 [Contents](README.md) · previous: [10 · Results](10-results.md) · next: [12 · On the board](12-board.md)

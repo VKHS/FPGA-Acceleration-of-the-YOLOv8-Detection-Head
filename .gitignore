@@ -8,3 +8,7 @@ obj_dir/
 *.fst
 .venv/
 .pytest_cache/
+/pynq/files/
+.ipynb_checkpoints/
+/overlay/vivado/
+*_boxes.jpg

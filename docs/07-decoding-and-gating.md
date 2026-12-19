@@ -101,8 +101,8 @@ COCO val2017, the best K candidates of a frame go into NMS:
 | 100 | 34.60 | 44.7 | 292 | 0.055 | 34.54 | 220 |
 | 200 | 35.97 | 49.7 | 969 | 0.13 | 35.84 | 561 |
 | 300 | 36.35 | 51.9 | 1,883 | 0.22 | 36.18 | 922 |
-| 500 | 36.56 | 53.8 | 4,036 | 0.39 | 36.36 | 1,555 |
-| 1,000 | 36.63 | 54.9 | 7,829 | 0.70 | 36.39 | 2,191 |
+| 500 | 36.56 | 53.8 | 4,036 | 0.40 | 36.36 | 1,555 |
+| 1,000 | 36.63 | 54.9 | 7,829 | 0.71 | 36.39 | 2,191 |
 <!-- end -->
 
 With the best 300 candidates the loss is 0.3 points, with 500 it is below 0.1. At a threshold of 0.25 the most crowded of the 5,000 photographs has 320 candidates on all scales together, so the list never fills.

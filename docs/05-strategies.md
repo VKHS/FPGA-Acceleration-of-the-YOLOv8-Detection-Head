@@ -86,8 +86,8 @@ DSP slices are scarce (220), LUTs are not (53,200, of which the accelerator uses
 
 <p align="center"><img src="../figures/results/multiplier_cost.png" width="100%"></p>
 
-An array of 288 products with 4-bit weights costs about 20,000 LUT. Placed beside the DSP array it would double the arithmetic of the class branch, and the gated
-frame of the next section would shrink from 32 to about 17 ms. What it costs in accuracy is the subject of Chapter 8. The array exists as a synthesised
+An array of 288 products with 4-bit weights costs about 20,000 LUT, and the weight memory can already feed it: its 2,304 bits per clock are 288 weights of 8 bits or 576 of 4 bits. Placed beside the DSP array it would double the arithmetic of the class branch,
+and the gated frame of the next section would shrink from 32 to about 17 ms. What it costs in accuracy is the subject of Chapter 8. The array exists as a synthesised
 block ([`rtl/alt/y8_mac_lut.v`](../rtl/alt/y8_mac_lut.v)); the accelerator of Chapter 6 uses DSP slices only.
 
 ## 5.7 Compute only what is needed
@@ -104,7 +104,7 @@ The other classic architecture gives every layer its own small engine and connec
 layers work at once. For this head on this chip:
 
 * **Weights.** All weights must be on the chip at the same time: 895 KB at 8 bits against 630 KB of block RAM. With 4 bits they fit, if every memory had
-  the ideal shape, and the accuracy falls by two to three points at strict IoU.
+  the ideal shape, and the AP falls by 2.0 points, by 2.7 at an IoU of 0.90 (Chapter 8).
 * **Balance.** Perfectly balanced engines on all 220 DSP slices would need 4.1 M clocks per frame. This is no better than the single engine with candidate gating
   (4.0 M clocks on 148 slices), which the streaming design cannot copy easily: its box engines would have to wait for the class engines of the same scale and buffer the feature map meanwhile.
 * **Flexibility.** The single engine runs any $3\times3$ or $1\times1$ layer. It computes all 63 convolutions of YOLOv8n without a change (Chapter 10).

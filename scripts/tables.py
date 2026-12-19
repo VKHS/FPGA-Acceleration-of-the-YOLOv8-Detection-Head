@@ -110,10 +110,8 @@ def scaling():
 
 def nms_ms(r):
     """NMS time on one Cortex-A9 core from the mean numbers of candidates and comparisons (experiments/post_profile.py)."""
-    d = load("post_profile")
-    f = d["fit_ms"]
-    n = r["candidates"] if r["limit"] is None else next(q["candidates"] for q in d["runs"] if q.get("limit") == r["limit"])
-    v = f["constant"] + f["candidate"] * n + f["comparison"] * r["nms_pairs"]
+    f = load("post_profile")["fit_ms"]
+    v = f["constant"] + f["candidate"] * r["kept"] + f["comparison"] * r["nms_pairs"]
     return f"{v:.3f}" if v < 0.1 else f"{v:.2f}"
 
 
@@ -301,7 +299,48 @@ def overview():
     return table(["", "result", "how it was obtained"], rows)
 
 
-BLOCKS = dict(official=official, budget=budget, post=post, ps=ps, ladder=ladder, implementation=implementation, scaling=scaling, thresholds=thresholds, limits=limits, single=single, precision=precision_main,
+def steps():
+    """Front page: the datasets from simple to medium."""
+    rows = []
+    for n in ORDER:
+        d = load(f"full_{n}_640")
+        a, b = d["modes"]["float"]["single"], d["modes"]["complete"]["single"]
+        rows.append([NAMES[n], f"{d['images']:,}", pc(a["AP"]), pc(b["AP"]), *[f"{pc(a[m])} → {pc(b[m])}" for m in ("AP50", "AP75", "AP90")]])
+    return table(["dataset", "images", "AP, floating point", "AP, integers", "AP50", "AP75", "AP90"], rows, ["---"] + ["---:"] * 6)
+
+
+def expected():
+    """Chapter 12: what the board has to show, at the threshold of pynq/measure.py."""
+    rows = []
+    for n in ORDER:
+        d = load(f"full_{n}_640")
+        rows.append([NAMES[n], f"{d['images']:,}", *[f"{100 * d['modes']['complete']['board'][m]:.2f}" for m in ("AP", "AP50", "AP75")]])
+    return table(["dataset", "images", "AP", "AP50", "AP75"], rows, ["---"] + ["---:"] * 4)
+
+
+def overlay():
+    b = load("overlay_build")
+    u, n = b["lut_halves"]
+    return table(["the overlay, after place and route", "", "share of the XC7Z020"],
+                 [["look-up tables", f"{u:,} of {n:,} halves", f"{100 * u / n:.0f} %"], ["flip-flops", f"{b['ff']:,} of {b['ff_of']:,}", f"{100 * b['ff'] / b['ff_of']:.0f} %"],
+                  ["DSP48E1", f"{b['dsp']} of 220", f"{100 * b['dsp'] / 220:.0f} %"], ["block RAM, 36 Kb", f"{b['bram36']:g} of 140", f"{100 * b['bram36'] / 140:.0f} %"],
+                  ["clock", f"{b['mhz']:.0f} MHz possible, **100 MHz used**", ""]])
+
+
+def readback():
+    v, b = load("overlay_verilog"), load("overlay_bitstream")
+    info, runs = b[0], [r for r in b if "work" in r]
+    c, q = info["cells"], info["processor_inputs"]
+    t = table(["read back from `y8head.bit`", ""],
+              [["bits without a meaning", info["bits_without_meaning"]], ["closed switches", f"{info['switches']:,}"],
+               ["cells", f"{c['LUT']:,} look-up tables, {c['LUT as memory'] + c['LUT as shift register']:,} as memory or shift register, {c['flip-flop']:,} flip-flops, {c['CARRY4']:,} carry chains, {c['DSP48E1']} DSP slices, {c['RAMB18']} block RAM halves"],
+               ["inputs of the processor block", f"{q['signal']} driven by the logic, {q['constant 0']:,} at zero, {q['open'] + q.get('constant 1', 0)} at one"]])
+    clocks = {r["test"].split(", ", 1)[1]: r["work"] for r in reversed(v)}
+    rows = [[r["test"].split(", ", 1)[1].replace(" x ", " × "), r["candidates"], "equal" if r["equal"] else "**differ**", f"{r['work']:,}", f"{clocks[r['test'].split(', ', 1)[1]]:,}", r["errors"]] for r in runs if "reset" not in r["test"]]
+    return t + "\n\n" + table(["simulation of the gates", "candidates", "records", "clocks in work", "clocks of the Verilog", "bus errors"], rows, ["---", "---:", "---", "---:", "---:", "---:"])
+
+
+BLOCKS = dict(steps=steps, expected=expected, overlay=overlay, readback=readback, official=official, budget=budget, post=post, ps=ps, ladder=ladder, implementation=implementation, scaling=scaling, thresholds=thresholds, limits=limits, single=single, precision=precision_main,
               weights=lambda: sweep_table("weight", (3, 4, 5, 6, 7, 8), "weight"), activations=lambda: sweep_table("act", (4, 5, 6, 7, 8, 10), "activation"), bias=bias, datasets=datasets, clocks=clocks,
               gated=gated_clocks, network=network, synthesis=synthesis, system=system, sizes=sizes, overview=overview)
 TEXTS = dict(gating=gating_text)
@@ -313,20 +352,22 @@ def values():
     o = load("check_official")["largest_difference"]
     arm = [x for x in a if x["build"].endswith("arm")]
     layers = sum(len(x["layers"]) for x in r if x["memory"] == "ideal") + len(n["layers"])
+    runs = {k: [x for x in load(f"overlay_{k}") if "work" in x] for k in ("verilog", "bitstream")}
+    frames = lambda k: f"{len(runs[k])} frames, {sum(x['candidates'] for x in runs[k])} records, {same(sum(not x['equal'] or x['errors'] > 0 for x in runs[k]))}"
     same = lambda bad: "**equal**" if not bad else f"**{bad} differ**"
     return dict(official=f"largest differences {o['features']:.0e}, {o['box_px']:.4f} pixels, {o['score']:.0e}".replace("e-0", "e-"),
                 hls=f"{words(sum(x['words'] for x in h))} words in {len(h)} simulations, {same(sum(not x['ok'] for x in h))}",
                 rtl=f"{words(sum(x['words'] for x in r))} words in {len(r)} simulations, {same(sum(not x.get('ok', True) for x in r))}",
                 net=f"{words(sum(x['words'] for x in n['layers']))} words, {same(sum(x['errors'] for x in n['layers']))}",
                 arm=f"{words(sum(x['words'] for x in arm))} logits of {len(arm)} photographs, {same(sum(x['int8_differences'] for x in arm))}",
-                clocks=f"{layers} layer runs, **equal**",
+                clocks=f"{layers} layer runs, **equal**", overlay=frames("verilog"), bitstream=frames("bitstream"),
                 system=f"{len(s)} photographs, {same(sum(not (x['features_equal'] and x['records_equal'] and x['detections_equal']) for x in s))}")
 
 
 def main(check=False):
     stale = []
     val = values()
-    for p in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
+    for p in [ROOT / "README.md", ROOT / "overlay" / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
         if not p.exists():
             continue
         old = new = p.read_text()

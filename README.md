@@ -13,30 +13,65 @@ different arithmetic. This repository shows what that is worth on a small FPGA:
 
 * a **processor-only engine** for the two Cortex-A9 cores, with a NEON loop that never waits;
 * a **feature-to-box accelerator** in HLS C++ and in Verilog: 288 multiply-accumulates per clock on 144 DSP slices, with threshold, box decoding and candidate packing in logic;
+* a **finished overlay**: [`y8head.bit` and `y8head.hwh`](overlay/README.md) for the PYNQ-Z2, and the [Python program of the processor side](pynq/README.md), with three notebooks;
 * a **precision study** that varies weights, activations and coordinates of the class branch and the box branch separately, measured at loose and at strict IoU;
-* a **chain of checks** from the published network to the routed design, in which every word of every implementation is compared.
+* a **chain of checks** from the published network to the bits in the configuration file, in which every word of every implementation is compared.
 
 <p align="center"><img src="figures/diagrams/overview.png" width="100%"></p>
+
+## Step by step: from one layer to five thousand photographs
+
+The project starts with the simplest input that can show an error and adds one difficulty at a time. Every step runs on the board and, without a board, on the simulated overlay of a PC.
+
+| step | input | question | run it |
+|---|---|---|---|
+| 1 | a drawn picture, one layer | do registers, DMA and arithmetic work? | [`1_first_layer.ipynb`](pynq/notebooks/1_first_layer.ipynb) |
+| 2 | **COCO8**, 8 photographs | does the logic find the same boxes as the processor alone? | [`2_simple_coco8.ipynb`](pynq/notebooks/2_simple_coco8.ipynb), `pynq/run.py --dataset coco8 --processor` |
+| 3 | **COCO128**, 128 photographs | how fast is it on everyday scenes? | [`3_medium_datasets.ipynb`](pynq/notebooks/3_medium_datasets.ipynb), `pynq/run.py --dataset coco128` |
+| 4 | **PASCAL VOC2007**, 4,952 photographs | and on a medium dataset with 20 classes? | `pynq/run.py --dataset voc07test` |
+| 5 | **COCO val2017**, 5,000 photographs | what does the detector lose to fixed point, at loose and strict IoU? | `pynq/run.py --dataset coco2017val` |
+
+<p align="center"><a href="docs/12-board.md"><img src="figures/results/first_layer.png" width="100%"></a></p>
+
+On a PYNQ-Z2, in a terminal of its Jupyter page ([over ssh](docs/12-board.md#122-prepare-the-board-once) there is one step more):
+
+```bash
+cd /home/xilinx/jupyter_notebooks
+git clone https://github.com/VKHS/FPGA-Acceleration-of-the-YOLOv8-Detection-Head yolov8 && cd yolov8
+python3 pynq/setup_board.py                      # once: compiles the engine, downloads weights and COCO8
+python3 pynq/run.py --dataset coco8 --processor  # loads overlay/y8head.bit, with and without the logic
+```
+
+Accuracy of the integer detector, dataset by dataset:
+
+<!-- table:steps -->
+| dataset | images | AP, floating point | AP, integers | AP50 | AP75 | AP90 |
+|---|---:|---:|---:|---:|---:|---:|
+| COCO8 | 8 | 72.7 | 71.0 | 90.3 → 88.3 | 79.1 → 76.8 | 54.8 → 50.9 |
+| COCO128 | 128 | 44.4 | 43.2 | 59.5 → 58.8 | 47.4 → 47.6 | 26.3 → 23.1 |
+| VOC2007 test | 4,952 | 60.4 | 59.7 | 81.7 → 81.1 | 67.0 → 66.5 | 31.4 → 30.7 |
+| COCO val2017 | 5,000 | 36.7 | 36.1 | 51.6 → 50.9 | 39.9 → 39.2 | 18.6 → 18.3 |
+<!-- end -->
 
 ## Results at a glance
 
 <!-- table:overview -->
 |  | result | how it was obtained |
 |---|---|---|
-| **accuracy** of the integer head, COCO128 | 44.31 AP, floating point 44.45 | evaluated |
-| the same with integer backbone and neck | 43.25 AP | evaluated |
+| **accuracy** of the integer head, COCO val2017 | 36.64 AP, floating point 36.71 | evaluated |
+| the same with integer backbone and neck | 36.13 AP | evaluated |
 | **head on two Cortex-A9 cores** | 447 to 495 ms | ARM code, processor model |
 | **head in logic**, every cell | 52.6 ms | RTL simulation, 125 MHz |
 | **head in logic**, boxes only at candidates | 32.1 ms on average over COCO val2017 | RTL clock model, 125 MHz |
 | complete frame: processor only | 1,219 to 1,371 ms | model |
 | complete frame: head in logic | 804 to 910 ms | model + RTL |
 | complete frame: all convolutions in logic | 126 to 134 ms | model + RTL |
-| resources of the XC7Z020 | 9,139 LUT (17 %), 148 DSP (67 %), 79 BRAM36 (56 %) | synthesis |
-| clock | 134 to 142 MHz | place and route, three seeds |
+| resources of the XC7Z020 | 8,970 LUT (17 %), 148 DSP (67 %), 79 BRAM36 (56 %) | synthesis |
+| clock | 126 to 135 MHz | place and route, three seeds |
 <!-- end -->
 
-Accuracies are measured on the datasets, clock counts come from cycle-accurate simulation of the Verilog, processor times from a model of the Cortex-A9 that executes the real machine code. No number was
-measured on a board; [chapter 12](docs/12-board.md) is the recipe for doing so.
+Accuracies are measured on the datasets, clock counts come from cycle-accurate simulation of the Verilog, processor times from a model of the Cortex-A9 that executes the real machine code. No board was
+available: the bitstream has been [read back into gates and simulated](docs/09-verification.md#96-the-bits-themselves) with the driver, but not yet loaded into a chip, and no number was measured on one. [Chapter 12](docs/12-board.md) is the recipe for doing so.
 
 ## Contents
 
@@ -50,10 +85,10 @@ measured on a board; [chapter 12](docs/12-board.md) is the recipe for doing so.
 | 6 | [The accelerator](docs/06-accelerator.md) | datapath, control, packets, timing closure; Verilog and HLS C++ side by side |
 | 7 | [Boxes only where they are needed](docs/07-decoding-and-gating.md) | box decoder, candidate gating, confidence threshold, candidate limit |
 | 8 | [Precision of the two branches](docs/08-precision.md) | weights, activations, coordinates, at loose and strict IoU |
-| 9 | [Verification](docs/09-verification.md) | who is compared with whom, and on how many words |
+| 9 | [Verification](docs/09-verification.md) | who is compared with whom, on how many words, down to the bits of the file |
 | 10 | [Results](docs/10-results.md) | from COCO8 to COCO val2017: accuracy, clocks, resources |
-| 11 | [The system](docs/11-system.md) | block design, buffers, transfers, frame time of every split |
-| 12 | [On the board](docs/12-board.md) | bitstream, driver, what to measure |
+| 11 | [The system](docs/11-system.md) | overlay, buffers, transfers, frame time of every split |
+| 12 | [On the board](docs/12-board.md) | from one layer to COCO val2017: files, commands, what to measure |
 | | [References](docs/references.md) | papers, manuals, tools, photographs |
 
 ## A short tour
@@ -97,7 +132,13 @@ With fewer bits the class branch loses a similar share of the AP at every IoU li
 
 <p align="center"><a href="docs/10-results.md"><img src="figures/results/qualitative.png" width="100%"></a></p>
 
-## Try it
+### From Verilog to the bitstream, and back
+
+The file for the chip is made with open-source tools, so it gets a test of its own: the bits are turned back into gates and have to pass the same simulation as the Verilog, word for word and clock for clock.
+
+<p align="center"><a href="docs/09-verification.md#96-the-bits-themselves"><img src="figures/diagrams/bitstream.png" width="100%"></a></p>
+
+## Try it without a board
 
 ```bash
 git clone https://github.com/VKHS/FPGA-Acceleration-of-the-YOLOv8-Detection-Head && cd FPGA-Acceleration-of-the-YOLOv8-Detection-Head
@@ -106,6 +147,7 @@ pip install -r requirements.txt && sudo apt-get install -y g++ verilator
 python -m pytest -q tests                          # a whole head with random weights on the Verilog and the HLS C++, no download
 python experiments/full_network.py coco8:640       # accuracy on eight images: floating point, integer head, integer throughout
 python sim/test_rtl.py --images 1                  # a real photograph through the Verilog, every word compared
+python pynq/setup_board.py && python pynq/run.py --dataset coco8 --simulate      # the board program on the simulated overlay
 ```
 
 [`scripts/run_all.sh`](scripts/run_all.sh) reproduces everything, with the time of every step. GitHub runs the tests on each push and keeps the result files as artifacts; the workflow can also be started by hand with a larger
@@ -119,8 +161,9 @@ dataset (*Actions → verification → Run workflow*).
 | [`ps/`](ps/README.md) | the engine for the Cortex-A9, with its profiler |
 | [`hls/`](hls/README.md), [`rtl/`](rtl/README.md) | the accelerator in C++ and in Verilog |
 | [`sim/`](sim/README.md), [`tb/`](tb), [`tests/`](tests) | verification |
-| [`syn/`](syn/README.md), [`impl/`](impl/README.md), [`vivado/`](vivado/README.md) | synthesis, place and route, block design |
-| [`pynq/`](pynq/README.md) | driver and deployment |
+| [`overlay/`](overlay/README.md) | **bitstream and hardware description**, the Verilog around the accelerator, and the tools that make and check the file |
+| [`pynq/`](pynq/README.md) | **the program of the processor**: driver, setup, measurements, notebooks |
+| [`syn/`](syn/README.md), [`impl/`](impl/README.md), [`vivado/`](vivado/README.md) | synthesis, place and route of the accelerator, block design for AMD's tools |
 | [`experiments/`](experiments/README.md), [`results/`](results/README.md), [`figures/`](figures/README.md) | studies, numbers, figures |
 | [`docs/`](docs/README.md), [`data/`](data/README.md) | the twelve chapters; datasets and weights (downloaded, not stored) |
 

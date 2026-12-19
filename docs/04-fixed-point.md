@@ -37,7 +37,7 @@ border of the map, where a missing pixel has the value 0 and therefore the code 
   the input channel it multiplies, since errors on quiet channels do not matter.
 * **Bias correction.** Rounded weights have a small average error, which shifts the output of a channel by a constant. The
   constant is known (mean weight error × mean input) and is folded into the bias [10]. At 8 bits this changes nothing; at 4 bits it
-  is worth points of AP (Chapter 8).
+  is worth 0.2 to 0.3 points of AP (Section 8.8).
 
 There is no training and no fine-tuning anywhere in this repository: the accuracies are those of the published weights.
 

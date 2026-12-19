@@ -61,7 +61,7 @@ def precision_bits():
             ax.legend(h, ["AP at IoU 0.50", "AP at IoU 0.75", "AP at IoU 0.90"], loc="lower right")
         ys = np.concatenate([l.get_ydata() for ax in axes[row] for l in ax.lines if len(l.get_ydata()) > 2])
         axes[row, 0].set_ylim(ys.min() * 1.1, max(ys.max(), 0) + 0.08 * abs(ys.min()))
-    fig_title(fig, f"Fewer bits hurt the box branch at strict IoU, the class branch at every IoU ({dataset_note(d)})")
+    fig_title(fig, f"Fewer bits hurt the box branch at strict IoU, the class branch at loose IoU ({dataset_note(d)})")
     return save_plot(fig, "precision_bits")
 
 
@@ -86,7 +86,7 @@ def iou_profile():
         h = [plt.Line2D([], [], color=c_, marker="o", lw=2, mec=PAPER, mew=1.2) for c_ in (BOX, CLS)]
         ax.legend(h, ["in the box branch", "in the class branch"], loc="lower left")
     axes[0].set_ylabel("AP change, % of the floating-point AP")
-    fig_title(fig, f"Class errors cost the same share of the AP at every IoU; box errors cost more the stricter the IoU ({dataset_note(d)})")
+    fig_title(fig, f"Class errors cost a similar share of the AP at every IoU; box errors cost more the stricter the IoU ({dataset_note(d)})")
     return save_plot(fig, "iou_profile")
 
 
@@ -193,7 +193,7 @@ def thresholds():
         ax.legend(loc="lower left" if ax is a else "lower right")
     for ax, xs, rows in ((c, conf, single), (e, [r["limit"] for r in lim], lim)):
         for key, col, lab in (("candidates", CLS, "candidates"), ("nms_pairs", PS, "pairs compared in NMS")):
-            v = np.array([r[key] if not (key == "candidates" and r["limit"]) else min(r["limit"], r["candidates"]) for r in rows])
+            v = np.array([r["kept" if key == "candidates" else key] for r in rows])
             ax.plot(xs, v, color=col)
             ring(ax, xs, v, col, label=lab)
         ax.set_yscale("log")

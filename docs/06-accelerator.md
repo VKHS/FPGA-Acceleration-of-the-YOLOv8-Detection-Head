@@ -74,18 +74,20 @@ limited the clock during development, and what replaced them:
 | "is this the last input group and the last output group?" | both answers kept in registers, computed one step ahead |
 | `free` and `slack` with the row length added in the same clock | the gain is registered; the loader learns of a freed row one clock later |
 | enables of the weight registers, derived from the state machine across the chip | beat number decoded and registered next to them |
+| adder trees that synthesis merges into compressors, which need so many wires that the overlay could not be routed | sign extension written out by hand, so every addition stays one carry chain |
+| "does the next burst still fit into the buffer?" in the DMA of the overlay | the comparison has a clock of its own |
 
 Placed and routed on the PYNQ-Z2's XC7Z020-1 with the open-source flow (Yosys, nextpnr):
 
 <!-- table:implementation -->
 | after place and route |  |  |
 |---|---|---|
-| LUT | 14,828 of 106,400 half-LUTs | 14 % |
-| flip-flops | 12,259 of 106,400 | 12 % |
-| block RAM | 77 of 36 Kb + 4 of 18 Kb, of 140 | 56 % |
+| LUT | 14,920 of 106,400 half-LUTs | 14 % |
+| flip-flops | 12,253 of 106,400 | 12 % |
+| block RAM | 65 of 36 Kb + 28 of 18 Kb, of 140 | 56 % |
 | DSP48E1 | 148 of 220 | 67 % |
-| **clock, target 125 MHz** | **140, 134, 142 MHz** (seeds 1, 2, 3) | met |
-| clock, target 150 MHz | 128 MHz (seed 1) | not met |
+| **clock, target 125 MHz** | **130, 135, 126 MHz** (seeds 1, 2, 3) | met |
+| clock, target 150 MHz | 130 MHz (seed 1) | not met |
 <!-- end -->
 
 <p align="center"><img src="../figures/results/resources.png" width="100%"></p>
@@ -140,11 +142,11 @@ The HLS version is the place to start reading and changing things; the Verilog v
 <!-- table:scaling -->
 | outputs per clock | products per clock | LUT | FF | DSP | BRAM36 | dense head, ms at 125 MHz | fits the XC7Z020 |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2 | 144 | 4,362 | 6,938 | 74 | 45 | 104.3 | yes |
-| 4 | 288 | 6,426 | 10,858 | 148 | 78 | 52.6 | yes |
-| 8 | 576 | 10,582 | 18,699 | 296 | 144 | 26.8 | no |
+| 2 | 144 | 4,290 | 6,809 | 74 | 45 | 104.3 | yes |
+| 4 | 288 | 6,263 | 10,600 | 148 | 78 | 52.6 | yes |
+| 8 | 576 | 10,197 | 18,183 | 296 | 144 | 26.8 | no |
 
-Synthesis without class filter, marks and box decoder. With them the 4-output machine, the one that this repository uses, has 9,139 LUT, 12,420 flip-flops, 148 DSP and 79 BRAM36.
+Synthesis without class filter, marks and box decoder. With them the 4-output machine, the one that this repository uses, has 8,970 LUT, 12,162 flip-flops, 148 DSP and 79 BRAM36.
 <!-- end -->
 
 ---

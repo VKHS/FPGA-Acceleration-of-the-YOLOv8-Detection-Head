@@ -8,11 +8,13 @@ Written by the scripts, read by the figures and by `scripts/tables.py`. Nothing 
 | `float_reference.json` | `experiments/float_reference.py` | AP of the floating-point network on four datasets, per class and per IoU |
 | `check_official.json`, `check_ap.json` | `experiments/check_*.py` | comparison with the official package and with `pycocotools` |
 | `precision_<dataset>.json` | `experiments/precision_study.py` | 143 pairs of settings: AP, box errors, candidate counts |
-| `full_<dataset>_<size>.json` | `experiments/full_network.py` | AP of the integer head and of the integer network |
+| `full_<dataset>_<size>.json` | `experiments/full_network.py` | AP of the integer head and of the integer network; `board`: at the threshold with which the board is evaluated |
 | `candidates_<dataset>.json` | `experiments/candidate_study.py` | thresholds, candidate limits, distribution of the clocks |
 | `accumulator_bounds.json` | `experiments/accumulator_bounds.py` | largest possible sum of every layer |
 | `hls_csim.json`, `rtl_sim.json`, `rtl_network.json` | `sim/test_hls.py`, `test_rtl.py`, `test_rtl_network.py` | words compared, clocks of every layer |
 | `ps_engine.json`, `system_sim.json` | `sim/test_ps.py`, `test_system.py` | ARM engine, complete system |
+| `overlay_verilog.json`, `overlay_bitstream.json` | `sim/test_overlay.py` | driver and overlay: the Verilog, and the gates in `y8head.bit` |
+| `overlay_build.json`, `overlay_cells.npz` | `overlay/summary.py` | resources, clock and size of the overlay, position of every cell |
 | `ps_profile.json`, `post_profile.json` | `experiments/ps_profile.py`, `post_profile.py` | clocks, cache misses and times on the Cortex-A9; NMS against candidates and comparisons |
 | `synthesis.json`, `implementation.json` | `syn/synth.py`, `impl/summary.py` | resources, clock |
 | `strategies.json`, `system.json` | `experiments/strategies.py`, `system.py` | ladder of designs, frame times |

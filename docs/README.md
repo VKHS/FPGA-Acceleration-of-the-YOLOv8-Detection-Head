@@ -10,10 +10,10 @@
 | 6 | [The accelerator](06-accelerator.md) | datapath, control, packet format, timing closure; the Verilog and the HLS C++ version |
 | 7 | [Boxes only where they are needed](07-decoding-and-gating.md) | the box decoder, candidate gating, confidence threshold and candidate limit |
 | 8 | [Precision of the two branches](08-precision.md) | weights, activations and coordinates, one at a time and together, at loose and strict IoU |
-| 9 | [Verification](09-verification.md) | who is compared with whom, and on how many words |
+| 9 | [Verification](09-verification.md) | who is compared with whom, on how many words, down to the bits of the configuration file |
 | 10 | [Results](10-results.md) | from COCO8 to COCO val2017: accuracy, clocks, resources |
-| 11 | [The system](11-system.md) | block design, buffers, transfers, frame time of every split |
-| 12 | [On the board](12-board.md) | building the bitstream, running the detector, what to measure |
+| 11 | [The system](11-system.md) | the overlay, buffers, transfers, frame time of every split |
+| 12 | [On the board](12-board.md) | from one layer to COCO val2017: files, commands, what to measure |
 | | [References](references.md) | papers, manuals, tools, photographs |
 
 The tables between `<!-- table:... -->` marks are written by [`scripts/tables.py`](../scripts/tables.py) from the files in [`results/`](../results/README.md).

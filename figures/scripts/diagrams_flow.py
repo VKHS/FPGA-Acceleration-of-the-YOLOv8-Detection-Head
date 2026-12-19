@@ -48,40 +48,6 @@ def partitions():
     return c.save("partitions")
 
 
-def block_design():
-    c = Canvas(11, 6.2)
-    c.text(0.3, 5.98, "The system on the Zynq-7020: one DMA engine on one high-performance port", size=BASE + 1, ha="left")
-    c.frame(0.25, 0.35, 3.5, 5.3, "Processing system", kind="ps", fill="#f7f5fe")
-    c.frame(4.5, 0.35, 6.25, 5.3, "Programmable logic, one clock (FCLK0, 125 MHz)", kind="pl", fill="#f7fcfa")
-    c.block(0.5, 4.1, 3.05, 1.05, "Cortex-A9 × 2", "backbone and neck with NEON;\nbuilds packets once, starts the DMA;\nNMS on the candidates", kind="ps")
-    c.block(0.5, 2.95, 3.05, 0.62, "DDR3 controller", "512 MB, 16 bit, 1,050 Mb/s per pin", kind="mem")
-    c.lines(0.5, 2.62, ["contiguous buffers (CMA)"], ha="left", color=SOFT)
-    b = [("18 layer headers", "weights, tables: 1.0 MB, fixed"), ("P3, P4, P5", "from the neck: 0.72 MB"), ("two working maps", "0.51 MB each, reused"), ("records", "16 bytes per candidate")]
-    for i, (t, s) in enumerate(b):
-        c.block(0.5, 2.02 - i * 0.5, 3.05, 0.44, "", kind="mem", radius=0.03)
-        c.text(0.6, 2.24 - i * 0.5, t, ha="left", bold=True, size=TICK)
-        c.text(3.45, 2.24 - i * 0.5, s, ha="right", color=SOFT)
-    c.arrow([(1.2, 4.1), (1.2, 3.57)], both=True, color=PS)
-    # PL side
-    c.block(4.7, 3.95, 1.3, 1.15, "AXI\nSmartConnect", "32-bit control\nfrom port GP0", kind="none", size=NOTE)
-    c.block(6.4, 1.55, 1.5, 3.0, "AXI DMA", "64 bit, bursts of\n16 words;\n\nMM2S: header,\nthen pixels\n\nS2MM: results,\nends at TLAST", kind="none")
-    c.block(8.65, 1.55, 1.9, 3.0, "Accelerator", "18 layers per frame\non one engine;\n\nno registers to set:\nthe header of a\nlayer carries its\nconfiguration", kind="pl", lw=2)
-    c.block(4.7, 1.8, 1.3, 1.0, "AXI\nSmartConnect", "64-bit data\nto port HP0", kind="none", size=NOTE)
-    c.arrow([(3.55, 4.65), (4.7, 4.65)], color=PS)
-    c.text(4.12, 4.78, "GP0", color=SOFT)
-    c.arrow([(6.0, 4.3), (6.4, 4.3)], color=SOFT)
-    c.arrow([(3.55, 3.15), (4.02, 3.15), (4.02, 2.3), (4.7, 2.3)], both=True, color=PL, lw=2)
-    c.text(4.24, 2.75, "HP0", color=SOFT)
-    c.arrow([(6.0, 2.5), (6.4, 2.5)], color=PL, lw=2)
-    c.arrow([(6.4, 2.1), (6.0, 2.1)], color=PL, lw=2)
-    c.arrow([(7.9, 3.6), (8.65, 3.6)], color=PL, lw=2.6, label="64 bit", off=(0, 0.13))
-    c.arrow([(8.65, 2.4), (7.9, 2.4)], color=PL, lw=2.6, label="64 bit", off=(0, 0.13))
-    c.lines(4.7, 1.15, ["For every layer the driver starts the receiver, sends the header, sends the pixels from where they",
-                        "already lie, and waits for TLAST. The class filter returns the number of candidates, so the driver",
-                        "skips the three box layers of a scale without any."], ha="left", color=SOFT, gap=0.2)
-    return c.save("block_design")
-
-
 def packet():
     from y8head.graph import head_layers
     from y8head.perf import load_clocks
@@ -198,11 +164,12 @@ def widths():
 def verification():
     """Who is compared with whom, and on how many words."""
     sys.path.insert(0, str(ROOT / "scripts"))
-    h, r, n, a, s, o = (load(k) for k in ("hls_csim", "rtl_sim", "rtl_network", "ps_engine", "system_sim", "check_official"))
+    h, r, n, a, s, o, b = (load(k) for k in ("hls_csim", "rtl_sim", "rtl_network", "ps_engine", "system_sim", "check_official", "overlay_bitstream"))
     m = lambda v: f"{v / 1e6:.1f} million"
     arm = [x for x in a if x["build"].endswith("arm")]
     assert all(x["ok"] for x in h) and all(x["ok"] for x in r) and not sum(x["errors"] for x in n["layers"]) and not sum(x["int8_differences"] for x in arm)
     assert all(x["features_equal"] and x["records_equal"] and x["detections_equal"] for x in s)
+    assert all(x["equal"] and not x["errors"] for x in b if "work" in x)
     c = Canvas(11, 5.55)
     c.text(0.3, 5.33, "The chain of comparisons: one change of accuracy, then equal words", size=BASE + 1, ha="left")
     y = 4.0
@@ -225,16 +192,18 @@ def verification():
     for x, t, k, sub, n1, n2 in cols:
         c.arrow([(x + 1.15, bus), (x + 1.15, 2.93)])
         c.block(x, 1.95, 2.3, 0.98, t, f"{sub}\n{n1} {n2}", kind=k)
-    c.block(3.0, 0.35, 5.0, 1.0, "The whole system", f"ARM code, board driver and Verilog in one loop:\nfeature maps, records and detections of {len(s)} frames equal", kind="none", lw=1.6)
+    c.block(3.0, 0.35, 5.0, 1.0, "The whole system", f"ARM code, board driver and overlay in one loop:\nfeature maps, records and detections of {len(s)} frames equal", kind="none", lw=1.6)
     for x0, x1 in ((4.15, 4.15), (9.55, 7.2)):
         c.arrow([(x0, 1.95), (x0, 1.62), (x1, 1.62), (x1, 1.35)] if x0 != x1 else [(x0, 1.95), (x1, 1.35)])
     c.block(0.3, 0.35, 2.3, 1.0, "Clock model", "equal to the simulation\nin every layer", kind="none")
     c.arrow([(3.5, 1.95), (3.5, 1.62), (1.45, 1.62), (1.45, 1.35)])
-    c.block(8.4, 0.35, 2.3, 1.0, "Place and route", "XC7Z020-1, 125 MHz\nmet with three seeds", kind="none")
+    photos = sum("640 x 640" in x.get("test", "") for x in b)
+    c.block(8.4, 0.35, 2.3, 1.0, "Bitstream", f"gates read back from y8head.bit:\n{photos} frames equal, clocks too", kind="pl")
+    c.arrow([(8.0, 0.85), (8.4, 0.85)])
     return c.save("verification")
 
 
 if __name__ == "__main__":
-    fs = dict(partitions=partitions, block_design=block_design, packet=packet, timeline=timeline, widths=widths, verification=verification)
+    fs = dict(partitions=partitions, packet=packet, timeline=timeline, widths=widths, verification=verification)
     pick = sys.argv[1:] or list(fs)
     sys.exit(not all([fs[n]() for n in pick]))
