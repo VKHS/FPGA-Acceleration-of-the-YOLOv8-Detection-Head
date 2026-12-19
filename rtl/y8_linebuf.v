@@ -62,8 +62,21 @@ module y8_linebuf #(parameter AW = 9) (
     end
 endmodule
 
-// Simple dual-port block RAM with registered address and output register: data three clocks after the address.
+// Simple dual-port block RAM with registered address and output register: data three clocks after the address. The word
+// is kept in two halves of at most 36 bits, which costs the same blocks as one word of 72 and avoids a fault of the
+// open-source synthesis (docs/09-verification.md, Section 9.6).
 module y8_ram #(parameter W = 64, AW = 9) (
+    input  wire          clk, we,
+    input  wire [AW-1:0] wa, ra,
+    input  wire [W-1:0]  wd,
+    output wire [W-1:0]  rd
+);
+    localparam H = W / 2;
+    y8_ram_half #(H, AW)     lo (.clk(clk), .we(we), .wa(wa), .ra(ra), .wd(wd[H-1:0]), .rd(rd[H-1:0]));
+    y8_ram_half #(W - H, AW) hi (.clk(clk), .we(we), .wa(wa), .ra(ra), .wd(wd[W-1:H]), .rd(rd[W-1:H]));
+endmodule
+
+module y8_ram_half #(parameter W = 32, AW = 9) (
     input  wire          clk, we,
     input  wire [AW-1:0] wa, ra,
     input  wire [W-1:0]  wd,

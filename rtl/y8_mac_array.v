@@ -32,30 +32,36 @@ module y8_mac_array #(parameter NO = 4) (
     endgenerate
 endmodule
 
-// Sum of 36 signed W-bit numbers and 36 single bits, three clocks.
+// Sum of 36 signed W-bit numbers and 36 single bits, three clocks. Every addition has two operands and a sign that is
+// extended by hand: one carry chain each. Written as one long signed sum, the tree comes out of synthesis either like
+// this or as 3:2 compressors in LUTs, depending on the names around it; the compressors need a tenth more wires.
 module y8_tree36 #(parameter W = 17) (
     input  wire              clk,
     input  wire [36*W-1:0]   a,
     input  wire [35:0]       c,
     output reg signed [24:0] s
 );
-    reg signed [W+1:0] l1 [0:8];
-    reg signed [W+3:0] l2 [0:2];
-    reg [2:0] c1 [0:8];
-    reg [4:0] c2 [0:2];
+    reg  [W+1:0] l1 [0:8];
+    reg  [W+3:0] l2 [0:2];
+    reg  [2:0]   c1 [0:8];
+    reg  [4:0]   c2 [0:2];
     integer j;
-    function signed [W+1:0] ext(input [W-1:0] v);
-        ext = {{2{v[W-1]}}, v};
-    endfunction
+    function [W:0] add1(input [W-1:0] x, y);   add1 = {x[W-1], x} + {y[W-1], y};       endfunction
+    function [W+1:0] add2(input [W:0] x, y);   add2 = {x[W], x} + {y[W], y};           endfunction
+    function [W+2:0] add3(input [W+1:0] x, y); add3 = {x[W+1], x} + {y[W+1], y};       endfunction
+    function [W+3:0] add4(input [W+2:0] x, input [W+1:0] y); add4 = {x[W+2], x} + {{2{y[W+1]}}, y}; endfunction
+    wire [W+4:0] m0 = {l2[0][W+3], l2[0]} + {l2[1][W+3], l2[1]};
+    wire [W+4:0] m1 = {l2[2][W+3], l2[2]} + {{(W-2){1'b0}}, {2'b0, c2[0]} + {2'b0, c2[1]} + {2'b0, c2[2]}};
+    wire [W+5:0] m  = {m0[W+4], m0} + {m1[W+4], m1};
     always @(posedge clk) begin
         for (j = 0; j < 9; j = j + 1) begin
-            l1[j] <= (ext(a[(4*j)*W +: W]) + ext(a[(4*j+1)*W +: W])) + (ext(a[(4*j+2)*W +: W]) + ext(a[(4*j+3)*W +: W]));
+            l1[j] <= add2(add1(a[(4*j)*W +: W], a[(4*j+1)*W +: W]), add1(a[(4*j+2)*W +: W], a[(4*j+3)*W +: W]));
             c1[j] <= {2'b0, c[4*j]} + {2'b0, c[4*j+1]} + {2'b0, c[4*j+2]} + {2'b0, c[4*j+3]};
         end
         for (j = 0; j < 3; j = j + 1) begin
-            l2[j] <= l1[3*j] + l1[3*j+1] + l1[3*j+2];
+            l2[j] <= add4(add3(l1[3*j], l1[3*j+1]), l1[3*j+2]);
             c2[j] <= {2'b0, c1[3*j]} + {2'b0, c1[3*j+1]} + {2'b0, c1[3*j+2]};
         end
-        s <= l2[0] + l2[1] + l2[2] + $signed({1'b0, c2[0] + 6'd0}) + $signed({1'b0, {1'b0, c2[1]} + {1'b0, c2[2]}});
+        s <= {{(19-W){m[W+5]}}, m};
     end
 endmodule

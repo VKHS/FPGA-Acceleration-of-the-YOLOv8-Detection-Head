@@ -15,16 +15,16 @@ module y8_requant (
 );
     reg signed [24:0] acc, a1;
     reg [15:0]        m0;
-    reg signed [17:0] b1;
+    reg signed [16:0] b1;
     reg [3:0]         s0, s1, s2, s3, s4;
-    reg signed [42:0] m;
+    reg signed [41:0] m;                 // exactly the bits of a 25 x 17 bit product: Yosys 0.33 loses a repeated sign bit
     reg signed [47:0] c, p;
     reg signed [31:0] v1, v2;
     reg signed [10:0] v;
     wire [47:0] one = 48'd1;
     always @(posedge clk) begin
         acc <= sum + bias;               m0 <= mul;            s0 <= s;
-        a1  <= acc;                      b1 <= {2'b0, m0};     s1 <= s0;
+        a1  <= acc;                      b1 <= {1'b0, m0};     s1 <= s0;
         m   <= a1 * b1;                  c  <= one << (5'd15 + s1);  s2 <= s1;
         p   <= m + c;                                          s3 <= s2;
         case (s3[3:2])
