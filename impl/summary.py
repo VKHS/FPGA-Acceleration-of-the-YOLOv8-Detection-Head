@@ -16,4 +16,6 @@ for d in sorted((ROOT / "build" / "impl").glob("f*_s*")):
     mhz, seed = re.match(r"f(\d+)_s(\d+)", d.name).groups()
     runs.append(dict(target_mhz=int(mhz), seed=int(seed), max_mhz=float(f[-1]), met=float(f[-1]) >= int(mhz), utilisation=use))
     print(d.name, f[-1], "MHz", {k: v for k, v in use.items() if v[0]})
+if not runs:
+    raise SystemExit("no finished runs in build/impl: start impl/run.sh first")
 (ROOT / "results" / "implementation.json").write_text(json.dumps(dict(device="xc7z020clg400-1", tool="nextpnr-himbaechel, Xilinx", runs=runs), indent=1) + "\n")

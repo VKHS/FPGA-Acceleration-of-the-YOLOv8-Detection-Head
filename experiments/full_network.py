@@ -4,7 +4,8 @@
     head         floating-point features, integer head and decoder (the saved-feature configuration)
     complete     integer arithmetic from the pixels to the boxes
 
-Sizes other than 640 use the calibration made at 640. `single` keeps the best class of a cell, as the hardware does.
+Sizes other than 640 use the calibration made at 640. `single` keeps the best class of a cell, as the hardware does; `board` is
+`single` at the threshold with which pynq/measure.py evaluates a dataset, so it is what a PYNQ-Z2 has to show.
 """
 import argparse
 import multiprocessing as mp
@@ -14,6 +15,23 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import RESULTS, ROOT, Bits, Calibration, Decode, build_branch, core, data, decode_int, ev, np, save
+
+
+BOARD = 0.01
+
+
+def at_least(d, conf):
+    """What a higher threshold leaves of these detections. NMS goes down from the best score, so a low score never removes a higher one."""
+    image, box, score, cls = d.arrays()
+    keep = score >= conf
+    out = ev.Detections()
+    out.parts.append((image[keep], box[keep], score[keep], cls[keep]))
+    return out
+
+
+def summary(d, ds):
+    m = ev.average_precision(d, ds.gt, ds.classes, len(ds.images))
+    return {k: m[k] for k in ("AP", "AP50", "AP75", "AP90", "APs", "APm", "APl", "AR", "per_iou")}
 
 
 def work(k, workers, ds, size, q):
@@ -62,10 +80,11 @@ if __name__ == "__main__":
             d = ev.Detections()
             for r in res:
                 d.parts += r[1][n]
-            m = ev.average_precision(d, ds.gt, ds.classes, len(ds.images))
+            rec.setdefault(n[0], {})[n[1]] = m = summary(d, ds)
+            if n[1] == "single":
+                rec[n[0]]["board"] = summary(at_least(d, BOARD), ds)
             if a.keep and n[1] == "single":
                 a.keep.mkdir(parents=True, exist_ok=True)
                 np.savez_compressed(a.keep / f"{name}_{size}_{n[0]}.npz", **dict(zip(("image", "box", "score", "cls"), d.arrays())))
-            rec.setdefault(n[0], {})[n[1]] = {k: m[k] for k in ("AP", "AP50", "AP75", "AP90", "APs", "APm", "APl", "AR", "per_iou")}
             print(f"{name} {size} {n[0]:9s} {n[1]:6s} AP {m['AP']*100:5.2f}  AP50 {m['AP50']*100:5.2f}  AP75 {m['AP75']*100:5.2f}  AP90 {m['AP90']*100:5.2f}", flush=True)
         save(f"full_{name}_{size}", dict(dataset=name, size=size, images=len(ds.images), modes=rec))

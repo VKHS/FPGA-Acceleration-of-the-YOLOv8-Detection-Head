@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import RESULTS, ROOT, Bits, Calibration, Decode, build_branch, core, data, decode_int, ev, np, save
 
 from y8head.perf import dilate, head_clocks
+from y8head.program import MAX_CAND
 
 CONF = (0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.15, 0.25, 0.35, 0.5)
 LIMITS = (10, 25, 50, 100, 200, 300, 500, 1000)
@@ -75,12 +76,12 @@ if __name__ == "__main__":
                 d.parts += r[1][n]
             m = ev.average_precision(d, ds.gt, ds.classes, len(ds.images))
             s = np.concatenate([r[2][n] for r in res])
-            out.append(dict(mode=mode, conf=conf, limit=lim, candidates=float(s[:, 0].mean()), candidates_p99=float(np.percentile(s[:, 0], 99)),
+            out.append(dict(mode=mode, conf=conf, limit=lim, candidates=float(s[:, 0].mean()), kept=float(np.minimum(s[:, 0], lim or 1 << 30).mean()), candidates_p99=float(np.percentile(s[:, 0], 99)),
                             candidates_max=int(s[:, 0].max()), nms_pairs=float(s[:, 1].mean()), nms_pairs_p99=float(np.percentile(s[:, 1], 99)),
                             detections=float(s[:, 2].mean()), **{k: m[k] for k in ("AP", "AP50", "AP75", "AP90", "AR")}))
             print(f"{name} {mode:6s} conf {conf:<6} limit {str(lim):>5s}  AP {m['AP']*100:5.2f}  AR {m['AR']*100:5.2f}  candidates {out[-1]['candidates']:7.1f} (max {out[-1]['candidates_max']})  pairs {out[-1]['nms_pairs']:.0f}", flush=True)
         g = np.concatenate([r[3] for r in res])                       # [image, threshold, 7]
         gating = [dict(conf=c, cells=g[:, j, :3].mean(0), dilated=g[:, j, 3:6].mean(0), clocks_mean=g[:, j, 6].mean(),
                        clocks_p50=np.percentile(g[:, j, 6], 50), clocks_p99=np.percentile(g[:, j, 6], 99), clocks_max=int(g[:, j, 6].max()),
-                       clocks_min=int(g[:, j, 6].min()), histogram=np.histogram(g[:, j, 6], bins=40, range=(3.8e6, 6.6e6))[0]) for j, c in enumerate(CONF)]
+                       clocks_min=int(g[:, j, 6].min()), overflows=int((g[:, j, :3].max(1) > MAX_CAND).sum()), histogram=np.histogram(g[:, j, 6], bins=40, range=(3.8e6, 6.6e6))[0]) for j, c in enumerate(CONF)]
         save(f"candidates_{name}", dict(dataset=name, images=len(ds.images), runs=out, gating=gating, dense_clocks=head_clocks()))
