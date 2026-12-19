@@ -1,0 +1,87 @@
+diff --git a/himbaechel/uarch/xilinx/xilinx.cc b/himbaechel/uarch/xilinx/xilinx.cc
+index 16ae8ab..de35dbd 100644
+--- a/himbaechel/uarch/xilinx/xilinx.cc
++++ b/himbaechel/uarch/xilinx/xilinx.cc
+@@ -69,6 +69,8 @@ po::options_description XilinxImpl::getUArchOptions()
+     po::options_description specific("Xilinx specific options");
+     specific.add_options()("fasm", po::value<std::string>(), "fasm bitstream output file");
+     specific.add_options()("xdc", po::value<std::string>(), "name of constraints file");
++    specific.add_options()("macros-from", po::value<int>(),
++                           "place block RAMs and DSP slices only from this column of the tile grid on");
+     return specific;
+ }
+ 
+@@ -297,6 +299,15 @@ void XilinxImpl::prePlace()
+     assign_cell_tags();
+     index_control_sets();
+     cell_tags_set = true;
++    if (ctx->args.options.count("macros-from")) {
++        // The columns next to the processor block are for the logic that talks to its ports
++        IdString name = ctx->id("macros");
++        ctx->createRectangularRegion(name, ctx->args.options["macros-from"].as<int>(), 0, ctx->getGridDimX() - 1,
++                                     ctx->getGridDimY() - 1);
++        for (auto &cell : ctx->cells)
++            if (cell.second->type.in(id_RAMB18E1_RAMB18E1, id_RAMB36E1_RAMB36E1, id_DSP48E1_DSP48E1))
++                ctx->constrainCellToRegion(cell.first, name);
++    }
+ }
+ 
+ void XilinxImpl::postPlace()
+@@ -804,4 +815,41 @@ struct XilinxArch : HimbaechelArch
+ } xilinxArch;
+ } // namespace
+ 
++// Every signal of these two ports goes through a register in the processor block. The numbers are the largest of both
++// ports in timings/PSS2.sdf of prjxray-db (zynq7): clock to output 1.507 ns (SAXIHP0RDATA), setup 1.038 ns
++// (SAXIHP0RREADY); the smallest clock to output is 0.272 ns (SAXIHP0AWREADY).
++IdString XilinxImpl::get_ps7_clock(const CellInfo *cell, IdString port) const
++{
++    if (cell->type == id_PS7_PS7)
++        for (const char *prefix : {"MAXIGP0", "SAXIHP0"})
++            if (boost::starts_with(port.str(ctx), prefix))
++                return ctx->idf("%sACLK", prefix);
++    return IdString();
++}
++
++TimingPortClass XilinxImpl::getPortTimingClass(const CellInfo *cell, IdString port, int &clockInfoCount) const
++{
++    IdString clock = get_ps7_clock(cell, port);
++    if (clock == IdString())
++        return HimbaechelAPI::getPortTimingClass(cell, port, clockInfoCount);
++    clockInfoCount = (port == clock) ? 0 : 1;
++    if (port == clock)
++        return TMG_CLOCK_INPUT;
++    return cell->ports.at(port).type == PORT_OUT ? TMG_REGISTER_OUTPUT : TMG_REGISTER_INPUT;
++}
++
++TimingClockingInfo XilinxImpl::getPortClockingInfo(const CellInfo *cell, IdString port, int index) const
++{
++    IdString clock = get_ps7_clock(cell, port);
++    if (clock == IdString())
++        return HimbaechelAPI::getPortClockingInfo(cell, port, index);
++    TimingClockingInfo result;
++    result.clock_port = clock;
++    result.edge = RISING_EDGE;
++    result.setup = DelayPair(1038);
++    result.hold = DelayPair(0);
++    result.clockToQ = DelayQuad(272, 1507);
++    return result;
++}
++
+ NEXTPNR_NAMESPACE_END
+diff --git a/himbaechel/uarch/xilinx/xilinx.h b/himbaechel/uarch/xilinx/xilinx.h
+index b2ba892..b64e440 100644
+--- a/himbaechel/uarch/xilinx/xilinx.h
++++ b/himbaechel/uarch/xilinx/xilinx.h
+@@ -193,6 +193,11 @@ struct XilinxImpl : HimbaechelAPI
+     delay_t estimateDelay(WireId src, WireId dst) const override;
+     BoundingBox getRouteBoundingBox(WireId src, WireId dst) const override;
+ 
++    // Timing of the AXI ports of the processor block, which the chip database leaves out
++    IdString get_ps7_clock(const CellInfo *cell, IdString port) const;
++    TimingPortClass getPortTimingClass(const CellInfo *cell, IdString port, int &clockInfoCount) const override;
++    TimingClockingInfo getPortClockingInfo(const CellInfo *cell, IdString port, int index) const override;
++
+   private:
+     HimbaechelHelpers h;
+     void assign_cell_tags();

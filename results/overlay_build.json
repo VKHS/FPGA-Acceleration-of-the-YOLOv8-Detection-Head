@@ -1,0 +1,68 @@
+{
+ "run": "f125_s1",
+ "mhz": 127.44,
+ "lut": 8626,
+ "lut_halves": [
+  16419,
+  106400
+ ],
+ "ff": 13387,
+ "ff_of": 106400,
+ "carry4": 1185,
+ "dsp": 148,
+ "bram36": 79.0,
+ "wires": 699295,
+ "iterations": 7,
+ "features": 529933,
+ "parts": {
+  "DMA, registers": {
+   "lut": 1594,
+   "ff": 1229,
+   "carry4": 99,
+   "dsp": 0,
+   "bram36": 0.0
+  },
+  "line buffer": {
+   "lut": 1574,
+   "ff": 1425,
+   "carry4": 4,
+   "dsp": 0,
+   "bram36": 12.0
+  },
+  "weight memory": {
+   "lut": 75,
+   "ff": 2361,
+   "carry4": 0,
+   "dsp": 0,
+   "bram36": 64.0
+  },
+  "multipliers, adder trees": {
+   "lut": 6343,
+   "ff": 2196,
+   "carry4": 768,
+   "dsp": 144,
+   "bram36": 0.0
+  },
+  "requantisation, table": {
+   "lut": 1235,
+   "ff": 620,
+   "carry4": 36,
+   "dsp": 4,
+   "bram36": 2.0
+  },
+  "class filter, box decoder": {
+   "lut": 3605,
+   "ff": 1435,
+   "carry4": 164,
+   "dsp": 0,
+   "bram36": 1.0
+  },
+  "control, packets": {
+   "lut": 1993,
+   "ff": 4121,
+   "carry4": 135,
+   "dsp": 0,
+   "bram36": 0.0
+  }
+ }
+}

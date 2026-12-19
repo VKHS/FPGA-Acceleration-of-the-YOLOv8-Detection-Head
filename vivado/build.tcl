@@ -1,6 +1,6 @@
-# Bitstream of the accelerator for the PYNQ-Z2.
+# Bitstream of the accelerator for the PYNQ-Z2 with AMD's tools: a block design with the AXI DMA and two SmartConnects.
 #   vivado -mode batch -source vivado/build.tcl -tclargs 125
-# Writes overlay/y8head.bit and overlay/y8head.hwh. The argument is the clock in MHz.
+# Writes overlay/vivado/y8head.bit and .hwh. The argument is the clock in MHz.
 set mhz  [expr {$argc > 0 ? [lindex $argv 0] : 125}]
 set root [file normalize [file join [file dirname [info script]] ..]]
 set work [file join $root build vivado]
@@ -41,9 +41,10 @@ set clk [get_bd_pins ps/FCLK_CLK0]
 foreach p {ps/M_AXI_GP0_ACLK ps/S_AXI_HP0_ACLK dma/s_axi_lite_aclk dma/m_axi_mm2s_aclk dma/m_axi_s2mm_aclk head/aclk
            rst/slowest_sync_clk control/aclk data/aclk} { connect_bd_net $clk [get_bd_pins $p] }
 connect_bd_net [get_bd_pins ps/FCLK_RESET0_N] [get_bd_pins rst/ext_reset_in]
-foreach p {dma/axi_resetn head/aresetn control/aresetn data/aresetn} {
+foreach p {dma/axi_resetn control/aresetn data/aresetn} {
     connect_bd_net [get_bd_pins rst/peripheral_aresetn] [get_bd_pins $p]
 }
+connect_bd_net [get_bd_pins dma/mm2s_prmry_reset_out_n] [get_bd_pins head/aresetn]    ;# the reset bit of the DMA clears the accelerator as well
 connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_GP0]      [get_bd_intf_pins control/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins control/M00_AXI]   [get_bd_intf_pins dma/S_AXI_LITE]
 connect_bd_intf_net [get_bd_intf_pins dma/M_AXI_MM2S]    [get_bd_intf_pins data/S00_AXI]
@@ -74,7 +75,7 @@ report_timing_summary -file [file join $work timing.rpt]
 report_utilization -hierarchical -file [file join $work utilisation.rpt]
 puts "worst slack at $mhz MHz: [get_property SLACK [get_timing_paths]] ns"
 
-set out [file join $root overlay]
+set out [file join $root overlay vivado]
 file mkdir $out
 file copy -force [file join $work y8head.runs impl_1 system_wrapper.bit] [file join $out y8head.bit]
 file copy -force [lindex [glob -nocomplain [file join $work y8head.gen sources_1 bd system hw_handoff system.hwh] \

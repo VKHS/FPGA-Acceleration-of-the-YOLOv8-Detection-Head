@@ -1,0 +1,122 @@
+[
+ {
+  "test": "Verilog, 128 x 128, prompt memory",
+  "equal": true,
+  "candidates": 9,
+  "work": 282105,
+  "clocks": 286913,
+  "words_read": 120054,
+  "words_written": 7007,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, after an error and a reset",
+  "equal": true,
+  "candidates": 9,
+  "work": 282105,
+  "clocks": 286913,
+  "words_read": 120054,
+  "words_written": 7007,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 128 x 128, slow, irregular memory",
+  "equal": true,
+  "candidates": 9,
+  "work": 488488,
+  "clocks": 492732,
+  "words_read": 120054,
+  "words_written": 7007,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, after an error and a reset",
+  "equal": true,
+  "candidates": 9,
+  "work": 488116,
+  "clocks": 492364,
+  "words_read": 120054,
+  "words_written": 7007,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 000000000009.jpg, 640 x 640",
+  "equal": true,
+  "candidates": 29,
+  "work": 4015681,
+  "clocks": 4020883,
+  "words_read": 405022,
+  "words_written": 169135,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 000000000025.jpg, 640 x 640",
+  "equal": true,
+  "candidates": 10,
+  "work": 3937008,
+  "clocks": 3941484,
+  "words_read": 363544,
+  "words_written": 168328,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 000000000030.jpg, 640 x 640",
+  "equal": true,
+  "candidates": 13,
+  "work": 3941196,
+  "clocks": 3945524,
+  "words_read": 363648,
+  "words_written": 168438,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 000000000034.jpg, 640 x 640",
+  "equal": true,
+  "candidates": 10,
+  "work": 3936845,
+  "clocks": 3940979,
+  "words_read": 363544,
+  "words_written": 168328,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 000000000036.jpg, 640 x 640",
+  "equal": true,
+  "candidates": 17,
+  "work": 3947042,
+  "clocks": 3951079,
+  "words_read": 363800,
+  "words_written": 168598,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 000000000042.jpg, 640 x 640",
+  "equal": true,
+  "candidates": 11,
+  "work": 3943595,
+  "clocks": 3947544,
+  "words_read": 363688,
+  "words_written": 168474,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 000000000049.jpg, 640 x 640",
+  "equal": true,
+  "candidates": 39,
+  "work": 4082254,
+  "clocks": 4088667,
+  "words_read": 467196,
+  "words_written": 169628,
+  "errors": 0
+ },
+ {
+  "test": "Verilog, 000000000061.jpg, 640 x 640",
+  "equal": true,
+  "candidates": 9,
+  "work": 4054661,
+  "clocks": 4060892,
+  "words_read": 466084,
+  "words_written": 168456,
+  "errors": 0
+ }
+]
