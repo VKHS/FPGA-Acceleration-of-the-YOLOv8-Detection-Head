@@ -286,11 +286,13 @@ def overview():
     h = load("ps_profile")["runs"]["int8_640"]["seconds"]["head"]
     core = s["core"]["no4"]
     met = [r["max_mhz"] for r in im["runs"] if r["target_mhz"] == 125]
+    supplied = [t for t in load("overlay_bitstream") if "640 x 640" in t["test"]]
     rows = [["**accuracy** of the integer head, " + nm, f"{pc(m['head']['single']['AP'], 2)} AP, floating point {pc(m['float']['single']['AP'], 2)}", "evaluated"],
             ["the same with integer backbone and neck", f"{pc(m['complete']['single']['AP'], 2)} AP", "evaluated"],
             ["**head on two Cortex-A9 cores**", f"{(h['compute'] + h['stall_low']) / two * 1e3:.0f} to {(h['compute'] + h['stall_high']) / two * 1e3:.0f} ms", "ARM code, processor model"],
             ["**head in logic**, every cell", f"{c['dense_clocks'] / MHZ / 1e3:.1f} ms", "RTL simulation, 125 MHz"],
             ["**head in logic**, boxes only at candidates", f"{g['clocks_mean'] / MHZ / 1e3:.1f} ms on average over {NAMES[n]}", "RTL clock model, 125 MHz"],
+            ["**head in logic**, the supplied `y8head.bit`", f"{sum(t['work'] for t in supplied) / len(supplied) / 1e5:.0f} ms on average over COCO8", "simulation of its gates, 100 MHz"],
             ["complete frame: processor only", f"{rng(*[v * 1e3 for v in sy[0]['latency']], '{:,.0f}')} ms", "model"],
             ["complete frame: head in logic", f"{rng(*[v * 1e3 for v in sy[2]['latency']], '{:,.0f}')} ms", "model + RTL"],
             ["complete frame: all convolutions in logic", f"{rng(*[v * 1e3 for v in sy[4]['latency']], '{:,.0f}')} ms", "model + RTL"],

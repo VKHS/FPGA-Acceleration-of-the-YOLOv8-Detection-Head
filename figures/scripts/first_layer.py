@@ -38,7 +38,11 @@ def main():
             name = list(ns["kernels"])[i - 1]
             k, div, off = ns["kernels"][name]
             ax.set_title(name, pad=20, fontweight="bold")
-            rows = "   ".join(" ".join(f"{v}" for v in r).replace("-", "−") for r in k)
+            around = {k[r][c] for r in range(3) for c in range(3) if (r, c) != (1, 1)}
+            rows = "   ".join(" ".join(f"{v}" for v in r) for r in k)
+            if len(around) == 1 and len(rows) > 34:
+                rows = f"{k[1][1]} in the middle, {around.pop()} around it"
+            rows = rows.replace("-", "−")
             ax.text(0, 1.045, rows, transform=ax.transAxes, fontsize=TICK - 0.5, color=SOFT)
         else:
             ax.set_title("picture, drawn in NumPy", pad=6, fontweight="bold")

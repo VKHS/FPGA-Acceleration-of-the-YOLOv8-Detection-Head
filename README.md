@@ -63,6 +63,7 @@ Accuracy of the integer detector, dataset by dataset:
 | **head on two Cortex-A9 cores** | 447 to 495 ms | ARM code, processor model |
 | **head in logic**, every cell | 52.6 ms | RTL simulation, 125 MHz |
 | **head in logic**, boxes only at candidates | 32.1 ms on average over COCO val2017 | RTL clock model, 125 MHz |
+| **head in logic**, the supplied `y8head.bit` | 40 ms on average over COCO8 | simulation of its gates, 100 MHz |
 | complete frame: processor only | 1,219 to 1,371 ms | model |
 | complete frame: head in logic | 804 to 910 ms | model + RTL |
 | complete frame: all convolutions in logic | 126 to 134 ms | model + RTL |
