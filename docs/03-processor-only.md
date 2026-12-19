@@ -102,7 +102,7 @@ the 4.4 GMAC of YOLOv8n this is 2.5 s, twice the time of this engine.
 * **The head takes 36 % of the time**, a little less than its 41 % share of the operations, because its maps are small enough
   for the caches. If the head took no time at all, a frame would still need two thirds of the time: this is Amdahl's law, and Chapter 11 meets it again.
 * **Post-processing is free** when the threshold comes first.
-* **Resolution is the strongest knob.** At 320 × 320 the detector runs at about 3 frames per second, and loses small objects:
+* **Resolution is the strongest knob.** At 320 × 320 the detector runs at about 3 frames per second, and loses small objects. The other two lines are the splits of Chapter 5, which keep the same accuracy:
 
 <p align="center"><img src="../figures/results/size_tradeoff.png" width="100%"></p>
 

@@ -46,16 +46,20 @@ class Board:
     simulated, mhz = True, 100
 
     def __init__(self, megabytes=8, exe=None, **options):
-        self.file = ROOT / "build" / f"dram_{os.getpid()}_{id(self):x}.bin"
-        self.file.parent.mkdir(exist_ok=True)
-        self.file.write_bytes(b"")
-        os.truncate(self.file, megabytes << 20)
-        with open(self.file, "r+b") as f:
+        file = ROOT / "build" / f"dram_{os.getpid()}_{id(self):x}.bin"
+        file.parent.mkdir(exist_ok=True)
+        file.write_bytes(b"")
+        os.truncate(file, megabytes << 20)
+        with open(file, "r+b") as f:
             self.dram = np.frombuffer(mmap.mmap(f.fileno(), 0), np.uint8)
         self.next = 0
         args = [str(x) for k, v in options.items() for x in (f"--{k}", v)]
-        self.p = subprocess.Popen([str(exe or compile_overlay()), str(self.file), hex(BASE), *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=ROOT / "rtl")
+        self.p = subprocess.Popen([str(exe or compile_overlay()), str(file), hex(BASE), *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=ROOT / "rtl")
         self.mmio = self
+        try:
+            self.counters()                             # the first answer: the simulator has the file open
+        finally:
+            file.unlink()                               # the name can go, the memory stays until both processes end
 
     def _ask(self, replies, *words):
         self.p.stdin.write(np.array(words, np.uint64).tobytes())
@@ -95,7 +99,6 @@ class Board:
         if self.p.poll() is None:
             self.p.stdin.close()
             self.p.wait()
-        self.file.unlink(missing_ok=True)
         return self.p.returncode
 
     def __del__(self):
