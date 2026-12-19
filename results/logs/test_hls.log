@@ -1,0 +1,49 @@
+000000000009.jpg       gated, confidence 0.25   native         15 layers   29 candidates  169135 words compared, 0 differences 
+000000000009.jpg       gated, confidence 0.25   width-checked  15 layers   29 candidates  169135 words compared, 0 differences 
+000000000009.jpg       gated, confidence 0.01   native         18 layers  236 candidates  175478 words compared, 0 differences 
+000000000009.jpg       gated, confidence 0.01   width-checked  18 layers  236 candidates  175478 words compared, 0 differences 
+000000000009.jpg       dense                    native         18 layers   29 candidates  453600 words compared, 0 differences 
+000000000009.jpg       dense                    width-checked  18 layers   29 candidates  453600 words compared, 0 differences 
+000000000025.jpg       gated, confidence 0.25   native         12 layers   10 candidates  168328 words compared, 0 differences 
+000000000025.jpg       gated, confidence 0.25   width-checked  12 layers   10 candidates  168328 words compared, 0 differences 
+000000000025.jpg       gated, confidence 0.01   native         18 layers   27 candidates  169052 words compared, 0 differences 
+000000000025.jpg       gated, confidence 0.01   width-checked  18 layers   27 candidates  169052 words compared, 0 differences 
+000000000025.jpg       dense                    native         18 layers   10 candidates  453600 words compared, 0 differences 
+000000000025.jpg       dense                    width-checked  18 layers   10 candidates  453600 words compared, 0 differences 
+000000000030.jpg       gated, confidence 0.25   native         12 layers   13 candidates  168438 words compared, 0 differences 
+000000000030.jpg       gated, confidence 0.25   width-checked  12 layers   13 candidates  168438 words compared, 0 differences 
+000000000030.jpg       gated, confidence 0.01   native         15 layers   44 candidates  169509 words compared, 0 differences 
+000000000030.jpg       gated, confidence 0.01   width-checked  15 layers   44 candidates  169509 words compared, 0 differences 
+000000000030.jpg       dense                    native         18 layers   13 candidates  453600 words compared, 0 differences 
+000000000030.jpg       dense                    width-checked  18 layers   13 candidates  453600 words compared, 0 differences 
+000000000034.jpg       gated, confidence 0.25   native         12 layers   10 candidates  168328 words compared, 0 differences 
+000000000034.jpg       gated, confidence 0.25   width-checked  12 layers   10 candidates  168328 words compared, 0 differences 
+000000000034.jpg       gated, confidence 0.01   native         12 layers   10 candidates  168328 words compared, 0 differences 
+000000000034.jpg       gated, confidence 0.01   width-checked  12 layers   10 candidates  168328 words compared, 0 differences 
+000000000034.jpg       dense                    native         18 layers   10 candidates  453600 words compared, 0 differences 
+000000000034.jpg       dense                    width-checked  18 layers   10 candidates  453600 words compared, 0 differences 
+000000000036.jpg       gated, confidence 0.25   native         12 layers   17 candidates  168598 words compared, 0 differences 
+000000000036.jpg       gated, confidence 0.25   width-checked  12 layers   17 candidates  168598 words compared, 0 differences 
+000000000036.jpg       gated, confidence 0.01   native         15 layers   36 candidates  169349 words compared, 0 differences 
+000000000036.jpg       gated, confidence 0.01   width-checked  15 layers   36 candidates  169349 words compared, 0 differences 
+000000000036.jpg       dense                    native         18 layers   17 candidates  453600 words compared, 0 differences 
+000000000036.jpg       dense                    width-checked  18 layers   17 candidates  453600 words compared, 0 differences 
+000000000042.jpg       gated, confidence 0.25   native         12 layers   11 candidates  168474 words compared, 0 differences 
+000000000042.jpg       gated, confidence 0.25   width-checked  12 layers   11 candidates  168474 words compared, 0 differences 
+000000000042.jpg       gated, confidence 0.01   native         18 layers  148 candidates  172478 words compared, 0 differences 
+000000000042.jpg       gated, confidence 0.01   width-checked  18 layers  148 candidates  172478 words compared, 0 differences 
+000000000042.jpg       dense                    native         18 layers   11 candidates  453600 words compared, 0 differences 
+000000000042.jpg       dense                    width-checked  18 layers   11 candidates  453600 words compared, 0 differences 
+000000000049.jpg       gated, confidence 0.25   native         18 layers   39 candidates  169628 words compared, 0 differences 
+000000000049.jpg       gated, confidence 0.25   width-checked  18 layers   39 candidates  169628 words compared, 0 differences 
+000000000049.jpg       gated, confidence 0.01   native         18 layers  184 candidates  173894 words compared, 0 differences 
+000000000049.jpg       gated, confidence 0.01   width-checked  18 layers  184 candidates  173894 words compared, 0 differences 
+000000000049.jpg       dense                    native         18 layers   39 candidates  453600 words compared, 0 differences 
+000000000049.jpg       dense                    width-checked  18 layers   39 candidates  453600 words compared, 0 differences 
+000000000061.jpg       gated, confidence 0.25   native         18 layers    9 candidates  168456 words compared, 0 differences 
+000000000061.jpg       gated, confidence 0.25   width-checked  18 layers    9 candidates  168456 words compared, 0 differences 
+000000000061.jpg       gated, confidence 0.01   native         18 layers   73 candidates  170360 words compared, 0 differences 
+000000000061.jpg       gated, confidence 0.01   width-checked  18 layers   73 candidates  170360 words compared, 0 differences 
+000000000061.jpg       dense                    native         18 layers    9 candidates  453600 words compared, 0 differences 
+000000000061.jpg       dense                    width-checked  18 layers    9 candidates  453600 words compared, 0 differences 
+48 simulations, 12693266 words, 0 failures

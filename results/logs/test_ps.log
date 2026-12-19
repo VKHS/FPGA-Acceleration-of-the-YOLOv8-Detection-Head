@@ -1,0 +1,16 @@
+000000000009.jpg     y8ps_native  int8: 0 of 1209600 logits differ   float32: largest error 1.2e-04
+000000000009.jpg     y8ps_arm     int8: 0 of 1209600 logits differ   float32: largest error 1.5e-04
+000000000025.jpg     y8ps_native  int8: 0 of 1209600 logits differ   float32: largest error 8.8e-05
+000000000025.jpg     y8ps_arm     int8: 0 of 1209600 logits differ   float32: largest error 9.5e-05
+000000000030.jpg     y8ps_native  int8: 0 of 1209600 logits differ   float32: largest error 2.0e-04
+000000000030.jpg     y8ps_arm     int8: 0 of 1209600 logits differ   float32: largest error 1.1e-04
+000000000034.jpg     y8ps_native  int8: 0 of 1209600 logits differ   float32: largest error 7.7e-05
+000000000034.jpg     y8ps_arm     int8: 0 of 1209600 logits differ   float32: largest error 1.1e-04
+000000000036.jpg     y8ps_native  int8: 0 of 1209600 logits differ   float32: largest error 1.4e-04
+000000000036.jpg     y8ps_arm     int8: 0 of 1209600 logits differ   float32: largest error 1.4e-04
+000000000042.jpg     y8ps_native  int8: 0 of 1209600 logits differ   float32: largest error 1.3e-04
+000000000042.jpg     y8ps_arm     int8: 0 of 1209600 logits differ   float32: largest error 1.3e-04
+000000000049.jpg     y8ps_native  int8: 0 of 1209600 logits differ   float32: largest error 1.3e-04
+000000000049.jpg     y8ps_arm     int8: 0 of 1209600 logits differ   float32: largest error 1.6e-04
+000000000061.jpg     y8ps_native  int8: 0 of 1209600 logits differ   float32: largest error 1.1e-04
+000000000061.jpg     y8ps_arm     int8: 0 of 1209600 logits differ   float32: largest error 7.7e-05

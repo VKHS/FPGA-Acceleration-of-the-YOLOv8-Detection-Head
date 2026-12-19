@@ -1,0 +1,19 @@
+y8_dsp_pair        {'LUT': 0, 'lut_logic': 0, 'lut_memory': 0, 'FF': 16, 'CARRY4': 0, 'DSP': 2, 'BRAM36': 0.0}
+y8_mac_array       {'LUT': 2706, 'lut_logic': 2706, 'lut_memory': 0, 'FF': 2290, 'CARRY4': 782, 'DSP': 144, 'BRAM36': 0.0}
+y8_linebuf         {'LUT': 1171, 'lut_logic': 1160, 'lut_memory': 11, 'FF': 1977, 'CARRY4': 1, 'DSP': 0, 'BRAM36': 12.0}
+y8_weights         {'LUT': 46, 'lut_logic': 36, 'lut_memory': 10, 'FF': 4729, 'CARRY4': 0, 'DSP': 0, 'BRAM36': 64.0}
+y8_requant         {'LUT': 211, 'lut_logic': 209, 'lut_memory': 2, 'FF': 107, 'CARRY4': 9, 'DSP': 1, 'BRAM36': 0.5}
+y8_class_filter    {'LUT': 81, 'lut_logic': 67, 'lut_memory': 14, 'FF': 72, 'CARRY4': 9, 'DSP': 0, 'BRAM36': 1.0}
+y8_marks           {'LUT': 1256, 'lut_logic': 616, 'lut_memory': 640, 'FF': 358, 'CARRY4': 14, 'DSP': 0, 'BRAM36': 0.0}
+y8_box_decoder     {'LUT': 1191, 'lut_logic': 1180, 'lut_memory': 11, 'FF': 1099, 'CARRY4': 117, 'DSP': 0, 'BRAM36': 0.0}
+y8_fifo            {'LUT': 103, 'lut_logic': 15, 'lut_memory': 88, 'FF': 25, 'CARRY4': 6, 'DSP': 0, 'BRAM36': 0.0}
+core no4           {'params': {'NO': 4}, 'LUT': 8970, 'lut_logic': 7926, 'lut_memory': 1044, 'FF': 12162, 'CARRY4': 1088, 'DSP': 148, 'BRAM36': 79.0}
+core no4_w512      {'params': {'NO': 4, 'WAW': 9}, 'LUT': 8993, 'lut_logic': 7950, 'lut_memory': 1043, 'FF': 12158, 'CARRY4': 1088, 'DSP': 148, 'BRAM36': 47.0}
+core no2           {'params': {'NO': 2, 'DECODE': 0}, 'LUT': 4290, 'lut_logic': 4050, 'lut_memory': 240, 'FF': 6809, 'CARRY4': 520, 'DSP': 74, 'BRAM36': 45.0}
+core no4_plain     {'params': {'NO': 4, 'DECODE': 0}, 'LUT': 6263, 'lut_logic': 5891, 'lut_memory': 372, 'FF': 10600, 'CARRY4': 936, 'DSP': 148, 'BRAM36': 78.0}
+core no8           {'params': {'NO': 8, 'DECODE': 0}, 'LUT': 10197, 'lut_logic': 9561, 'lut_memory': 636, 'FF': 18183, 'CARRY4': 1768, 'DSP': 296, 'BRAM36': 144.0}
+LUT array, 3-bit weights {'LUT': 3343, 'lut_logic': 3343, 'lut_memory': 0, 'FF': 1960, 'CARRY4': 467, 'DSP': 0, 'BRAM36': 0.0, 'lut_per_mac': 46.43055555555556}
+LUT array, 4-bit weights {'LUT': 5116, 'lut_logic': 5116, 'lut_memory': 0, 'FF': 2131, 'CARRY4': 505, 'DSP': 0, 'BRAM36': 0.0, 'lut_per_mac': 71.05555555555556}
+LUT array, 5-bit weights {'LUT': 5356, 'lut_logic': 5356, 'lut_memory': 0, 'FF': 2302, 'CARRY4': 583, 'DSP': 0, 'BRAM36': 0.0, 'lut_per_mac': 74.38888888888889}
+LUT array, 6-bit weights {'LUT': 7098, 'lut_logic': 7098, 'lut_memory': 0, 'FF': 2473, 'CARRY4': 590, 'DSP': 0, 'BRAM36': 0.0, 'lut_per_mac': 98.58333333333333}
+LUT array, 8-bit weights {'LUT': 10474, 'lut_logic': 10474, 'lut_memory': 0, 'FF': 2815, 'CARRY4': 648, 'DSP': 0, 'BRAM36': 0.0, 'lut_per_mac': 145.47222222222223}

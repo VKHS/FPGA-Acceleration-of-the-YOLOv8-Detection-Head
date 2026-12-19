@@ -1,0 +1,15 @@
+640 {'backbone': 6641461, 'neck': 3786346, 'head': 6580712} strided 2150400 5120000 other [20.0, 36.3] 5068800
+  processor only                             PS  1218.9 to  1371.5  PL    0.0  latency  1218.9 to  1371.5 ms  interval  1218.9 to  1371.5
+  head in logic, all logits returned         PS   774.2 to   885.1  PL   52.6  latency   826.8 to   937.7 ms  interval   774.2 to   885.1
+  gated head in logic, candidates returned   PS   771.6 to   878.3  PL   32.1  latency   803.7 to   910.4 ms  interval   771.6 to   878.3
+  all convolutions in logic                  PS    13.0 to    25.7  PL  136.1  latency   149.0 to   161.8 ms  interval   136.1 to   136.1
+  all convolutions in logic, gated head      PS    10.4 to    18.9  PL  115.5  latency   126.0 to   134.4 ms  interval   115.5 to   115.5
+480 {'backbone': 3817518, 'neck': 2192403, 'head': 3756722} strided 1209600 2880000 other [11.2, 20.4] 2851200
+  processor only                             PS   694.3 to   785.4  PL    0.0  latency   694.3 to   785.4 ms  interval   694.3 to   785.4
+  head in logic, all logits returned         PS   442.2 to   508.6  PL   30.1  latency   472.3 to   538.6 ms  interval   442.2 to   508.6
+  all convolutions in logic                  PS     7.4 to    14.7  PL   78.1  latency    85.6 to    92.8 ms  interval    78.1 to    78.1
+320 {'backbone': 1799958, 'neck': 1053643, 'head': 1739132} strided 537600 1280000 other [5.0, 9.1] 1267200
+  processor only                             PS   307.5 to   353.3  PL    0.0  latency   307.5 to   353.3 ms  interval   307.5 to   353.3
+  head in logic, all logits returned         PS   195.3 to   227.5  PL   13.9  latency   209.2 to   241.4 ms  interval   195.3 to   227.5
+  all convolutions in logic                  PS     3.4 to     6.6  PL   36.7  latency    40.2 to    43.4 ms  interval    36.7 to    36.7
+volume {'gated': {'in': 3742816, 'out': 1362608}, 'dense': {'in': 4800416, 'out': 3628800}} logits 1209600 features 716800

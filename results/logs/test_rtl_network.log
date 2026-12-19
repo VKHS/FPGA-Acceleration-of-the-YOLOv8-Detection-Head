@@ -1,0 +1,2 @@
+1887200 words compared, 0 differences, 17008519 clocks
+63 convolutions, clocks {'backbone': 6641461, 'neck': 3786346, 'head': 6580712}, sum 17008519; clock model equal on 63

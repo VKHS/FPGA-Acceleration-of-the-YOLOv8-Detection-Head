@@ -1,0 +1,8 @@
+innermost loop pipelined              1 MAC/clock    1 DSP  1,810,636,800 clocks    14485.1 ms  used 100.0 %
++ unroll 8 inputs × 4 outputs        32 MAC/clock   32 DSP     56,695,596 clocks      453.6 ms  used  99.8 %
++ all 9 kernel positions            144 MAC/clock  144 DSP     17,585,196 clocks      140.7 ms  used  71.5 %
++ two products per DSP slice        288 MAC/clock  144 DSP      8,849,196 clocks       70.8 ms  used  71.0 %
++ 1 × 1 layers on nine words        288 MAC/clock  144 DSP      6,580,712 clocks       52.6 ms  used  95.5 %
++ boxes only at candidates          288 MAC/clock  144 DSP      4,014,000 clocks       32.1 ms  used 156.6 %
+weights 895488 {8: 1.39, 6: 1.04, 4: 0.69} streaming at best 4,115,084
+{2: 104.3, 4: 52.6, 8: 26.8}
