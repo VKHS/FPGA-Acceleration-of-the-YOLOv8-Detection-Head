@@ -117,7 +117,7 @@ led to two faults of the synthesis program, Yosys 0.33. Neither shows in a resou
 | memory of 512 × 64 bits, mapped to one 72-bit block | the parity inputs of the upper half are connected to the data of the lower half | bits 44, 53 and 62 of every line buffer word were wrong | two halves of 32 bits, the same number of blocks |
 | 43-bit register behind a 42-bit product, moved into the DSP slice | the second copy of the sign bit is left open | the requantiser computed with an undefined sign | the register has exactly 42 bits |
 
-The Verilog means the same before and after, and the HLS flow is not concerned. The example says what a simulation of the sources cannot: it stops where the tools begin.
+The Verilog means the same before and after, and the HLS flow is not concerned. A simulation of the sources cannot find such faults, because it ends where the tools begin.
 
 The unused inputs of the processor block deserve a look as well: an interrupt or a fault signal that floats would be seen by the processor. In the file all of them are tied to the level that Vivado gives them.
 

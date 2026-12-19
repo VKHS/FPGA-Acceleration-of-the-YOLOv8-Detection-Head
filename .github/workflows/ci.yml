@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: data
           key: yolov8n-coco8
@@ -59,7 +59,7 @@ jobs:
         run: python sim/test_clocks.py
       - name: All 63 convolutions of YOLOv8n on the RTL
         run: python sim/test_rtl_network.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: results-coco8
           path: results/*.json
@@ -72,7 +72,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: data
           key: yolov8n-coco8
@@ -85,12 +85,80 @@ jobs:
         run: python sim/test_ps.py --images 1
       - name: Pixels to boxes through processor code, driver and logic
         run: python sim/test_system.py --images 2
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: results-system
           path: |
             results/ps_engine.json
             results/system_sim.json
+
+  board:
+    name: Overlay, the board's Python programs and the notebooks, simulated
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v5
+        with:
+          path: data
+          key: yolov8n-coco8
+      - name: Install Verilator and the Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          pip install -r requirements.txt nbconvert ipykernel matplotlib
+      - name: Registers, DMA, slow memory, errors, a photograph
+        run: python sim/test_overlay.py --images 1
+      - name: The set-up and the command line of the board
+        run: |
+          python pynq/setup_board.py
+          python pynq/run.py --simulate --dataset coco8 --images 2
+      - name: Notebooks, first layer and COCO8
+        env:
+          Y8_SIMULATE: "1"
+        run: jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=3000 --output-dir build/notebooks pynq/notebooks/1_first_layer.ipynb pynq/notebooks/2_simple_coco8.ipynb
+      - uses: actions/upload-artifact@v6
+        with:
+          name: board-simulated
+          path: |
+            results/overlay_verilog.json
+            build/notebooks/*.ipynb
+
+  bitstream:
+    name: The gates in y8head.bit, read back and simulated
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v5
+        with:
+          path: data
+          key: yolov8n-coco8
+      - uses: actions/checkout@v5
+        with:
+          repository: openXC7/prjxray-db
+          ref: 8d6875ce04dbc9917aae791811e2fa4a72217ab4
+          path: prjxray-db
+      - name: Install Verilator and the Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          pip install -r requirements.txt
+      - name: Take the file apart and build it again
+        run: python overlay/bitstream.py same overlay/y8head.bit --database prjxray-db
+      - name: Bits to gates, gates through the test bench of the Verilog
+        run: python sim/test_overlay.py --bitstream overlay/y8head.bit --database prjxray-db --images 0
+      - uses: actions/upload-artifact@v6
+        with:
+          name: bitstream
+          path: |
+            overlay/y8head.bit
+            overlay/y8head.hwh
+            results/overlay_bitstream.json
 
   synthesis:
     name: Yosys synthesis for the Zynq-7020
@@ -106,7 +174,7 @@ jobs:
           sudo apt-get install -y yosys
       - name: Every block and the complete accelerator
         run: python syn/synth.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: synthesis
           path: results/synthesis.json
@@ -127,7 +195,7 @@ jobs:
         run: |
           python experiments/full_network.py ${{ inputs.study }}:640
           python experiments/candidate_study.py ${{ inputs.study }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: results-${{ inputs.study }}
           path: results/*.json
