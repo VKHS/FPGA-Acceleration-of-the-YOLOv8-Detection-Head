@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOLOv8n on the PYNQ-Z2, live</title>
+<style>
+  :root { --ink: #191919; --soft: #5c5c5c; --line: #dedede; --back: #f6f6f4; --card: #ffffff; --pl: #00b894; --ps: #6a4ce2; --bad: #c0392b; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ececec; --soft: #a5a5a5; --line: #3a3a3a; --back: #171717; --card: #222222; --ps: #8f78f0; --bad: #ff7b6b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--back); color: var(--ink); font: 15px/1.45 system-ui, "Segoe UI", Roboto, "Liberation Sans", Arial, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+  h1 { font-size: 19px; margin: 0 0 12px; font-weight: 600; grid-column: 1 / -1; }
+  img { width: 100%; display: block; border-radius: 8px; background: #888; aspect-ratio: 4 / 3; object-fit: contain; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--soft); margin: 0 0 8px; }
+  .big { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .big b { display: block; font-size: 27px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .big span, .note { color: var(--soft); font-size: 13px; }
+  .choice { display: grid; gap: 6px; }
+  button { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; text-align: left; cursor: pointer; }
+  button:hover { border-color: var(--soft); }
+  button[aria-pressed=true] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--ps); outline-offset: 2px; }
+  .sizes { grid-template-columns: repeat(3, 1fr); }
+  .sizes button { text-align: center; }
+  input { width: 100%; accent-color: var(--pl); }
+  .bar { display: flex; gap: 2px; height: 20px; margin-bottom: 8px; }
+  .bar i { display: block; min-width: 2px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 3px 0; vertical-align: top; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; }
+  #check { font-weight: 600; }
+  .error { color: var(--bad); }
+</style>
+<main>
+  <h1>YOLOv8n on the PYNQ-Z2, live</h1>
+  <div>
+    <img src="stream.mjpg" alt="The picture of the camera with the objects that the detector has found">
+    <p class="note" id="where"></p>
+  </div>
+  <div>
+    <section class="big">
+      <div><b id="fps">–</b><span>frames per second</span></div>
+      <div><b id="ms">–</b><span>ms in the detector</span></div>
+      <div><b id="objects">–</b><span>objects</span></div>
+      <div><b id="candidates">–</b><span>candidate cells</span></div>
+    </section>
+    <section>
+      <h2>Where the time goes</h2>
+      <div class="bar" id="bar"></div>
+      <table id="steps"></table>
+    </section>
+    <section>
+      <h2>What computes</h2>
+      <div class="choice" id="way">
+        <button data-way="none">processor alone</button>
+        <button data-way="head">detection head in the logic</button>
+        <button data-way="all">all convolutions in the logic</button>
+      </div>
+    </section>
+    <section>
+      <h2>Frame</h2>
+      <div class="choice sizes" id="size"></div>
+    </section>
+    <section>
+      <h2><label for="conf">Threshold on the class score: <span id="level">0.25</span></label></h2>
+      <input id="conf" type="range" min="0.05" max="0.9" step="0.05" value="0.25">
+    </section>
+    <section>
+      <h2>Check against the processor</h2>
+      <div id="check">–</div>
+      <div class="note" id="checknote"></div>
+    </section>
+    <p class="error" id="error" role="alert"></p>
+  </div>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const set = values => fetch("set?" + new URLSearchParams(values), { method: "POST" }).then(show, () => {});
+  let sliding = 0;
+  document.querySelectorAll("#way button").forEach(b => b.onclick = () => set({ way: b.dataset.way }));
+  $("conf").oninput = e => { sliding = Date.now(); $("level").textContent = (+e.target.value).toFixed(2); };
+  $("conf").onchange = e => set({ conf: e.target.value });
+
+  async function show() {
+    let s;
+    try { s = await (await fetch("state.json")).json(); }
+    catch { $("error").textContent = "The program on the board does not answer any more."; return; }
+    $("error").textContent = s.error;
+    $("where").textContent = [s.source, s.note].filter(Boolean).join(". ");
+    $("fps").textContent = s.fps.toFixed(1);
+    $("ms").textContent = s.total.toFixed(0);
+    $("objects").textContent = s.objects;
+    $("candidates").textContent = s.way === "none" ? "–" : s.candidates;
+    $("bar").innerHTML = $("steps").innerHTML = "";
+    for (const [name, where, ms] of s.steps) {
+      const part = document.createElement("i");
+      part.style.cssText = `flex: ${ms} 0 0; background: var(--${where.toLowerCase()})`;
+      part.title = `${name}: ${ms.toFixed(1)} ms`;
+      $("bar").append(part);
+      const row = $("steps").insertRow(), dot = document.createElement("span");
+      dot.className = "dot"; dot.style.background = `var(--${where.toLowerCase()})`;
+      row.insertCell().append(dot, `${name} (${where})`);
+      row.insertCell().textContent = ms.toFixed(1) + " ms";
+    }
+    document.querySelectorAll("#way button").forEach(b => b.setAttribute("aria-pressed", b.dataset.way === s.way));
+    if ($("size").childElementCount !== s.sizes.length) {
+      $("size").replaceChildren(...s.sizes.map(n => { const b = document.createElement("button"); b.textContent = n; b.onclick = () => set({ size: n }); return b; }));
+    }
+    [...$("size").children].forEach(b => b.setAttribute("aria-pressed", +b.textContent === s.size));
+    if (Date.now() - sliding > 1500) { $("conf").value = s.conf; $("level").textContent = s.conf.toFixed(2); }
+    $("check").textContent = s.checked ? `${s.equal} of ${s.checked} frames identical` : "off";
+    $("check").className = s.equal < s.checked ? "error" : "";
+    $("checknote").textContent = s.verify ? `Every ${s.verify === 1 ? "" : s.verify + "th "}frame is computed a second time by the processor alone. Boxes, scores and classes have to be the same bits.` : "Start with --verify 25 to check every 25th frame.";
+  }
+  show(); setInterval(show, 1000);
+</script>
+</html>
