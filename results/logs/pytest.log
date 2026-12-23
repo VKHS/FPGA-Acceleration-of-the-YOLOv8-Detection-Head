@@ -1,30 +1,3 @@
-....................F................................................... [ 97%]
+........................................................................ [ 97%]
 ..                                                                       [100%]
-=================================== FAILURES ===================================
-_____________________ test_tour_reports_a_demo_that_breaks _____________________
-
-actors = <class 'test_demos.Actor'>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3f85529400>
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-43/test_tour_reports_a_demo_that_0')
-
-    def test_tour_reports_a_demo_that_breaks(actors, monkeypatch, tmp_path):
-        monkeypatch.setitem(tour.DEMOS, "gate", (lambda *_: 1 / 0, "desk"))
-        good, bad = (tour.attempt(name, Stage(), 320, tmp_path) for name in ("race", "gate"))
-        assert good.passed and not bad.passed and "ZeroDivisionError" in bad.checks[0][0]
-        facts = dict(simulated=True, size=320, date="2026-01-01T00:00:00")
-        page = tour.page([("files", True, "all <there>", 0.1)], [good, bad], facts)
-        assert f"{1 + len(good.checks)} of {2 + len(good.checks)} checks passed" in page
->       assert "all &lt;there&gt;" in page and page.count("data:image/png;base64,") == 1 and "http" not in page
-E       assert ('all &lt;there&gt;' in "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'><t...ue</td></tr><tr><td>size</td><td>320</td></tr><tr><td>date</td><td>2026-01-01T00:00:00</td></tr></table></main></html>" and 1 == 1 and 'http' not in '<!doctype h...main></html>'
-E        +  where 1 = <built-in method count of str object at 0x379fcb90>('data:image/png;base64,')
-E        +    where <built-in method count of str object at 0x379fcb90> = "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'><t...ue</td></tr><tr><td>size</td><td>320</td></tr><tr><td>date</td><td>2026-01-01T00:00:00</td></tr></table></main></html>".count
-E         
-E         'http' is contained here:
-E           g7e7l2IZmbhttpIS1eqX4JcMTDES/H8pUjO5AWTRpTULYbn5yXAbLWRru3R2V9FFVVUUUUVVVRRRRVVVFFFFZ/HeDQR2zZHM9ZklRu1eZYVth9sGKXcaJG5jctZHMR5jvMXr4m7txa1kGUDFGUqIqiplP+ZUJepqlBkLD/15EnMzE2g19+SUnZhLBtXeC+OpWFg1JhAUHeQ9xMETo4oDDBISxkEKypLzysjTCgv1iA27L2av7XPljYrsyX16jxWh6aIF0ZslhJ0+33jgNYSd/JRFXogJeAuGdNk45Zws1QcqLYJnooq2szRjrsWrBsRSsaerlDDChHhWYfNAUvPx/AO4tiz4pz+kogpRsQeCZxy9+rqlt9zEdAxW6vDc3xxuAedHjqDPvJMG11aF6NSS3QViIhHTi1FKZToZzHcRojlrW289pO38Nihw3jyxFG0psjhjdWJThYu5S7DK+Z4Ubhm1OmeF2RDJIzalW4H22fP4Av79uL4f/R7+PF7n+Lddz7Fn713Bh9fu44vnDqJJ546gqYfoOm4iMsUfukLskQ406YxmwpYyonl/Ilw...
-E         
-E         ...Full output truncated (7 lines hidden), use '-vv' to show)
-
-tests/test_demos.py:137: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_demos.py::test_tour_reports_a_demo_that_breaks - assert ('a...
-1 failed, 73 passed in 59.16s
+74 passed in 60.46s (0:01:00)

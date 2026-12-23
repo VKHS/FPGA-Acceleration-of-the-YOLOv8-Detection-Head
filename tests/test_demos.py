@@ -3,6 +3,7 @@
 No weights and no Verilog: a detector with invented results takes the place of the real one.
 """
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -134,7 +135,8 @@ def test_tour_reports_a_demo_that_breaks(actors, monkeypatch, tmp_path):
     facts = dict(simulated=True, size=320, date="2026-01-01T00:00:00")
     page = tour.page([("files", True, "all <there>", 0.1)], [good, bad], facts)
     assert f"{1 + len(good.checks)} of {2 + len(good.checks)} checks passed" in page
-    assert "all &lt;there&gt;" in page and page.count("data:image/png;base64,") == 1 and "http" not in page
+    text, pictures = re.subn(r"data:image/png;base64,[A-Za-z0-9+/=]+", "", page)
+    assert "all &lt;there&gt;" in text and pictures == 1 and "http" not in text                      # nothing from the internet; a picture may hold these letters
 
 
 def test_nothing_checked_is_not_passed():
