@@ -1,19 +1,27 @@
-"""YOLOv8n on the PYNQ-Z2: backbone and neck on the processor (PS), head in the logic (PL), NMS on the processor.
+"""YOLOv8n on the PYNQ-Z2: the detection head, or all convolutions, in the logic (PL); the rest on the processor (PS).
 
     from y8pynq import Detector, letterbox, open_board
     board = open_board()                                 # loads overlay/y8head.bit, PYNQ reads the .hwh next to it
-    det = Detector(board)
+    det = Detector(board)                                # the 18 convolutions of the head in the logic
+    det = Detector(board, logic="all")                   # all 63 convolutions in the logic
     frame, scale, left, top = letterbox(image)           # any RGB array -> 640 x 640 x 3 bytes
     boxes, scores, classes = det(frame)                  # corners in pixels of the frame
-    print(det.ms)                                        # milliseconds of the three steps
+    print(det.ms)                                        # milliseconds of every step
 
-Run setup_board.py once before. The four classes, from the metal up:
+Run setup_board.py once before. The classes, from the metal up:
 
-    Board            bitstream, clock, data port, registers, memory. The only class that needs the pynq package;
-                     sim/board.py offers the same members for the simulated overlay (Y8_SIMULATE=1).
-    Channel          one direction of the DMA: address, length, wait
-    HeadAccelerator  the 18 layers of the detection head, each one a few DMA transfers
-    Detector         a frame: backbone and neck (C++ engine), HeadAccelerator, NMS (C++ engine)
+    Board               bitstream, clock, data port, registers, memory. The only class that needs the pynq package;
+                        sim/board.py offers the same members for the simulated overlay (Y8_SIMULATE=1).
+    Channel             one direction of the DMA: address, shape, length, wait
+    Accelerator         both channels and the engine behind them: reset, state, clock counter, one layer
+    HeadAccelerator     the 18 layers of the detection head
+    NetworkAccelerator  the 45 layers in front of them as well (y8network.py)
+    Detector            a frame: pixels in, one of the two accelerators, NMS (C++ engine)
+
+Memory and caches: the logic reads and writes the DRAM behind the back of the processor's caches. So the processor flushes
+what it has written before the logic reads it, and invalidates what the logic has written before it reads that itself.
+PYNQ 2.7 to 3.0 do this for a slice of a buffer, PYNQ 4.0 always for the whole buffer; the driver is right with both, and
+fast with both because everything that the processor touches in a frame lies in buffers of its own.
 """
 import ctypes
 import math
@@ -21,11 +29,21 @@ import os
 import sys
 import time
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 FILES = HERE / "files"                                   # written by setup_board.py: liby8ps.so, yolov8n_int8.bin, head_program.npz
+FORMAT = 2                                               # of the program files; export_program.py notes it in them
+
+
+def read_program(path):
+    """A program file of export_program.py, if it fits this driver."""
+    z = np.load(path)
+    if "format" not in z.files or int(z["format"]) != FORMAT:
+        raise RuntimeError(f"{path} is from another version of this repository: run python3 pynq/setup_board.py again")
+    return z
 
 
 def open_board(**options):
@@ -69,6 +87,7 @@ class Channel:
     the maps that the processor wrote are flushed, and only the words that it reads are invalidated.
     """
     CONTROL, STATUS, ADDRESS, LENGTH = 0x00, 0x04, 0x18, 0x28
+    SHAPE = {0x00: 0x74, 0x30: 0x78}                                              # not in AMD's DMA
 
     def __init__(self, mmio, base):
         self.mmio, self.base = mmio, base
@@ -76,8 +95,11 @@ class Channel:
     def run(self):
         self.mmio.write(self.base + self.CONTROL, 1)
 
-    def start(self, buffer, first_word, words):
+    def start(self, buffer, first_word, words, run=0, skip=0):
+        """`words` words from `first_word` on; with a shape, `run` of them at a time and then `skip` places further."""
         self.mmio.write(self.base + self.ADDRESS, buffer.physical_address + 8 * first_word)
+        if run:
+            self.mmio.write(self.SHAPE[self.base], skip << 16 | run)              # holds for this transfer only
         self.mmio.write(self.base + self.LENGTH, 8 * words)                       # this write starts the transfer
 
     def wait(self, seconds=5.0):
@@ -89,45 +111,48 @@ class Channel:
             if s & 2:                                                             # idle: complete
                 return
             if time.monotonic() > end:
-                raise TimeoutError(f"the transfer did not end, status {s:#x}; HeadAccelerator.status() tells more")
+                raise TimeoutError(f"the transfer did not end, status {s:#x}; Accelerator.status() tells more")
 
     def words(self):
         """What the receiving channel has written: the end of a packet ends a transfer early."""
         return self.mmio.read(self.base + self.LENGTH) // 8
 
 
-class HeadAccelerator:
-    """Runs the 18 layers of the head. Every buffer is allocated once.
+class Span(NamedTuple):
+    """Words of a buffer: `words` of them from `first` on; with a shape, `run` at a time and then `skip` places further."""
+    buffer: np.ndarray
+    first: int
+    words: int
+    run: int = 0
+    skip: int = 0
 
-    A layer is three transfers: the receiver is started with room for the largest possible result, then the header of the layer
-    (configuration, multipliers, table, weights) goes out, then the pixels. The end of the result ends the third transfer.
-    """
 
-    def __init__(self, board, program=FILES / "head_program.npz"):
-        z = np.load(program)
-        self.names, self.classes = [str(n) for n in z["names"]], [str(n) for n in z["classes"]]
-        self.gated, self.layers, self.fraction = bool(z["gated"]), z["layers"], int(z["fraction"])
-        self.mmio, self.mhz = board.mmio, board.mhz
+class Accelerator:
+    """The engine behind the two DMA channels: reset, state, clock counter, and one layer. What to compute is a program for it."""
+
+    def __init__(self, board):
+        self.board, self.mmio, self.mhz = board, board.mmio, board.mhz
         self.send, self.recv = Channel(self.mmio, 0x00), Channel(self.mmio, 0x30)
-        self.own_dma = self.mmio.read(0x60) == 0x59384844                         # overlay/rtl/y8_dma.v: can count clocks
-        self.reset()
-        buf = lambda words: board.allocate(shape=(int(words),), dtype=np.uint64)
-        self.header = buf(len(z["words"]))                                        # all headers, back to back
-        self.header[:] = z["words"]
-        self.start = np.concatenate([[0], np.cumsum(self.layers[:, 0])])
-        self.header.flush()
-        first = [l for l in self.layers if l[1] < 0 and not l[3]]                 # the first class layer of every scale
-        self.features = [buf(int(l[5]) ** 2 * int(l[6])) for l in first]          # P3, P4, P5: 8 channels per word
-        self.maps = [buf(int(self.layers[:, 7].max()) + 8) for _ in range(2)]     # a layer reads one and writes the other
-        for m in self.maps:
-            m.flush()                                                             # the processor never writes them again
+        self.own_dma = self.mmio.read(0x60) == 0x59384844                         # "Y8HD", overlay/rtl/y8_dma.v: can count clocks
+        self.version = self.mmio.read(0x7C) if self.own_dma else 0                # 2: two-dimensional transfers
         self.clocks = self.ms = None
+        self.reset()
+
+    def buffer(self, words, content=None):
+        """Memory that processor and logic share. After a flush the processor's cache holds nothing back."""
+        b = self.board.allocate(shape=(int(words),), dtype=np.uint64)
+        if content is not None:
+            b[:] = content
+        b.flush()
+        return b
 
     def reset(self):
         """Back to the state after loading, also when a transfer hangs."""
         self.mmio.write(0x00, 4)
-        while self.mmio.read(0x00) & 4:
-            pass
+        end = time.monotonic() + 2
+        while self.mmio.read(0x00) & 4:                                           # until the memory has answered every request
+            if time.monotonic() > end:
+                raise TimeoutError("the reset does not end: a request to the memory has no answer; load the overlay again")
         self.send.run()
         self.recv.run()
 
@@ -136,71 +161,148 @@ class HeadAccelerator:
         phase = ("idle", "header", "parameters", "table", "weights", "prepare", "run", "drain", "end", "marks")
         return dict(phase=phase[s & 15] if s & 15 < 10 else s & 15, sending=bool(s & 16), receiving=bool(s & 32), words_to_head=s >> 8 & 127, words_to_memory=s >> 16 & 127)
 
+    def layer(self, header, source, target):
+        """One layer is three transfers: the receiver is started with room for the largest possible result, then the header
+        (configuration, multipliers, table, weights) goes out, then the pixels. The end of the result ends the third
+        transfer. Returns the number of words that have come."""
+        self.recv.start(*target)
+        self.send.start(*header)
+        self.send.wait()
+        if source.words:
+            self.send.start(*source)
+            self.send.wait()
+        self.recv.wait()
+        return self.recv.words()
+
+    def clear_clocks(self):
+        if self.own_dma:
+            self.mmio.write(0x68, 0)
+
+    def work(self):
+        """Clocks in which a layer was in work, since clear_clocks. AMD's DMA has no such counter."""
+        return self.mmio.read(0x68) if self.own_dma else 0
+
+    def read_clocks(self):
+        if self.own_dma:
+            self.clocks = self.work()
+            self.ms = self.clocks / self.mhz / 1e3
+
+
+class HeadAccelerator(Accelerator):
+    """The 18 layers of the detection head. Every buffer is allocated once.
+
+    `size` is the width and height of the image; the program file holds the weights, which do not depend on it.
+    `overflow` names the strides on which the last frame had more candidates than the list in the logic holds; the first ones
+    in reading order are kept then. That happens with thresholds near zero only.
+    """
+    CANDIDATES = 1024                                                             # per scale, y8head/program.py
+
+    def __init__(self, board, program=FILES / "head_program.npz", size=None):
+        super().__init__(board)
+        z = read_program(program)
+        self.names, self.classes = [str(n) for n in z["names"]], [str(n) for n in z["classes"]]
+        self.gated, self.layers, self.fraction, self.confidence = bool(z["gated"]), z["layers"].copy(), int(z["fraction"]), float(z["conf"])
+        made_for = int(z["size"]) if "size" in z.files else 640
+        self.size = size or made_for
+        self.layers[:, 5] = self.layers[:, 5] * self.size // made_for             # width = height of the maps
+        self.layers[:, 7] = self.layers[:, 7] * self.size // made_for * self.size // made_for
+        self.start = np.concatenate([[0], np.cumsum(self.layers[:, 0])])
+        self.header = self.buffer(len(z["words"]), set_extent(z["words"], self.start[:-1], self.layers[:, 5]))   # all headers, back to back
+        self.features = self.inputs()                                             # P3, P4, P5: 8 channels per word
+        self.maps = [self.buffer(int(self.layers[:, 7].max()) + 8) for _ in range(2)]    # a layer reads one and writes the other
+        self.answer = self.buffer(2 * self.CANDIDATES + 8)                        # what the processor reads: records, trailers
+        self.trace, self.overflow = [], []                                        # trace of the last frame: (layer, words sent, words that came, clocks)
+
+    def inputs(self):
+        first = [l for l in self.layers.tolist() if l[1] < 0 and not l[3]]        # the first class layer of every scale
+        return [self.buffer(l[5] ** 2 * l[6]) for l in first]
+
     def set_confidence(self, conf):
         """Change the threshold: it is one 16-bit field in the headers of the three class layers."""
+        if conf == self.confidence:
+            return
         level = math.floor(math.log(conf / (1 - conf)) * 2.0 ** self.fraction)
         for i, l in enumerate(self.layers):
             if not l[3] and l[4] == 3:
                 w = int(self.start[i]) + 1
                 self.header[w] = np.uint64(int(self.header[w]) & ~0xFFFF | level & 0xFFFF)
         self.header.flush()
-
-    def _layer(self, i, source, words):
-        """Header i, then `words` words of the map `source`. Returns (result buffer, words received)."""
-        out = self.maps[source is self.maps[0]]
-        self.recv.start(out, 0, len(out))
-        self.send.start(self.header, int(self.start[i]), int(self.layers[i, 0]))
-        self.send.wait()
-        if words:
-            self.send.start(source, 0, words)
-            self.send.wait()
-        self.recv.wait()
-        return out, self.recv.words()
+        self.confidence = conf
 
     def run(self):
         """The maps of the neck are in self.features. Returns the candidate records [n, 2] (gated program)."""
-        records, skip, last, self.trace = [], set(), None, []
         for f in self.features:
             f.flush()
-        if self.own_dma:
-            self.mmio.write(0x68, 0)
-        for i, (_, source, scale, is_box, pos, n, c1, _) in enumerate(self.layers):
+        return self.again()
+
+    def again(self):
+        """The head on the maps that are in memory already: another threshold, or another program."""
+        self.trace = []
+        self.clear_clocks()
+        records = self.head()
+        self.read_clocks()
+        return records
+
+    def head(self):
+        records, skip, last, self.overflow = [], set(), None, []
+        for i, (length, source, scale, is_box, pos, n, c1, _) in enumerate(self.layers.tolist()):
             if is_box and scale in skip:
                 continue
-            src, words = last if source >= 0 else (self.features[scale], int(n) ** 2 * int(c1))
-            last = self._layer(i, src, words)                                     # a compact map is as long as it came
-            self.trace.append((self.names[i], words, last[1]))
-            if self.gated and pos == 3:
-                out, count = last
+            source = last if source >= 0 else Span(self.features[scale], 0, n * n * c1)
+            read = self.gated and pos == 3                                        # by the processor, not by the next layer
+            out = self.answer if read else self.maps[source.buffer is self.maps[0]]
+            before = self.work()
+            count = self.layer(Span(self.header, int(self.start[i]), length), source, Span(out, 0, len(out)))
+            last = Span(out, 0, count)                                            # a compact map is as long as it came
+            self.trace.append((self.names[i], source.words, count, self.work() - before))
+            if read:
                 out[:count].invalidate()                                          # only these words are read
-                if not is_box and int(out[count - 1]) & 0xFFFF == 0:
+                end = int(out[count - 1])                                         # how many candidates, and whether there were more
+                if not is_box and end >> 16 & 1:
+                    self.overflow.append(8 << scale)
+                if not is_box and end & 0xFFFF == 0:
                     skip.add(scale)                                               # no candidate: no work for the box branch
                 if is_box:
                     records.append(np.array(out[: count - 1]).reshape(-1, 2))
-        if self.own_dma:
-            self.clocks = self.mmio.read(0x68)                                    # clocks in which a layer was in work
-            self.ms = self.clocks / self.mhz / 1e3
         return np.concatenate(records) if records else np.zeros((0, 2), np.uint64)
 
 
 class Detector:
-    """A complete frame. The two steps on the processor are in the C++ engine (ps/), called through ctypes."""
+    """A complete frame. What the processor does is C++ (ps/), called through ctypes.
 
-    def __init__(self, board=None, files=FILES, threads=2):
-        files = Path(files)
-        self.lib = ctypes.CDLL(str(files / "liby8ps.so"))
+    logic   "head": the 18 convolutions of the detection head run in the logic, "all": all 63
+    size    width and height of the frame, a multiple of 32: 640, or smaller and faster
+    """
+
+    def __init__(self, board=None, files=FILES, threads=2, logic="head", size=640):
+        self.files, self.threads, self.logic, self.size, self.ms = Path(files), threads, logic, size, {}
+        self.lib = ctypes.CDLL(str(self.files / "liby8ps.so"))
         self.lib.y8_open.restype = ctypes.c_void_p
-        self.engine = ctypes.c_void_p(self.lib.y8_open(str(files / "yolov8n_int8.bin").encode(), threads))
-        if not self.engine:
-            raise RuntimeError("cannot open the model file")
-        self.size = self.lib.y8_size(self.engine)
-        self.classes = [str(n) for n in np.load(files / "head_program.npz")["classes"]]
-        self.ms = {}
-        self.head = HeadAccelerator(board, files / "head_program.npz") if board else None
-        if board:
+        self._engine = None
+        program = self.files / "head_program.npz"
+        self.classes = [str(n) for n in read_program(program)["classes"]]
+        self.head = None
+        if board and logic == "all":
+            from y8network import NetworkAccelerator
+
+            self.head = NetworkAccelerator(board, self.lib, self.files, size)
+        elif board:
+            self.head = HeadAccelerator(board, program, size)
             assert [self.lib.y8_feature_bytes(self.engine, s) for s in range(3)] == [f.nbytes for f in self.head.features]
 
-    # ------------------------------------------------------------------ the three steps
+    @property
+    def engine(self):
+        """The engine of the processor, opened when it is needed: with logic="all" only for processor_only."""
+        if self._engine is None:
+            path = self.files / ("yolov8n_int8.bin" if self.size == 640 else f"yolov8n_int8_{self.size}.bin")
+            if not path.exists():
+                raise FileNotFoundError(f"{path} is missing: python3 pynq/setup_board.py --sizes {self.size}")
+            self._engine = ctypes.c_void_p(self.lib.y8_open(str(path).encode(), self.threads))
+            if not self._engine or self.lib.y8_size(self._engine) != self.size:
+                raise RuntimeError(f"cannot open the model file {path}")
+        return self._engine
+
+    # ------------------------------------------------------------------ the steps
     def backbone_and_neck(self, rgb):
         """Processor: 45 convolutions on two cores. The three feature maps go straight into the buffers of the DMA."""
         self.lib.y8_features(self.engine, _ptr(rgb), *map(_ptr, self.head.features))
@@ -221,13 +323,23 @@ class Detector:
         rgb = np.ascontiguousarray(rgb, np.uint8)
         assert rgb.shape == (self.size, self.size, 3)
         t = [time.perf_counter()]
-        self.backbone_and_neck(rgb)
-        t.append(time.perf_counter())
-        records = self.head_in_logic()
+        if self.logic == "all":
+            self.head.load(rgb)
+            t.append(time.perf_counter())
+            records = self.head.run()
+        else:
+            self.backbone_and_neck(rgb)
+            t.append(time.perf_counter())
+            records = self.head_in_logic()
         t.append(time.perf_counter())
         out = self.nms(records, iou, max_det)
         t.append(time.perf_counter())
-        self.ms = dict(zip(("backbone and neck, PS", "head, PL", "NMS, PS"), np.diff(t) * 1e3))
+        before, accelerator, after = np.diff(t) * 1e3
+        if self.logic == "all":
+            between = self.head.between_ms
+            self.ms = {"pixels, PS": before, "all convolutions, PL": accelerator - between, "between them, PS": between, "NMS, PS": after}
+        else:
+            self.ms = {"backbone and neck, PS": before, "head, PL": accelerator, "NMS, PS": after}
         self.candidates = len(records)
         return out
 
@@ -241,8 +353,15 @@ class Detector:
         return out[:n, :4], out[:n, 4], out[:n, 5].astype(int)
 
 
-def _ptr(a):
-    return ctypes.c_void_p(a.ctypes.data)
+def _ptr(a, offset=0):
+    return ctypes.c_void_p(a.ctypes.data + offset)
+
+
+def set_extent(words, starts, n):
+    """The headers for maps of n x n pixels: width and height, 10 bits each, are the lowest bits of a header's first word."""
+    words, n = words.copy(), np.asarray(n, np.uint64)
+    words[starts] = words[starts] >> np.uint64(20) << np.uint64(20) | n << np.uint64(10) | n
+    return words
 
 
 def letterbox(rgb, size=640, fill=114):

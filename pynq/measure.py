@@ -38,43 +38,45 @@ def measure(det, dataset, images=None, conf=0.25, conf_ap=0.01, processor=False,
     from y8head import data, evaluate
 
     ds = data.load(dataset, ROOT / "data", images)
-    found, times, only, candidates, same = evaluate.Detections(), [], [], [], []
+    found, times, clocks, only, candidates, same = evaluate.Detections(), [], [], [], [], []
     for i, p in enumerate(ds.images):
         im = read_rgb(p)
         frame, r, left, top = letterbox(im, det.size)
         det.head.set_confidence(conf)
         boxes, scores, classes = det(frame)
-        times.append([*det.ms.values(), det.head.ms or 0])
+        times.append(dict(det.ms))
+        clocks.append(det.head.ms or 0)
         candidates.append(det.candidates)
         if processor:
             alone = det.processor_only(frame, conf)
             only.append(det.ms["everything, PS"])
             same.append(all(np.array_equal(a, b) for a, b in zip((boxes, scores, classes), alone)))
-        det.head.set_confidence(conf_ap)
-        b, s, c = det.nms(det.head_in_logic(), 0.7, 300)
+        det.head.set_confidence(conf_ap)                     # the maps in front of the head are still there
+        b, s, c = det.nms(det.head.again(), 0.7, 300)
         found.add(i, unletterbox(b, r, left, top, *im.shape[:2]), s, c)
         if progress and (i + 1) % max(1, len(ds.images) // 10) == 0:
             progress(f"{dataset}: {i + 1} of {len(ds.images)} images")
     ap = evaluate.average_precision(found, ds.gt, ds.classes, len(ds.images), areas=("all",))
-    t = np.mean(times, 0)
-    out = dict(dataset=dataset, images=len(ds.images), backbone_neck_ms=t[0], head_ms=t[1], head_clocks_ms=t[3], nms_ms=t[2], candidates=float(np.mean(candidates)),
-               AP=100 * ap["AP"], AP50=100 * ap["AP50"], AP75=100 * ap["AP75"])
+    steps = {k: float(np.mean([t[k] for t in times])) for k in times[0]}
+    out = dict(dataset=dataset, images=len(ds.images), logic=det.logic, size=det.size, steps_ms=steps, frame_ms=sum(steps.values()), logic_clocks_ms=float(np.mean(clocks)),
+               candidates=float(np.mean(candidates)), AP=100 * ap["AP"], AP50=100 * ap["AP50"], AP75=100 * ap["AP75"])
     if processor:
         out.update(processor_only_ms=float(np.mean(only)), identical=int(sum(same)))
-    return {k: round(float(v), 3) if isinstance(v, (float, np.floating)) else v for k, v in out.items()}
+    tidy = lambda v: round(float(v), 3) if isinstance(v, (float, np.floating)) else {k: tidy(x) for k, x in v.items()} if isinstance(v, dict) else v
+    return tidy(out)
 
 
 def show(rows, simulated=False):
     """Print the rows as a table. In the simulation only clock counts mean anything, times of the processor do not."""
-    head = ["dataset", "images", "backbone + neck, PS", "head, PL", "NMS, PS", "frame", "processor only", "candidates", "AP", "AP50", "AP75"]
+    head = ["dataset", "images", "in the logic", "size", "PS", "PL", "frame", "processor only", "candidates", "AP", "AP50", "AP75"]
     ms = lambda v: "-" if simulated or v is None else f"{v:.1f} ms"
     lines = [head]
     for r in rows:
-        logic = r["head_clocks_ms"] if simulated else r["head_ms"]
-        lines.append([r["dataset"], str(r["images"]), ms(r["backbone_neck_ms"]), f"{logic:.1f} ms", ms(r["nms_ms"]), ms(r["backbone_neck_ms"] + r["head_ms"] + r["nms_ms"]),
-                      ms(r.get("processor_only_ms")), f"{r['candidates']:.0f}", f"{r['AP']:.1f}", f"{r['AP50']:.1f}", f"{r['AP75']:.1f}"])
+        logic = r["logic_clocks_ms"] if simulated else sum(v for k, v in r["steps_ms"].items() if k.endswith("PL"))
+        lines.append([r["dataset"], str(r["images"]), {"head": "head", "all": "all convolutions"}[r["logic"]], str(r["size"]), ms(sum(v for k, v in r["steps_ms"].items() if k.endswith("PS"))),
+                      f"{logic:.1f} ms", ms(r["frame_ms"]), ms(r.get("processor_only_ms")), f"{r['candidates']:.0f}", f"{r['AP']:.1f}", f"{r['AP50']:.1f}", f"{r['AP75']:.1f}"])
     width = [max(len(l[i]) for l in lines) for i in range(len(head))]
-    print("\n".join("  ".join(c.ljust(w) if i == 0 else c.rjust(w) for i, (c, w) in enumerate(zip(l, width))) for l in lines))
+    print("\n".join("  ".join(c.ljust(w) if i in (0, 2) else c.rjust(w) for i, (c, w) in enumerate(zip(l, width))) for l in lines))
 
 
 def save(rows, name="board.json"):

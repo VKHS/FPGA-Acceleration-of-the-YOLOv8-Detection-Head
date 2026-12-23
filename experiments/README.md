@@ -11,7 +11,7 @@ Every script writes one JSON file per dataset into [`results/`](../results/READM
 | `full_network.py` | integer head, and integer arithmetic from pixels to boxes, at any input size | [10](../docs/10-results.md) |
 | `candidate_study.py` | confidence threshold, candidate limit, clocks of the gated head for every image | [7](../docs/07-decoding-and-gating.md) |
 | `accumulator_bounds.py` | a proof that the accumulators cannot overflow | [4](../docs/04-fixed-point.md) |
-| `ps_profile.py` | where the Cortex-A9 spends its time | [3](../docs/03-processor-only.md) |
+| `ps_profile.py` | where the Cortex-A9 spends its time; `--only between`: what is left for it when all convolutions run in the logic | [3](../docs/03-processor-only.md), [11](../docs/11-system.md) |
 | `post_profile.py` | what NMS on the accelerator's records costs the Cortex-A9 | [7](../docs/07-decoding-and-gating.md) |
 | `strategies.py` | what each hardware technique is worth | [5](../docs/05-strategies.md) |
 | `system.py` | frame time of every split between processor and logic | [11](../docs/11-system.md) |

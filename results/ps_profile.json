@@ -56,6 +56,11 @@
      "compute": 0.000788078,
      "stall_low": 0.00189005,
      "stall_high": 0.00767054
+    },
+    "between": {
+     "compute": 0.00315345,
+     "stall_low": 0.00687337,
+     "stall_high": 0.027762
     }
    },
    "one_core": [
@@ -191,6 +196,11 @@
      "compute": 0.000445626,
      "stall_low": 0.000919027,
      "stall_high": 0.00377266
+    },
+    "between": {
+     "compute": 0.00175633,
+     "stall_low": 0.00372386,
+     "stall_high": 0.0150433
     }
    },
    "one_core": [
@@ -261,6 +271,11 @@
      "compute": 0.000200396,
      "stall_low": 0.000377046,
      "stall_high": 0.00154862
+    },
+    "between": {
+     "compute": 0.000765708,
+     "stall_low": 0.00151701,
+     "stall_high": 0.0061485
     }
    },
    "one_core": [

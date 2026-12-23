@@ -11,6 +11,7 @@ are in [`csrc/y8core.cpp`](../csrc/y8core.cpp), compiled with `g++` on first use
 | `quant.py` | calibration, integer layers, the two branches at any precision, the box decoder |
 | `fullnet.py` | the whole network in 8 bits, with shared buffers |
 | `program.py` | the packet format of the accelerator, weight layout, candidate records, the expected result of every layer |
+| `network_program.py` | backbone and neck for the accelerator: 51 packets, channel ranges, shared buffers, additions as layers |
 | `perf.py` | clock counts, equal to the RTL simulation |
 | `evaluate.py` | detection with NMS, average precision |
 | `data.py` | COCO8, COCO128, VOC2007, COCO val2017: download, annotations, letterbox |

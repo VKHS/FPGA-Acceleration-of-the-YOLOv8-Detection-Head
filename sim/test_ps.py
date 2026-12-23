@@ -1,14 +1,17 @@
-"""The processor-only engine: compiled for the Cortex-A9, executed instruction by instruction in QEMU, compared with the
-integer reference network (equal words) and with the floating-point reference (equal within rounding)."""
+"""The processor's C++: compiled for the Cortex-A9, executed instruction by instruction in QEMU, compared with the integer
+reference network (equal words) and with the floating-point reference (equal within rounding). That is the complete engine, and
+the six operations that are left for the processor when all convolutions run in the logic."""
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from glue_case import glue_case
 from vectors import ROOT, Bits, Calibration, FloatReference, build_branch, data, np
 
 from y8head import export_ps
@@ -20,7 +23,7 @@ ARM = ["arm-linux-gnueabihf-g++", "-O3", "-mcpu=cortex-a9", "-mfpu=neon", "-mflo
 
 def build():
     BUILD.mkdir(parents=True, exist_ok=True)
-    src = [str(ROOT / "ps" / f) for f in ("engine.cpp", "main.cpp")]
+    src = [str(ROOT / "ps" / f) for f in ("engine.cpp", "glue.cpp", "main.cpp")]
     flags = ["-std=c++17", "-Wall", "-pthread"]
     subprocess.run([*ARM, *flags, *src, "-o", str(BUILD / "y8ps_arm")], check=True)
     subprocess.run(["g++", "-O3", "-march=native", *flags, *src, "-o", str(BUILD / "y8ps_native")], check=True)
@@ -31,10 +34,7 @@ def build():
 def run(exe, kind, rgb, *args):
     raw, out = BUILD / "image.rgb", BUILD / "logits.bin"
     raw.write_bytes(np.ascontiguousarray(rgb).tobytes())
-    cmd = [str(BUILD / exe), str(BUILD / f"yolov8n_{kind}.bin"), str(raw), "--logits", str(out), *map(str, args)]
-    if exe.endswith("arm"):
-        cmd = [os.environ.get("QEMU_ARM") or shutil.which("qemu-arm") or "qemu-arm", "-cpu", "cortex-a9", *cmd]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run([*emulated(exe), str(BUILD / f"yolov8n_{kind}.bin"), str(raw), "--logits", str(out), *map(str, args)], capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(r.stdout[-400:] + r.stderr[-400:])
     z = np.fromfile(out, np.int16 if kind == "int8" else np.float32)
@@ -44,6 +44,11 @@ def run(exe, kind, rgb, *args):
             maps.append(z[at:at + n * n * c].reshape(-1, c))
             at += n * n * c
     return np.concatenate(maps[:3]), np.concatenate(maps[3:]), r.stdout
+
+
+def emulated(exe):
+    """The command that runs a program of this folder: ARM code in QEMU, native code as it is."""
+    return [os.environ.get("QEMU_ARM") or shutil.which("qemu-arm") or "qemu-arm", "-cpu", "cortex-a9", str(BUILD / exe)] if exe.endswith("arm") else [str(BUILD / exe)]
 
 
 def main():
@@ -73,6 +78,13 @@ def main():
             bad += diff != 0 or err > 5e-3
             rows.append(dict(image=p.name, build=exe, int8_differences=diff, words=int(b.size + c.size), float_max_error=err))
             print(f"{p.name:20s} {exe:12s} int8: {diff} of {b.size + c.size} logits differ   float32: largest error {err:.1e}", flush=True)
+        glue_case(net, im, BUILD / "glue.bin")
+        for exe in ("y8ps_native",) if a.native else ("y8ps_native", "y8ps_arm"):
+            r = subprocess.run([*emulated(exe), "--glue", str(BUILD / "glue.bin")], capture_output=True, text=True)
+            count, size, differ = (int(v) for v in re.findall(r"\d+", r.stdout)[:3])
+            bad += r.returncode != 0 or differ != 0 or count != 6
+            rows.append(dict(image=p.name, build=exe, operations=count, bytes=size, differences=differ))
+            print(f"{p.name:20s} {exe:12s} between the layers: {count} operations, {differ} of {size} bytes differ", flush=True)
     (ROOT / "results" / "ps_engine.json").write_text(json.dumps(rows, indent=1) + "\n")
     return bad != 0
 

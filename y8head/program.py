@@ -24,6 +24,8 @@ overflow[16], 0xC[63:60]) ends the box layer; the class filter returns only such
 """
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 
 from .graph import SCALES
@@ -57,7 +59,22 @@ def pack_weights(w, no=NO):
     return a.reshape(co * s, no, NI, 9)
 
 
+def in_reach(layer: IntConv) -> IntConv:
+    """The same layer with every shift at 16 or more, the least the requantiser has.
+
+    Weights of three or four bits have large steps, and large steps want small shifts. Doubling the weights and the bias of
+    such a layer and shifting by one bit more gives the same integers: (2 acc mul + 2^s) >> (s + 1) = (acc mul + 2^(s-1)) >> s.
+    """
+    more = 16 - int(layer.shift.min())
+    if more <= 0:
+        return layer
+    weight, bias = layer.weight.astype(np.int64) << more, layer.bias.astype(np.int64) << more
+    assert np.abs(weight).max() <= 127, "this layer needs larger multipliers than the logic has"
+    return replace(layer, weight=weight.astype(np.int8), bias=bias.astype(np.int32), shift=layer.shift + more)
+
+
 def layer_packet(layer: IntConv, h, w, sink=FEATURE, gate=ALL, compact=False, scale=0, thr=0, no=NO, stride2=False):
+    layer = in_reach(layer)
     c2, k, _, c1 = layer.weight.shape
     ci, co = -(-c1 // NI), -(-c2 // no)
     weights = pack_weights(layer.weight, no)
@@ -67,6 +84,7 @@ def layer_packet(layer: IntConv, h, w, sink=FEATURE, gate=ALL, compact=False, sc
           | f(compact, 40) | f(has_lut, 41) | f(layer.zx, 42) | f(scale, 50))
     c1w = (int(thr) & 0xFFFF) | f(len(weights), 16) | f(co * no, 32)
     assert layer.shift.min() >= 16 and layer.shift.max() <= 31, (layer.shift.min(), layer.shift.max())
+    assert np.abs(layer.bias.astype(np.int64)).max() < 2**24, "the accumulators have 25 bits"
     assert not has_lut or len(layer.lut) == 2048
     pad = lambda a: np.concatenate([a, np.zeros(co * no - c2, a.dtype)])
     prm = (pad(layer.bias.astype(np.int64)) & 0xFFFFFFFF) | (pad(layer.mul.astype(np.int64)) << 32) | (

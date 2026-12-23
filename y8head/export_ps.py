@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -52,6 +53,21 @@ def pack_float(w):
     return a.reshape(g, 8, k, k * c1).transpose(0, 2, 3, 1)
 
 
+@lru_cache(maxsize=1)
+def _integer_layers(root):
+    """The network and its 63 integer layers: the slow part, and the same for every size of the frame."""
+    stats, grid = load_stats(root / "results" / "calibration_full.npz")
+    net = IntNetwork(stats, grid, root / "data" / "yolov8n.pt")
+    cal = Calibration.load(root / "results" / "calibration.json")
+    layers = dict(net.layers)
+    for br, key, bits in (("box", "cv2", Bits(out=10)), ("cls", "cv3", Bits(out=8))):
+        b = build_branch(br, bits, cal)
+        for s in range(3):
+            for l in range(3):
+                layers[f"model.22.{key}.{s}.{l}"] = b.layers[s][l]
+    return net, layers
+
+
 def export(path, kind="int8", root=Path(__file__).resolve().parents[1], size=640):
     g, feats, box, cls = build_graph()
     views, bufs = plan_views(g)
@@ -69,15 +85,7 @@ def export(path, kind="int8", root=Path(__file__).resolve().parents[1], size=640
         total = at
     weights, names = load_yolov8n(root / "data" / "yolov8n.pt")
     if integer:
-        stats, grid = load_stats(root / "results" / "calibration_full.npz")
-        net = IntNetwork(stats, grid, root / "data" / "yolov8n.pt")
-        cal = Calibration.load(root / "results" / "calibration.json")
-        layers = dict(net.layers)
-        for br, key, bits in (("box", "cv2", Bits(out=10)), ("cls", "cv3", Bits(out=8))):
-            b = build_branch(br, bits, cal)
-            for s in range(3):
-                for l in range(3):
-                    layers[f"model.22.{key}.{s}.{l}"] = b.layers[s][l]
+        net, layers = _integer_layers(root)
     blob, recs, meta = _Blob(), [], []
 
     def view(t):

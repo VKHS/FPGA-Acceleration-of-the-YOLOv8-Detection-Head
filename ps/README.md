@@ -3,6 +3,7 @@
 | file | content |
 |---|---|
 | `engine.h`, `engine.cpp` | model file, operations, threads, post-processing |
+| `glue.h`, `glue.cpp` | what is left when all convolutions run in the logic: pixels, maxima, upsamplings, with NEON |
 | `kernels.h` | inner loops: hand-scheduled NEON for 8-bit integers, intrinsics for floating point, portable versions |
 | `main.cpp` | command line program |
 | `capi.cpp` | C interface for Python, used by [`pynq/y8pynq.py`](../pynq/README.md) |
@@ -11,7 +12,7 @@
 ```bash
 python -m y8head.export_ps                                             # model files, see also pynq/export_program.py
 python sim/test_ps.py --images 2                                       # cross-compiled, in QEMU, against the reference
-g++ -O3 -mcpu=cortex-a9 -mfpu=neon -std=c++17 -pthread ps/engine.cpp ps/main.cpp -o y8ps      # on the board
+g++ -O3 -mcpu=cortex-a9 -mfpu=neon -std=c++17 -pthread ps/engine.cpp ps/glue.cpp ps/main.cpp -o y8ps      # on the board
 ./y8ps yolov8n_int8.bin frame.rgb --threads 2 --repeat 5
 ```
 

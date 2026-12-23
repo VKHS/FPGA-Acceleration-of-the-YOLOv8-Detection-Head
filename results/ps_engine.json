@@ -14,6 +14,20 @@
   "float_max_error": 0.000152587890625
  },
  {
+  "image": "000000000009.jpg",
+  "build": "y8ps_native",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
+  "image": "000000000009.jpg",
+  "build": "y8ps_arm",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
   "image": "000000000025.jpg",
   "build": "y8ps_native",
   "int8_differences": 0,
@@ -26,6 +40,20 @@
   "int8_differences": 0,
   "words": 1209600,
   "float_max_error": 9.5367431640625e-05
+ },
+ {
+  "image": "000000000025.jpg",
+  "build": "y8ps_native",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
+  "image": "000000000025.jpg",
+  "build": "y8ps_arm",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
  },
  {
   "image": "000000000030.jpg",
@@ -42,6 +70,20 @@
   "float_max_error": 0.00011348724365234375
  },
  {
+  "image": "000000000030.jpg",
+  "build": "y8ps_native",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
+  "image": "000000000030.jpg",
+  "build": "y8ps_arm",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
   "image": "000000000034.jpg",
   "build": "y8ps_native",
   "int8_differences": 0,
@@ -54,6 +96,20 @@
   "int8_differences": 0,
   "words": 1209600,
   "float_max_error": 0.00010609626770019531
+ },
+ {
+  "image": "000000000034.jpg",
+  "build": "y8ps_native",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
+  "image": "000000000034.jpg",
+  "build": "y8ps_arm",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
  },
  {
   "image": "000000000036.jpg",
@@ -70,6 +126,20 @@
   "float_max_error": 0.00014257431030273438
  },
  {
+  "image": "000000000036.jpg",
+  "build": "y8ps_native",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
+  "image": "000000000036.jpg",
+  "build": "y8ps_arm",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
   "image": "000000000042.jpg",
   "build": "y8ps_native",
   "int8_differences": 0,
@@ -82,6 +152,20 @@
   "int8_differences": 0,
   "words": 1209600,
   "float_max_error": 0.000133514404296875
+ },
+ {
+  "image": "000000000042.jpg",
+  "build": "y8ps_native",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
+  "image": "000000000042.jpg",
+  "build": "y8ps_arm",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
  },
  {
   "image": "000000000049.jpg",
@@ -98,6 +182,20 @@
   "float_max_error": 0.00016188621520996094
  },
  {
+  "image": "000000000049.jpg",
+  "build": "y8ps_native",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
+  "image": "000000000049.jpg",
+  "build": "y8ps_arm",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
   "image": "000000000061.jpg",
   "build": "y8ps_native",
   "int8_differences": 0,
@@ -110,5 +208,19 @@
   "int8_differences": 0,
   "words": 1209600,
   "float_max_error": 7.724761962890625e-05
+ },
+ {
+  "image": "000000000061.jpg",
+  "build": "y8ps_native",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
+ },
+ {
+  "image": "000000000061.jpg",
+  "build": "y8ps_arm",
+  "operations": 6,
+  "bytes": 5734400,
+  "differences": 0
  }
 ]

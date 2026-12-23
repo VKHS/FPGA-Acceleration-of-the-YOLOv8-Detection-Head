@@ -54,6 +54,15 @@ def dilate(m):
     return d
 
 
+def addition_clocks(no=4, size=640):
+    """The six additions of the backbone, 1 x 1 convolutions over both summands (network_program.py)."""
+    from .graph import build_graph
+
+    g, *_ = build_graph()
+    adds = [n["o"][0] for n in g.nodes if n["op"] == "add"]
+    return sum(layer_clocks(size // g.stride[t], 2 * g.channels[t], g.channels[t], 1, True, no)[0] for t in adds)
+
+
 def network_clocks(no=4, size=640):
     """Every convolution of YOLOv8n on the same engine, part by part."""
     out = {"backbone": 0, "neck": 0, "head": 0}

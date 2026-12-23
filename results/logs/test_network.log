@@ -1,0 +1,10 @@
+Verilog, 320 x 320                           56 maps, 27 candidates equal  4,147,026 clocks in work, 12.76 MB on the bus, 0 protocol errors, 12 s
+Verilog, 480 x 480                           56 maps, 43 candidates equal  8,715,793 clocks in work, 24.33 MB on the bus, 0 protocol errors, 23 s
+Verilog, 640 x 640                           56 maps, 63 candidates equal  15,102,539 clocks in work, 40.53 MB on the bus, 0 protocol errors, 42 s
+Verilog, 320 x 320, slow memory, whole buffers 56 maps, 27 candidates equal  5,576,805 clocks in work, 12.76 MB on the bus, 0 protocol errors, 15 s
+Verilog, 320 x 320, without strided transfers 56 maps, 27 candidates equal  4,097,990 clocks in work, 12.76 MB on the bus, 0 protocol errors, 13 s
+5 frames, 0 failures
+
+real	1m49.279s
+user	1m48.490s
+sys	0m0.149s

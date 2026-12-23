@@ -1,7 +1,9 @@
 // y8ps model.bin image.rgb [--threads N] [--repeat R] [--conf C] [--naive] [--logits out.bin] [--skip-post] [--last-part P]
 //      [--features out.bin]     image.rgb holds size x size x 3 bytes (a letterboxed frame)
 // y8ps --records records.bin [--repeat R]    detections from the candidate records of the accelerator
+// y8ps --glue case.bin [--idle]              the operations between the layers (sim/glue_case.py), --idle: everything but them
 // Prints the detections and the time of each part.
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -9,6 +11,7 @@
 #include <iterator>
 
 #include "engine.h"
+#include "glue.h"
 
 static std::vector<char> read_file(const char *path) {
     std::ifstream f(path, std::ios::binary);
@@ -19,7 +22,40 @@ static void print(const std::vector<y8::Detection> &d) {
     for (const auto &x : d) std::printf("%3d %.4f %8.2f %8.2f %8.2f %8.2f\n", x.cls, x.score, x.x1, x.y1, x.x2, x.y2);
 }
 
+// Every operation finds cold caches, as after an invalidate, and its result has to be the expected one to the last byte.
+static int glue(const char *path, bool idle) {
+    const std::vector<char> file = read_file(path);
+    std::vector<uint64_t> words((file.size() + 7) / 8);              // aligned
+    std::memcpy(words.data(), file.data(), file.size());
+    const int32_t *h = reinterpret_cast<const int32_t *>(words.data());
+    const int count = *h++;
+    const auto align = [](size_t n) { return (n + 7) / 8 * 8; };
+    uint8_t *p = reinterpret_cast<uint8_t *>(words.data()) + align(4 + 28 * size_t(count));
+    std::vector<uint8_t> other(1 << 20);
+    size_t bytes = 0, wrong = 0;
+    double ms = 0;
+    for (int i = 0; i < count; i++, h += 7) {
+        const int kind = h[0], channels = h[1], pitch_a = h[2], pitch_y = h[3], n = h[4];
+        const uint8_t *a = p;
+        uint8_t *y = p + align(size_t(h[5]));
+        const uint8_t *want = y + align(size_t(h[6]));
+        p = y + 2 * align(size_t(h[6]));
+        for (size_t k = 0; k < other.size(); k += 32) other[k]++;    // everything else leaves both caches
+        const auto start = std::chrono::steady_clock::now();
+        if (idle) {}
+        else if (kind == 1) y8_pool5(a, y, pitch_y, channels, n);
+        else if (kind == 2) y8_upsample(a, pitch_a, y, pitch_y, channels, n);
+        else if (kind == 3) y8_pixels(a, y, n * n);
+        ms += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+        for (int k = 0; k < h[6]; k++) wrong += y[k] != want[k];
+        bytes += size_t(h[6]);
+    }
+    std::printf("%d operations, %zu bytes, %zu differ, %.2f ms\n", count, bytes, wrong, ms);
+    return !idle && wrong;
+}
+
 int main(int argc, char **argv) {
+    if (argc >= 3 && !std::strcmp(argv[1], "--glue")) return glue(argv[2], argc > 3 && !std::strcmp(argv[3], "--idle"));
     if (argc >= 3 && !std::strcmp(argv[1], "--records")) {
         const std::vector<char> raw = read_file(argv[2]);
         std::vector<uint64_t> w(raw.size() / 8);
