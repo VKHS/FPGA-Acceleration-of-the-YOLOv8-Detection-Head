@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,15 +36,19 @@ B = ROOT / "build" / "ps"
 
 
 def counted(exe, out, *args):
-    """Run an ARM program of build/ps in QEMU with the plugin, which writes its counts to `out`. Arguments and environment lie on
-    the program's stack and move it, and with it the simulated cache lines: here they are the same in every folder and every shell."""
+    """Run an ARM program of build/ps in QEMU with the plugin, which writes its counts to `out`.
+
+    Arguments and environment lie on the program's stack, and the C library puts the path of the program on the heap. All three move
+    the data behind them, and with it the simulated cache lines. Here they have the same length in every folder and every shell."""
     plugin, qemu = B / "libtbcount.so", shutil.which(os.environ.get("QEMU_ARM", ""))
     if not plugin.exists() or not qemu:
         sys.exit(f"needed: {plugin}, and QEMU_ARM, a qemu-arm that was built with plugins. ps/README.md has the commands, under \"Profile\"")
-    words = [a.name if isinstance(a, Path) else str(a) for a in (exe, *args)]
-    r = subprocess.run([os.path.abspath(qemu), "-cpu", "cortex-a9", "-plugin", f"{plugin},out={out},cache=1", *words], cwd=B, env={}, capture_output=True, text=True)
+    words = [a.name if isinstance(a, Path) else str(a) for a in args]
+    with tempfile.TemporaryDirectory(prefix="y8-", dir="/tmp") as folder:
+        program = shutil.copy2(exe, folder)
+        r = subprocess.run([os.path.abspath(qemu), "-cpu", "cortex-a9", "-plugin", f"{plugin},out={out},cache=1", program, *words], cwd=B, env={}, capture_output=True, text=True)
     if r.returncode:
-        sys.exit(f"{' '.join(words)} in QEMU: {(r.stderr or r.stdout)[-500:]}")
+        sys.exit(f"{exe.name} {' '.join(words)} in QEMU: {(r.stderr or r.stdout)[-500:]}")
 
 
 def run(*args):

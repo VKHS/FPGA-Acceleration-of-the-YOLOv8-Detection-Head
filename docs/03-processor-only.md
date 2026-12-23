@@ -37,7 +37,7 @@ threshold on the logit (Section 1.2) needs only comparisons, and only the few su
 | from logits to boxes, 8-bit version, one core | milliseconds |
 |---|---:|
 | every sigmoid, every softmax, then the threshold | 97.3 to 131.3 |
-| threshold on the logit, then 4 × 16 table lookups per survivor | 2.6 to 7.3 |
+| threshold on the logit, then 4 × 16 table lookups per survivor | 2.7 to 7.4 |
 <!-- end -->
 
 ## 3.2 The inner loop, clock by clock

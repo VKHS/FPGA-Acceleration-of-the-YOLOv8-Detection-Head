@@ -16,71 +16,71 @@
    "data_bytes": 3331968,
    "macs": 4371456000,
    "clocks": 1481190000.0,
-   "instructions": 1540581246,
+   "instructions": 1540581710,
    "neon_share": 0.75199,
    "cache": {
-    "accesses": 666917616,
-    "bytes": 4502354928,
-    "stores": 78261160,
-    "l1_misses": 5514230,
-    "l2_misses": 1797024,
-    "l2_sequential": 723952
+    "accesses": 666917684,
+    "bytes": 4502355181,
+    "stores": 78261192,
+    "l1_misses": 5512812,
+    "l2_misses": 1796951,
+    "l2_sequential": 723935
    },
    "seconds": {
     "backbone": {
      "compute": 0.941627,
-     "stall_low": 0.0407815,
-     "stall_high": 0.168153
+     "stall_low": 0.040771,
+     "stall_high": 0.168108
     },
     "neck": {
      "compute": 0.481886,
-     "stall_low": 0.0208823,
-     "stall_high": 0.0870144
+     "stall_low": 0.020881,
+     "stall_high": 0.0870088
     },
     "head": {
      "compute": 0.833365,
-     "stall_low": 0.0285383,
-     "stall_high": 0.120147
+     "stall_low": 0.0285334,
+     "stall_high": 0.120126
     },
     "post": {
-     "compute": 0.00110453,
-     "stall_low": 0.00153758,
-     "stall_high": 0.00622597
+     "compute": 0.00110434,
+     "stall_low": 0.00155794,
+     "stall_high": 0.00631327
     },
     "post_naive": {
-     "compute": 0.0861536,
-     "stall_low": 0.0111869,
-     "stall_high": 0.0451381
+     "compute": 0.0861532,
+     "stall_low": 0.011187,
+     "stall_high": 0.0451385
     },
     "between": {
-     "compute": 0.00315283,
-     "stall_low": 0.00727286,
-     "stall_high": 0.0293754
+     "compute": 0.00315289,
+     "stall_low": 0.00727259,
+     "stall_high": 0.0293742
     },
     "handoff": {
-     "compute": 0.000788118,
-     "stall_low": 0.00191586,
-     "stall_high": 0.00777904
+     "compute": 0.000788342,
+     "stall_low": 0.00193158,
+     "stall_high": 0.00784634
     }
    },
    "one_core": [
-    2.34972,
-    2.63952
+    2.34973,
+    2.63954
    ],
    "two_cores": [
-    1.22381,
-    1.37475
+    1.22382,
+    1.37476
    ],
    "functions": {
     "_ZN2y8L9kernel_i8EPKPKaS3_S1_iiPiS4_": 1190480000.0,
     "_ZN2y86Engine7conv_i8ERKNS_2OpEii": 261717000.0,
     "_ZL9read_filePKc": 12288800.0,
     "_ZN2y86Engine4execERKNS_2OpE": 9526000.0,
-    "__memcpy_neon": 4721370.0,
+    "__memcpy_neon": 4721390.0,
     "memset": 1736530.0,
     "_ZN2y86Engine3runEPKhi": 542236.0,
-    ".iplt": 98723.8,
-    "_int_malloc": 8016.2,
+    ".iplt": 98725.2,
+    "_int_malloc": 8019.8,
     "_ZNSt6locale5_Impl16_M_install_facetEPKNS_2idEPKNS_5facetE": 6758.4,
     "_ZNSt13basic_filebufIcSt11char_traitsIcEE9underflowEv": 5718.2,
     "__btowc": 5350.4
@@ -91,60 +91,60 @@
    "data_bytes": 12607552,
    "macs": 4371456000,
    "clocks": 4248990000.0,
-   "instructions": 2705464509,
+   "instructions": 2705464742,
    "neon_share": 0.737501,
    "cache": {
-    "accesses": 1013416930,
-    "bytes": 7635819005,
-    "stores": 78604332,
-    "l1_misses": 77406839,
-    "l2_misses": 10032426,
-    "l2_sequential": 6349128
+    "accesses": 1013416947,
+    "bytes": 7635819028,
+    "stores": 78604337,
+    "l1_misses": 77277587,
+    "l2_misses": 10032597,
+    "l2_sequential": 6348750
    },
    "seconds": {
     "backbone": {
      "compute": 2.85088,
-     "stall_low": 0.43115,
-     "stall_high": 1.80931
+     "stall_low": 0.430959,
+     "stall_high": 1.80849
     },
     "neck": {
      "compute": 1.41524,
-     "stall_low": 0.279039,
-     "stall_high": 1.17747
+     "stall_low": 0.278789,
+     "stall_high": 1.1764
     },
     "head": {
      "compute": 2.2452,
-     "stall_low": 0.395091,
-     "stall_high": 1.68129
+     "stall_low": 0.394009,
+     "stall_high": 1.67664
     },
     "post": {
-     "compute": 0.00657267,
-     "stall_low": 0.00291818,
-     "stall_high": 0.0117779
+     "compute": 0.0065724,
+     "stall_low": 0.00438165,
+     "stall_high": 0.0180699
     },
     "post_naive": {
      "compute": 0.0906457,
-     "stall_low": 0.0123525,
-     "stall_high": 0.049457
+     "stall_low": 0.0137668,
+     "stall_high": 0.0555364
     }
    },
    "one_core": [
-    7.62609,
-    11.1977
+    7.62603,
+    11.1975
    ],
    "two_cores": [
-    3.97192,
-    5.83216
+    3.97189,
+    5.83202
    ],
    "functions": {
     "_ZN2y86Engine8conv_f32ERKNS_2OpEii": 4104190000.0,
-    "__memcpy_neon": 84138700.0,
+    "__memcpy_neon": 84138600.0,
     "_ZN2y86Engine4execERKNS_2OpE": 22686600.0,
     "_ZN2y86Engine3runEPKhi": 17207800.0,
     "_ZL9read_filePKc": 12288800.0,
     "memset": 4781010.0,
     ".iplt": 3621120.0,
-    "_int_malloc": 7278.0,
+    "_int_malloc": 7281.6,
     "_ZNSt6locale5_Impl16_M_install_facetEPKNS_2idEPKNS_5facetE": 6758.4,
     "_ZNSt13basic_filebufIcSt11char_traitsIcEE9underflowEv": 5718.2,
     "__btowc": 5350.4,
@@ -155,72 +155,72 @@
    "arena_bytes": 2973600,
    "data_bytes": 3331968,
    "macs": 2458944000,
-   "clocks": 842176000.0,
-   "instructions": 876369290,
+   "clocks": 842175000.0,
+   "instructions": 876369054,
    "neon_share": 0.75192,
    "cache": {
-    "accesses": 379249281,
-    "bytes": 2560565379,
-    "stores": 44747081,
-    "l1_misses": 3431612,
-    "l2_misses": 1004926,
-    "l2_sequential": 503143
+    "accesses": 379249197,
+    "bytes": 2560565016,
+    "stores": 44747047,
+    "l1_misses": 3431104,
+    "l2_misses": 1004853,
+    "l2_sequential": 503107
    },
    "seconds": {
     "backbone": {
      "compute": 0.535958,
-     "stall_low": 0.0239074,
-     "stall_high": 0.0988988
+     "stall_low": 0.0239078,
+     "stall_high": 0.0989007
     },
     "neck": {
      "compute": 0.275378,
-     "stall_low": 0.0130685,
-     "stall_high": 0.0547729
+     "stall_low": 0.0130712,
+     "stall_high": 0.0547845
     },
     "head": {
      "compute": 0.471686,
-     "stall_low": 0.0163848,
-     "stall_high": 0.0690468
+     "stall_low": 0.0163757,
+     "stall_high": 0.069008
     },
     "post": {
-     "compute": 0.000733034,
-     "stall_low": 0.000899279,
-     "stall_high": 0.00364743
+     "compute": 0.000732991,
+     "stall_low": 0.00089535,
+     "stall_high": 0.00363039
     },
     "post_naive": {
      "compute": 0.0485529,
-     "stall_low": 0.00595328,
-     "stall_high": 0.0240721
+     "stall_low": 0.00595323,
+     "stall_high": 0.0240718
     },
     "between": {
-     "compute": 0.00175593,
-     "stall_low": 0.00395228,
-     "stall_high": 0.0159665
+     "compute": 0.00175587,
+     "stall_low": 0.00395236,
+     "stall_high": 0.0159668
     },
     "handoff": {
-     "compute": 0.000444853,
-     "stall_low": 0.000891971,
-     "stall_high": 0.00365665
+     "compute": 0.000445114,
+     "stall_low": 0.000885765,
+     "stall_high": 0.00362963
     }
    },
    "one_core": [
-    1.33801,
-    1.51012
+    1.338,
+    1.51008
    ],
    "two_cores": [
-    0.696882,
-    0.786521
+    0.696877,
+    0.786499
    ],
    "functions": {
     "_ZN2y8L9kernel_i8EPKPKaS3_S1_iiPiS4_": 677361000.0,
     "_ZN2y86Engine7conv_i8ERKNS_2OpEii": 148221000.0,
     "_ZL9read_filePKc": 6912490.0,
     "_ZN2y86Engine4execERKNS_2OpE": 5347000.0,
-    "__memcpy_neon": 2631670.0,
+    "__memcpy_neon": 2631660.0,
     "memset": 1267380.0,
     "_ZN2y86Engine3runEPKhi": 307036.0,
     ".iplt": 56232.4,
-    "_int_malloc": 8924.0,
+    "_int_malloc": 8927.6,
     "_ZNSt6locale5_Impl16_M_install_facetEPKNS_2idEPKNS_5facetE": 6758.4,
     "__btowc": 5350.4,
     "_ZNSt13basic_filebufIcSt11char_traitsIcEE9underflowEv": 3249.8
@@ -231,71 +231,71 @@
    "data_bytes": 3331968,
    "macs": 1092864000,
    "clocks": 371245000.0,
-   "instructions": 386905042,
-   "neon_share": 0.748572,
+   "instructions": 386905485,
+   "neon_share": 0.748571,
    "cache": {
-    "accesses": 167860800,
-    "bytes": 1130085591,
-    "stores": 20461259,
-    "l1_misses": 1962461,
-    "l2_misses": 437593,
-    "l2_sequential": 325388
+    "accesses": 167860859,
+    "bytes": 1130085770,
+    "stores": 20461276,
+    "l1_misses": 1963200,
+    "l2_misses": 437531,
+    "l2_sequential": 325382
    },
    "seconds": {
     "backbone": {
      "compute": 0.235779,
-     "stall_low": 0.0109667,
-     "stall_high": 0.0459459
+     "stall_low": 0.0109729,
+     "stall_high": 0.0459725
     },
     "neck": {
      "compute": 0.120692,
-     "stall_low": 0.00694773,
-     "stall_high": 0.0292915
+     "stall_low": 0.00695148,
+     "stall_high": 0.0293075
     },
     "head": {
      "compute": 0.208553,
-     "stall_low": 0.00878684,
-     "stall_high": 0.0371672
+     "stall_low": 0.00878599,
+     "stall_high": 0.0371635
     },
     "post": {
-     "compute": 0.000454597,
-     "stall_low": 0.000373519,
-     "stall_high": 0.00151194
+     "compute": 0.000453947,
+     "stall_low": 0.000373292,
+     "stall_high": 0.00151088
     },
     "post_naive": {
-     "compute": 0.0216882,
-     "stall_low": 0.00257883,
-     "stall_high": 0.0104393
+     "compute": 0.0216878,
+     "stall_low": 0.00257909,
+     "stall_high": 0.0104403
     },
     "between": {
-     "compute": 0.000765196,
-     "stall_low": 0.00158104,
-     "stall_high": 0.00641299
+     "compute": 0.000765115,
+     "stall_low": 0.00158136,
+     "stall_high": 0.0064143
     },
     "handoff": {
-     "compute": 0.000199915,
-     "stall_low": 0.000374545,
-     "stall_high": 0.00153784
+     "compute": 0.000200159,
+     "stall_low": 0.000374786,
+     "stall_high": 0.00153869
     }
    },
    "one_core": [
-    0.592554,
-    0.679395
+    0.592562,
+    0.679433
    ],
    "two_cores": [
-    0.308622,
-    0.353852
+    0.308626,
+    0.353871
    ],
    "functions": {
     "_ZN2y8L9kernel_i8EPKPKaS3_S1_iiPiS4_": 297620000.0,
     "_ZN2y86Engine7conv_i8ERKNS_2OpEii": 65842900.0,
     "_ZL9read_filePKc": 3072260.0,
     "_ZN2y86Engine4execERKNS_2OpE": 2366590.0,
-    "__memcpy_neon": 1199120.0,
+    "__memcpy_neon": 1199110.0,
     "memset": 910054.0,
     "_ZN2y86Engine3runEPKhi": 139036.0,
     ".iplt": 25641.0,
-    "_int_malloc": 9579.6,
+    "_int_malloc": 9583.2,
     "_ZNSt6locale5_Impl16_M_install_facetEPKNS_2idEPKNS_5facetE": 6758.4,
     "__btowc": 5350.4,
     "__libc_malloc": 2781.4

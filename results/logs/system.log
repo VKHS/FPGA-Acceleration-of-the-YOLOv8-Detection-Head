@@ -1,18 +1,18 @@
 640 {'backbone': 6641461, 'neck': 3786346, 'head': 6580712} additions 369950 in the overlay 11010377 +2.0% gated head 4014000 coco2017val between the layers [10.4, 32.5]
   processor only                                 PS  1225.1 to  1378.3  PL    0.0  latency  1225.1 to  1378.3 ms  interval  1225.1 to  1378.3
-  head in logic, all logits returned             PS   778.9 to   890.2  PL   65.8  latency   844.7 to   956.0 ms  interval   778.9 to   890.2
-  gated head in logic, candidates returned       PS   776.2 to   882.9  PL   40.1  latency   816.4 to   923.0 ms  interval   776.2 to   882.9
-  all convolutions in logic, all logits returned PS    13.1 to    39.9  PL  175.9  latency   189.0 to   215.8 ms  interval   175.9 to   175.9
+  head in logic, all logits returned             PS   778.9 to   890.3  PL   65.8  latency   844.7 to   956.1 ms  interval   778.9 to   890.3
+  gated head in logic, candidates returned       PS   776.2 to   882.9  PL   40.1  latency   816.4 to   923.1 ms  interval   776.2 to   882.9
+  all convolutions in logic, all logits returned PS    13.1 to    39.9  PL  175.9  latency   189.0 to   215.9 ms  interval   175.9 to   175.9
   all convolutions in logic, gated head          PS    10.4 to    32.5  PL  150.2  latency   160.7 to   182.8 ms  interval   150.2 to   150.2
 480 {'backbone': 3817518, 'neck': 2192403, 'head': 3756722} additions 213150 in the overlay 6348641 +2.0% gated head 2285894 coco8 between the layers [5.7, 17.7]
   processor only                                 PS   697.7 to   788.6  PL    0.0  latency   697.7 to   788.6 ms  interval   697.7 to   788.6
-  head in logic, all logits returned             PS   444.8 to   511.1  PL   37.6  latency   482.4 to   548.7 ms  interval   444.8 to   511.1
-  gated head in logic, candidates returned       PS   443.2 to   506.7  PL   22.9  latency   466.0 to   529.6 ms  interval   443.2 to   506.7
-  all convolutions in logic, all logits returned PS     7.3 to    22.1  PL  101.1  latency   108.4 to   123.2 ms  interval   101.1 to   101.1
+  head in logic, all logits returned             PS   444.8 to   511.1  PL   37.6  latency   482.4 to   548.6 ms  interval   444.8 to   511.1
+  gated head in logic, candidates returned       PS   443.2 to   506.7  PL   22.9  latency   466.0 to   529.5 ms  interval   443.2 to   506.7
+  all convolutions in logic, all logits returned PS     7.3 to    22.1  PL  101.1  latency   108.4 to   123.1 ms  interval   101.1 to   101.1
   all convolutions in logic, gated head          PS     5.7 to    17.7  PL   86.3  latency    92.1 to   104.1 ms  interval    86.3 to    86.3
 320 {'backbone': 1799958, 'neck': 1053643, 'head': 1739132} additions 101150 in the overlay 3018127 +2.1% gated head 1083684 coco8 between the layers [2.3, 7.2]
   processor only                                 PS   309.0 to   354.8  PL    0.0  latency   309.0 to   354.8 ms  interval   309.0 to   354.8
-  head in logic, all logits returned             PS   196.4 to   228.6  PL   17.4  latency   213.8 to   245.9 ms  interval   196.4 to   228.6
+  head in logic, all logits returned             PS   196.4 to   228.6  PL   17.4  latency   213.8 to   246.0 ms  interval   196.4 to   228.6
   gated head in logic, candidates returned       PS   195.6 to   226.6  PL   10.8  latency   206.4 to   237.4 ms  interval   195.6 to   226.6
   all convolutions in logic, all logits returned PS     3.2 to     9.1  PL   47.6  latency    50.7 to    56.7 ms  interval    47.6 to    47.6
   all convolutions in logic, gated head          PS     2.3 to     7.2  PL   41.0  latency    43.4 to    48.2 ms  interval    41.0 to    41.0

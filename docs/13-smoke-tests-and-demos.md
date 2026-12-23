@@ -59,12 +59,12 @@ This is the output of the simulated board, with one photograph of 320 × 320. Th
  4/11  ok    description    0.0 s  17 registers where the driver expects them, clock 100 MHz
  5/11  ok    integers       0.0 s  the reference model in C against NumPy, one layer of eight filters
  6/11  ok    processor      0.0 s  the C++ of the processor compiles, all entry points are there
- 7/11  ok    HLS C++        2.4 s  a head with random weights: 15 layers, 8,247 words, 25 candidates
- 8/11  ok    lint           0.9 s  14 files of Verilog without a warning
- 9/11  ok    overlay        1.5 s  9 steps of pynq/smoke.py against the Verilog, 33,984 clocks for one layer
-10/11  ok    driver         5.6 s  a whole head, 12 random layers and 2 groups at marked cells, 310,067 clocks for the head
-11/11  ok    documents      4.6 s  links, pictures and commands exist, tables agree with results/, notebooks find their imports
-11 parts work, 0 fail, 15 s
+ 7/11  ok    HLS C++        1.6 s  a head with random weights: 15 layers, 8,247 words, 25 candidates
+ 8/11  ok    lint           0.7 s  14 files of Verilog without a warning
+ 9/11  ok    overlay        1.1 s  9 steps of pynq/smoke.py against the Verilog, 33,984 clocks for one layer
+10/11  ok    driver         4.0 s  a whole head, 12 random layers and 2 groups at marked cells, 310,067 clocks for the head
+11/11  ok    documents      3.9 s  links, pictures and commands exist, tables agree with results/, notebooks find their imports
+11 parts work, 0 fail, 12 s
 ```
 <!-- end -->
 
