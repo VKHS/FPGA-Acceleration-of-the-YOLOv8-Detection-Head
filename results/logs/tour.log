@@ -1,0 +1,64 @@
+ 1/9  ok    files      y8head.bit and y8head.hwh are the tested ones
+ 2/9  ok    bitstream  "Y8HD", version 2
+ 3/9  ok    clock      the counter follows the clock
+ 4/9  ok    registers  68 patterns written and read back
+ 5/9  ok    reset      both channels run, the accelerator waits
+ 6/9  ok    memory     0.03 MB from DRAM through the logic and back, 706 MB/s
+ 7/9  ok    strides    channels 24 to 39 of 1600 pixels into another map, its other channels untouched
+ 8/9  ok    one layer  eight 3 x 3 filters, 131,072 pixels equal to NumPy, 33,984 clocks
+ 9/9  ok    errors     a result that is too long is reported, a reset clears it, the next layer is right
+
+Race: one photograph, three ways
+desk, 320 x 320. Times of the processor come from a model, those of the logic are counted clocks at 100 MHz.
+                                 processor, ms  logic, ms  frame, ms  faster by
+  processor alone                          332          -        332        1.0
+  detection head in the logic              211         11        222        1.5
+  all convolutions in the logic              5         41         46        7.2
+  ok    the processor alone finds the 4 objects of the reference
+  ok    with the head in the logic: the same boxes, scores and classes, bit for bit
+  ok    with all convolutions in the logic: again the same
+  ok    the more runs in the logic, the shorter the frame
+  -> build/demos/race_desk_320.png
+
+What and where: fewer bits in one branch at a time
+airport, 320 x 320, weights of 8 or 3 bits
+  weights, class / box  cells  objects  change of the score  corners move by
+  8 / 8 bits               11        2                                      
+  3 / 8 bits                6        1                0.239      0.00 pixels
+  8 / 3 bits               11        2                0.000      3.01 pixels
+  ok    3-bit class branch: in all 6 cells that are left, the corners are the same to the bit
+  ok    3-bit class branch: the scores change
+  ok    3-bit box branch: the same 11 cells, classes and scores to the bit
+  ok    3-bit box branch: the corners move
+  ok    all three heads return the words of the integer reference
+  -> build/demos/what_and_where_airport_320.png
+
+The gate: work only where something is
+desk, 320 x 320, the detection head at several thresholds, 100 MHz
+  threshold         candidates  head, ms  of the time without the gate
+  0.05                      82      11.7                           67%
+  0.1                       46      11.5                           66%
+  0.25                      27      11.3                           65%
+  0.4                       16      10.9                           62%
+  0.6                        7      10.9                           62%
+  0.8                        0      10.3                           59%
+  empty picture              0      10.3                           59%
+  without the gate   all cells      17.5                          100%
+  ok    a higher threshold returns a subset of the records of a lower one, bit for bit
+  ok    every score is above its threshold
+  ok    a higher threshold never costs more clocks
+  ok    back at 0.25: the records of the first run again
+  ok    at 0.25 these are the 27 records of the integer reference
+  ok    an empty picture: no candidate, and the box branch does not run at all
+  ok    without the gate the head takes longer than at any threshold
+  -> build/demos/gate_desk_320.png
+
+Live picture and its page
+4 frames of a view that wanders over street, 320 x 320
+  ok    the server sends the page and a moving picture
+  ok    a setting from the page arrives, a wrong one is ignored
+  ok    4 of 4 frames: the same boxes, scores and classes as from the processor alone
+  ok    no error on the way
+  -> build/demos/live_street_320.jpg
+
+29 of 29 checks passed -> build/demos/tour.html

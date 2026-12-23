@@ -1,0 +1,52 @@
+no fault: every test passes
+y8_dsp_pair      activations above 127 count as negative                 smoke      memory: 3848 of 4096 words differ, 4096 have come
+y8_dsp_pair      the second slice takes its operand a clock early        smoke      memory: 4096 of 4096 words differ, 4096 have come
+y8_mac_array     the borrow between packed products is forgotten         random     109 of 100 random layers, first case 1 of seed 5: 1x1, 45 x 13, 511 -> 4 channels, views 6
+y8_mac_array     a sign is not extended in the adder tree                smoke      one layer: wrong pixels: {'sharpen': 15434, 'horizontal': 16310, 'vertical': 16149, 'diago
+y8_requant       rounding by a quarter instead of a half                 smoke      one layer: wrong pixels: {'blur': 3721, 'horizontal': 1307, 'vertical': 1179, 'diagonal': 
+y8_requant       no saturation in front of the table                     random     120 of 100 random layers, first case 0 of seed 5: 1x1, 38 x 18, 1 -> 36 channels, views 1/
+y8_requant       10-bit logits saturate one step too low                 random     a full candidate list
+y8_requant       table read one entry too far for odd indices            smoke      memory: 3690 of 4096 words differ, 4096 have come
+y8_linebuf       the border is zero instead of the zero point            random     53 of 100 random layers, first case 16 of seed 5: 3x3, 45 x 37, 5 -> 52 channels, views 1/
+y8_linebuf       the window is one row too low                           smoke      one layer: wrong pixels: {'identity': 4024, 'blur': 5778, 'sharpen': 11477, 'horizontal': 
+y8_linebuf       1 x 1 layers read their input as a window               smoke      memory: 3072 of 4096 words differ, 4096 have come
+y8_weights       odd channels get their weights a clock early            smoke      memory: 4096 of 4096 words differ, 4096 have come
+y8_weights       the last beat of a weight address is dropped            smoke      strides: 1590 words differ
+y8_head_core     accumulators are not cleared between pixels             smoke      memory: 4096 of 4096 words differ, 4096 have come
+y8_head_core     a window starts before its last pixel has come          smoke      one layer: wrong pixels: {'blur': 1, 'horizontal': 1}
+y8_head_core     a new pixel overwrites one that is still needed         smoke      one layer: wrong pixels: {'blur': 6354, 'sharpen': 10811, 'horizontal': 12483, 'vertical':
+y8_head_core     stride 2 skips columns but no rows                      random     RuntimeError: DMA error, status 0x10: packet longer than the buffer
+y8_head_core     the right border is not recognised                      random     52 of 100 random layers, first case 16 of seed 5: 3x3, 45 x 37, 5 -> 52 channels, views 1/
+y8_head_core     no room is kept for results that are on their way       smoke      strides: 868 words differ
+y8_head_core     wide 1 x 1 layers stop a step too early                 random     1 of 100 random layers, first case 11 of seed 5: 1x1, 8 x 15, 367 -> 12 channels, views 46
+y8_head_core     half a word is lost if the output groups are odd in number random     TimeoutError: the transfer did not end, status 0x0; Accelerator.status() tells more
+y8_head_core     a compact map is unpacked with the wrong marks          random     TimeoutError: the transfer did not end, status 0x0; Accelerator.status() tells more
+y8_head_core     the marks are read one row late                         random     RuntimeError: DMA error, status 0x10: packet longer than the buffer
+y8_head_core     the next layer does not wait for the marks              random     TimeoutError: the transfer did not end, status 0x0; Accelerator.status() tells more
+y8_head_core     the pause at the end of a layer is too short            smoke      memory: 3 of 4096 words differ, 4093 have come
+y8_class_filter  a score equal to the threshold passes                   random     random head
+y8_class_filter  of two equal classes the later one wins                 random     random head
+y8_class_filter  a full candidate list is not reported                   random     5 of 100 random layers, first case 101 of seed 5: marked cells: 1892 of 43 x 44, channels 
+y8_class_filter  a full candidate list is written over from the start    random     5 of 100 random layers, first case 101 of seed 5: marked cells: 1892 of 43 x 44, channels 
+y8_marks         the marks of the scale before stay                      random     RuntimeError: DMA error, status 0x10: packet longer than the buffer
+y8_marks         the row above a candidate is not marked                 random     random head
+y8_marks         the left neighbour of a candidate is not marked         random     random head
+y8_marks         the row below a candidate is not marked                 random     5 of 100 random layers, first case 101 of seed 5: marked cells: 1892 of 43 x 44, channels 
+y8_box_decoder   far logits wrap around in the exponential table         random     random head
+y8_box_decoder   the quotient is cut off instead of rounded              random     random head
+y8_box_decoder   distances start at the edge of a cell, not at its centre random     random head
+y8_box_decoder   the lower edge ignores the scale                        random     random head
+y8_dma           reads ignore the gaps                                   smoke      strides: 3198 words differ
+y8_dma           writes ignore the gaps                                  smoke      strides: 5118 words differ
+y8_dma           a run is one word too long after the first              smoke      strides: 3195 words differ
+y8_dma           bursts run across the pages of the memory               random     2 of 100 random layers, first the bus protocol was violated
+y8_dma           requests without room for the answer                    smoke      memory: TimeoutError: the transfer did not end, status 0x0; Accelerator.status() tells mor
+y8_dma           a result that is too long is not reported               smoke      errors: a result that is too long was not noticed
+y8_dma           the end of a packet is taken one word early             smoke      strides: 1 words differ
+y8_dma           WLAST comes one word early                              random     3 of 100 random layers, first the bus protocol was violated
+y8_dma           a reset does not wait for words that are under way      random     resets at random moments: the transfer did not end, status 0x0; Accelerator.status() tells
+y8_dma           a reset lasts a single clock                            smoke      errors: RuntimeError: DMA error, status 0x10: packet longer than the buffer
+y8_regs          read data are taken a clock too early                   smoke      bitstream: the identification reads 0x00000002 and not 0x59384844
+y8_pl            a reset leaves words in the register slices             smoke      errors: the error is still there after a reset
+y8_pl            a register slice loses a word when it is stopped        smoke      strides: 2883 words differ
+50 faults: 24 found by the smoke test, 26 by the random tests, 0 by the network, 0 not found

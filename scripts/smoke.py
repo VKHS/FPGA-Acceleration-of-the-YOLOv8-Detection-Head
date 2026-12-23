@@ -1,4 +1,4 @@
-"""Smoke test of the repository on a PC: does every part do one small thing right? About a minute, 10 seconds once compiled.
+"""Smoke test of the repository on a PC: does every part do one small thing right? About a minute, 15 seconds once compiled.
 
     python scripts/smoke.py                      # no weights, no datasets, no network
     python scripts/smoke.py --only overlay       # one part (names as in the output)
@@ -174,7 +174,7 @@ def documents():
     r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "tests/test_docs.py"], capture_output=True, text=True, cwd=ROOT)
     failed = re.findall(r"^E +(?:AssertionError: )?(.+)", r.stdout, re.M)
     assert r.returncode == 0, "; ".join(failed[:3]) or r.stdout[-300:]
-    return "links and pictures exist, tables agree with results/, the notebooks find what they import"
+    return "links, pictures and commands exist, tables agree with results/, notebooks find their imports"
 
 
 def main():

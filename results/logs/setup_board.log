@@ -1,0 +1,9 @@
+processor engine ... 2 s
+weights of YOLOv8n ... 0 s
+layer headers and model files ... 2 s
+COCO8 ... 0 s
+  pynq/files/head_program.npz  0.72 MB
+  pynq/files/liby8ps.so  0.08 MB
+  pynq/files/network_program.npz  2.56 MB
+  pynq/files/yolov8n_int8.bin  3.34 MB
+  pynq/files/yolov8n_int8_320.bin  3.34 MB

@@ -10,6 +10,7 @@ the program ends with 0 only if everything does. The page, build/demos/tour.html
 import base64
 import html
 import json
+import os
 import sys
 import time
 
@@ -90,7 +91,7 @@ def main():
     (a.out / "tour.html").write_text(page(steps, results, facts))
     (a.out / "tour.json").write_text(json.dumps(dict(surroundings=facts, passed=all(checks), steps=[dict(name=n, passed=ok, text=t) for n, ok, t, _ in steps], demos=[
         dict(name=r.name, seconds=round(r.seconds, 1), checks=[dict(text=t, passed=ok) for t, ok in r.checks], table=r.table) for r in results]), indent=1) + "\n")
-    print(f"\n{sum(checks)} of {len(checks)} checks passed -> {a.out / 'tour.html'}")
+    print(f"\n{sum(checks)} of {len(checks)} checks passed -> {os.path.relpath(a.out / 'tour.html')}")
     return 0 if all(checks) else 1
 
 

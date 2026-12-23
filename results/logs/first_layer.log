@@ -3,6 +3,6 @@ identification: Y8HD
 clock counter:  37 -> 42
 packet: 338 words = 2 configuration + 8 parameters + 256 table + 72 weights
 33984 clocks = 0.34 ms in the logic for 9.4 million multiplications
-NumPy: 2.1 ms (on a PC)
+NumPy: 2.9 ms (on a PC)
 equal: True - 131072 pixels compared
 first_layer.png

@@ -7,8 +7,8 @@
   "feature_bytes": 716800,
   "candidates": 21,
   "detections": 4,
-  "clocks": 3961684,
-  "clocks_in_work": 3957474,
+  "clocks": 3961804,
+  "clocks_in_work": 3957484,
   "layers": 12,
   "transfers": 36
  },
@@ -20,8 +20,8 @@
   "feature_bytes": 716800,
   "candidates": 10,
   "detections": 1,
-  "clocks": 3941484,
-  "clocks_in_work": 3937008,
+  "clocks": 3941604,
+  "clocks_in_work": 3937018,
   "layers": 12,
   "transfers": 36
  },
@@ -33,8 +33,8 @@
   "feature_bytes": 716800,
   "candidates": 13,
   "detections": 2,
-  "clocks": 3947039,
-  "clocks_in_work": 3942808,
+  "clocks": 3947159,
+  "clocks_in_work": 3942818,
   "layers": 12,
   "transfers": 36
  },
@@ -46,8 +46,8 @@
   "feature_bytes": 716800,
   "candidates": 10,
   "detections": 1,
-  "clocks": 3940979,
-  "clocks_in_work": 3936845,
+  "clocks": 3941099,
+  "clocks_in_work": 3936855,
   "layers": 12,
   "transfers": 36
  },
@@ -59,8 +59,8 @@
   "feature_bytes": 716800,
   "candidates": 18,
   "detections": 2,
-  "clocks": 3951584,
-  "clocks_in_work": 3947695,
+  "clocks": 3951704,
+  "clocks_in_work": 3947705,
   "layers": 12,
   "transfers": 36
  },
@@ -72,8 +72,8 @@
   "feature_bytes": 716800,
   "candidates": 10,
   "detections": 2,
-  "clocks": 3942999,
-  "clocks_in_work": 3938841,
+  "clocks": 3943119,
+  "clocks_in_work": 3938851,
   "layers": 12,
   "transfers": 36
  },
@@ -85,8 +85,8 @@
   "feature_bytes": 716800,
   "candidates": 38,
   "detections": 7,
-  "clocks": 4085637,
-  "clocks_in_work": 4079044,
+  "clocks": 4085817,
+  "clocks_in_work": 4079054,
   "layers": 18,
   "transfers": 54
  },
@@ -98,8 +98,8 @@
   "feature_bytes": 716800,
   "candidates": 12,
   "detections": 2,
-  "clocks": 4062912,
-  "clocks_in_work": 4056849,
+  "clocks": 4063092,
+  "clocks_in_work": 4056859,
   "layers": 18,
   "transfers": 54
  }

@@ -7,7 +7,7 @@ shows. The last section turns the question round: would the tests notice if some
 
 | command | question | needs | time |
 |---|---|---|---|
-| `python scripts/smoke.py` | does every part of the repository do one small thing right? | a PC with g++ and Verilator | 1 min, then 10 s |
+| `python scripts/smoke.py` | does every part of the repository do one small thing right? | a PC with g++ and Verilator | 1 min, then 15 s |
 | `python3 pynq/smoke.py` | does this board work, and if not, which part? | the board; `--hardware` without weights | 30 s |
 | `python3 demos/tour.py` | do the accelerator's properties hold? | the board after `setup_board.py` | some minutes |
 | `python -m pytest -q tests` | units, a random head, random layers, a broken driver, broken boards | a PC | 2 min |
@@ -59,17 +59,18 @@ This is the output of the simulated board, with one photograph of 320 × 320. Th
  4/11  ok    description    0.0 s  17 registers where the driver expects them, clock 100 MHz
  5/11  ok    integers       0.0 s  the reference model in C against NumPy, one layer of eight filters
  6/11  ok    processor      0.0 s  the C++ of the processor compiles, all entry points are there
- 7/11  ok    HLS C++        1.5 s  a head with random weights: 15 layers, 8,247 words, 25 candidates
- 8/11  ok    lint           0.7 s  14 files of Verilog without a warning
- 9/11  ok    overlay        1.1 s  9 steps of pynq/smoke.py against the Verilog, 33,984 clocks for one layer
-10/11  ok    driver         3.7 s  a whole head, 12 random layers and 2 groups at marked cells, 310,067 clocks for the head
-11/11  ok    documents      0.5 s  links and pictures exist, tables agree with results/, the notebooks find what they import
-11 parts work, 0 fail, 8 s
+ 7/11  ok    HLS C++        2.4 s  a head with random weights: 15 layers, 8,247 words, 25 candidates
+ 8/11  ok    lint           0.9 s  14 files of Verilog without a warning
+ 9/11  ok    overlay        1.5 s  9 steps of pynq/smoke.py against the Verilog, 33,984 clocks for one layer
+10/11  ok    driver         5.6 s  a whole head, 12 random layers and 2 groups at marked cells, 310,067 clocks for the head
+11/11  ok    documents      4.6 s  links, pictures and commands exist, tables agree with results/, notebooks find their imports
+11 parts work, 0 fail, 15 s
 ```
 <!-- end -->
 
 [`scripts/smoke.py`](../scripts/smoke.py) needs no download. Part 3 guards something that is easily forgotten: `y8head.bit` is a file, the Verilog next to it is text, and nothing keeps them together. When the bitstream is made, a digest of the Verilog is stored,
-without comments and spaces; if the text changes afterwards, this part says so. Part 4 does the same for the register addresses in the `.hwh` file and in the driver, and part 11 for the numbers in these chapters and the files that they come from.
+without comments and spaces; if the text changes afterwards, this part says so. Part 4 does the same for the register addresses in the `.hwh` file and in the driver, and part 11 for the numbers in these chapters and the files that they come from. It also goes through every command that the documents
+show: the program has to exist, it has to know the options, and the compiler line for the board has to link.
 
 ## 13.4 The demos
 

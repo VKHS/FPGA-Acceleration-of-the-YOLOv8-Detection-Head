@@ -1,14 +1,16 @@
+read back in 46 s: 255,236 closed switches, 0 bits without meaning, 13,606 flip-flop, 11,663 LUT, 1,216 CARRY4, 1,144 LUT as memory, 297 MUXF7/F8, 158 RAMB18, 148 DSP48E1, 76 LUT as shift register, 7 clock buffer
+compiled in 417 s
 bitstream, smoke test of the board           9 of 9 steps
-bitstream, 128 x 128, prompt memory             9 candidates equal    282,105 clocks in work,   287,063 in all,  1.02 MB on the bus, 0 protocol errors, 12 s
-bitstream, after an error and a reset           9 candidates equal    282,105 clocks in work,   287,063 in all,  1.02 MB on the bus, 0 protocol errors, 14 s
-bitstream, 128 x 128, slow, irregular memory    9 candidates equal    488,570 clocks in work,   492,974 in all,  1.02 MB on the bus, 0 protocol errors, 23 s
-bitstream, after an error and a reset           9 candidates equal    488,633 clocks in work,   492,974 in all,  1.02 MB on the bus, 0 protocol errors, 16 s
-bitstream, 000000000009.jpg, 640 x 640         29 candidates equal  4,015,691 clocks in work, 4,021,033 in all,  4.59 MB on the bus, 0 protocol errors, 191 s
-bitstream, 000000000025.jpg, 640 x 640         10 candidates equal  3,937,018 clocks in work, 3,941,604 in all,  4.25 MB on the bus, 0 protocol errors, 193 s
-bitstream, 000000000030.jpg, 640 x 640         13 candidates equal  3,941,206 clocks in work, 3,945,644 in all,  4.26 MB on the bus, 0 protocol errors, 190 s
-bitstream, 000000000034.jpg, 640 x 640         10 candidates equal  3,936,855 clocks in work, 3,941,099 in all,  4.25 MB on the bus, 0 protocol errors, 199 s
-bitstream, 000000000036.jpg, 640 x 640         17 candidates equal  3,947,052 clocks in work, 3,951,199 in all,  4.26 MB on the bus, 0 protocol errors, 212 s
-bitstream, 000000000042.jpg, 640 x 640         11 candidates equal  3,943,605 clocks in work, 3,947,664 in all,  4.26 MB on the bus, 0 protocol errors, 177 s
-bitstream, 000000000049.jpg, 640 x 640         39 candidates equal  4,082,264 clocks in work, 4,088,847 in all,  5.09 MB on the bus, 0 protocol errors, 175 s
-bitstream, 000000000061.jpg, 640 x 640          9 candidates equal  4,054,671 clocks in work, 4,061,072 in all,  5.08 MB on the bus, 0 protocol errors, 166 s
+bitstream, 128 x 128, prompt memory             9 candidates equal    282,105 clocks in work,   287,063 in all,  1.02 MB on the bus, 0 protocol errors, 20 s
+bitstream, after an error and a reset           9 candidates equal    282,105 clocks in work,   287,063 in all,  1.02 MB on the bus, 0 protocol errors, 17 s
+bitstream, 128 x 128, slow, irregular memory    9 candidates equal    488,570 clocks in work,   492,974 in all,  1.02 MB on the bus, 0 protocol errors, 27 s
+bitstream, after an error and a reset           9 candidates equal    488,633 clocks in work,   492,974 in all,  1.02 MB on the bus, 0 protocol errors, 27 s
+bitstream, 000000000009.jpg, 640 x 640         29 candidates equal  4,015,691 clocks in work, 4,021,033 in all,  4.59 MB on the bus, 0 protocol errors, 438 s
+bitstream, 000000000025.jpg, 640 x 640         10 candidates equal  3,937,018 clocks in work, 3,941,604 in all,  4.25 MB on the bus, 0 protocol errors, 349 s
+bitstream, 000000000030.jpg, 640 x 640         13 candidates equal  3,941,206 clocks in work, 3,945,644 in all,  4.26 MB on the bus, 0 protocol errors, 516 s
+bitstream, 000000000034.jpg, 640 x 640         10 candidates equal  3,936,855 clocks in work, 3,941,099 in all,  4.25 MB on the bus, 0 protocol errors, 471 s
+bitstream, 000000000036.jpg, 640 x 640         17 candidates equal  3,947,052 clocks in work, 3,951,199 in all,  4.26 MB on the bus, 0 protocol errors, 271 s
+bitstream, 000000000042.jpg, 640 x 640         11 candidates equal  3,943,605 clocks in work, 3,947,664 in all,  4.26 MB on the bus, 0 protocol errors, 222 s
+bitstream, 000000000049.jpg, 640 x 640         39 candidates equal  4,082,264 clocks in work, 4,088,847 in all,  5.09 MB on the bus, 0 protocol errors, 316 s
+bitstream, 000000000061.jpg, 640 x 640          9 candidates equal  4,054,671 clocks in work, 4,061,072 in all,  5.08 MB on the bus, 0 protocol errors, 249 s
 14 results, 0 failures

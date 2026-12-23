@@ -44,7 +44,7 @@ class Result:
         for statement, ok in self.checks:
             print(f"  {'ok  ' if ok else 'FAIL'}  {statement}")
         for p in self.pictures:
-            print(f"  -> {p}")
+            print(f"  -> {os.path.relpath(p)}")
 
 
 def arguments(doc, photo="desk", **more):
