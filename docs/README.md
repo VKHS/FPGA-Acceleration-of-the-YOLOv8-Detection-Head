@@ -12,8 +12,9 @@
 | 8 | [Precision of the two branches](08-precision.md) | weights, activations and coordinates, one at a time and together, at loose and strict IoU |
 | 9 | [Verification](09-verification.md) | who is compared with whom, on how many words, down to the bits of the configuration file |
 | 10 | [Results](10-results.md) | from COCO8 to COCO val2017: accuracy, clocks, resources |
-| 11 | [The system](11-system.md) | the overlay, buffers, transfers, frame time of every split |
-| 12 | [On the board](12-board.md) | from one layer to COCO val2017: files, commands, what to measure |
+| 11 | [The system](11-system.md) | the overlay, buffers and caches, transfers, the whole network in the logic, frame time of every split |
+| 12 | [On the board](12-board.md) | from one register to COCO val2017: files, commands, what to measure |
+| 13 | [Smoke tests and demos](13-smoke-tests-and-demos.md) | does it work, what can it do, and would the tests notice a mistake? |
 | | [References](references.md) | papers, manuals, tools, photographs |
 
 The tables between `<!-- table:... -->` marks are written by [`scripts/tables.py`](../scripts/tables.py) from the files in [`results/`](../results/README.md).

@@ -1,7 +1,8 @@
 """Write the generated tables and numbers of the documents from the files in results/.
 
 A block between <!-- table:name --> and <!-- end --> is replaced as a whole, a value between <!-- v:name --> and <!-- /v --> in place.
-With --check nothing is written; the exit status says whether a document is out of date.
+A block with log:name holds what a program printed, from results/logs/.
+With --check nothing is written; the exit status says whether a document is out of date. Logs do not count, as they contain times.
 """
 import json
 import re
@@ -253,8 +254,8 @@ def sizes():
     for n in ("640", "480", "320"):
         r = {q["name"]: q for q in d[n]["rows"]}
         ap = load(f"full_{n_}_{n}")["modes"]["complete"]["single"]
-        rows.append([f"{n} × {n}", pc(ap["AP"]), pc(ap["APs"]), *[rng(*[v * 1e3 for v in r[k]["latency"]], "{:,.0f}") for k in ("processor only", "head in logic, all logits returned", "all convolutions in logic")]])
-    return table(["input", f"AP on {NAMES[n_]}, integer throughout", "small objects", "processor only, ms", "dense head in logic, ms", "all convolutions in logic, ms"], rows, ["---"] + ["---:"] * 5)
+        rows.append([f"{n} × {n}", pc(ap["AP"]), pc(ap["APs"]), *[rng(*[v * 1e3 for v in r[k]["latency"]], "{:,.0f}") for k in ("processor only", "gated head in logic, candidates returned", "all convolutions in logic, gated head")]])
+    return table(["input", f"AP on {NAMES[n_]}, integer throughout", "small objects", "processor only, ms", "head in logic, ms", "all convolutions in logic, ms"], rows, ["---"] + ["---:"] * 5)
 
 
 def gating_text():
@@ -287,17 +288,19 @@ def overview():
     core = s["core"]["no4"]
     met = [r["max_mhz"] for r in im["runs"] if r["target_mhz"] == 125]
     supplied = [t for t in load("overlay_bitstream") if "640 x 640" in t["test"]]
+    whole = next(t for t in load("network_bitstream") if t["size"] == 640)
     rows = [["**accuracy** of the integer head, " + nm, f"{pc(m['head']['single']['AP'], 2)} AP, floating point {pc(m['float']['single']['AP'], 2)}", "evaluated"],
             ["the same with integer backbone and neck", f"{pc(m['complete']['single']['AP'], 2)} AP", "evaluated"],
             ["**head on two Cortex-A9 cores**", f"{(h['compute'] + h['stall_low']) / two * 1e3:.0f} to {(h['compute'] + h['stall_high']) / two * 1e3:.0f} ms", "ARM code, processor model"],
             ["**head in logic**, every cell", f"{c['dense_clocks'] / MHZ / 1e3:.1f} ms", "RTL simulation, 125 MHz"],
             ["**head in logic**, boxes only at candidates", f"{g['clocks_mean'] / MHZ / 1e3:.1f} ms on average over {NAMES[n]}", "RTL clock model, 125 MHz"],
             ["**head in logic**, the supplied `y8head.bit`", f"{sum(t['work'] for t in supplied) / len(supplied) / 1e5:.0f} ms on average over COCO8", "simulation of its gates, 100 MHz"],
+            ["**all 63 convolutions in logic**, the supplied `y8head.bit`", f"{whole['work'] / 1e5:.0f} ms", "simulation of its gates, 100 MHz"],
             ["complete frame: processor only", f"{rng(*[v * 1e3 for v in sy[0]['latency']], '{:,.0f}')} ms", "model"],
-            ["complete frame: head in logic", f"{rng(*[v * 1e3 for v in sy[2]['latency']], '{:,.0f}')} ms", "model + RTL"],
-            ["complete frame: all convolutions in logic", f"{rng(*[v * 1e3 for v in sy[4]['latency']], '{:,.0f}')} ms", "model + RTL"],
+            ["complete frame: head in logic", f"{rng(*[v * 1e3 for v in sy[2]['latency']], '{:,.0f}')} ms", "model + RTL, 100 MHz"],
+            ["complete frame: all convolutions in logic", f"{rng(*[v * 1e3 for v in sy[4]['latency']], '{:,.0f}')} ms", "model + RTL, 100 MHz"],
             ["resources of the XC7Z020", f"{core['LUT']:,} LUT ({100 * core['LUT'] / 53200:.0f} %), {core['DSP']} DSP ({100 * core['DSP'] / 220:.0f} %), {core['BRAM36']:.0f} BRAM36 ({100 * core['BRAM36'] / 140:.0f} %)", "synthesis"],
-            ["clock", f"{min(met):.0f} to {max(met):.0f} MHz", "place and route, three seeds"]]
+            ["clock", f"{min(met):.0f} to {max(met):.0f} MHz; the supplied file runs at 100 MHz", "place and route, three seeds"]]
     return table(["", "result", "how it was obtained"], rows)
 
 
@@ -330,19 +333,42 @@ def overlay():
 
 
 def readback():
-    v, b = load("overlay_verilog"), load("overlay_bitstream")
-    info, runs = b[0], [r for r in b if "work" in r]
+    b = load("overlay_bitstream")
+    info, runs, verilog = b[0], [r for r in b if "work" in r], [r for r in load("overlay_verilog") if "work" in r]
     c, q = info["cells"], info["processor_inputs"]
     t = table(["read back from `y8head.bit`", ""],
               [["bits without a meaning", info["bits_without_meaning"]], ["closed switches", f"{info['switches']:,}"],
                ["cells", f"{c['LUT']:,} look-up tables, {c['LUT as memory'] + c['LUT as shift register']:,} as memory or shift register, {c['flip-flop']:,} flip-flops, {c['CARRY4']:,} carry chains, {c['DSP48E1']} DSP slices, {c['RAMB18']} block RAM halves"],
                ["inputs of the processor block", f"{q['signal']} driven by the logic, {q['constant 0']:,} at zero, {q['open'] + q.get('constant 1', 0)} at one"]])
-    clocks = {r["test"].split(", ", 1)[1]: r["work"] for r in reversed(v)}
-    rows = [[r["test"].split(", ", 1)[1].replace(" x ", " × "), r["candidates"], "equal" if r["equal"] else "**differ**", f"{r['work']:,}", f"{clocks[r['test'].split(', ', 1)[1]]:,}", r["errors"]] for r in runs if "reset" not in r["test"]]
+    name = lambda r: r["test"].split(", ", 1)[1].replace(" x ", " × ").replace("after an error and a reset", "the same after an error and four resets")
+    assert [(name(r), r["work"]) for r in runs] == [(name(r), r["work"]) for r in verilog], "overlay_verilog.json and overlay_bitstream.json do not belong together: run sim/test_overlay.py for both"
+    rows = [[name(g), g["candidates"], "equal" if g["equal"] else "**differ**", f"{g['work']:,}", f"{r['work']:,}", g["errors"]] for g, r in zip(runs, verilog)]
     return t + "\n\n" + table(["simulation of the gates", "candidates", "records", "clocks in work", "clocks of the Verilog", "bus errors"], rows, ["---", "---:", "---", "---:", "---:", "---:"])
 
 
-BLOCKS = dict(steps=steps, expected=expected, overlay=overlay, readback=readback, official=official, budget=budget, post=post, ps=ps, ladder=ladder, implementation=implementation, scaling=scaling, thresholds=thresholds, limits=limits, single=single, precision=precision_main,
+def whole():
+    """Chapter 11: a photograph through all 63 convolutions of the overlay, from the Verilog and from the gates of the file."""
+    v = {r["test"].split(", ", 1)[1]: r for r in load("network_verilog")}
+    b = {r["test"].split(", ", 1)[1]: r for r in load("network_bitstream")}
+    rows = []
+    for k, r in v.items():
+        g = b.get(k)
+        rows.append([k.replace(" x ", " × "), f"{r['maps']}", r["candidates"], "**equal**" if r["equal"] and (not g or g["equal"]) else "**differ**", f"{r['work']:,}", f"{g['work']:,}" if g else "", f"{r['work'] / 1e5:.1f}",
+                     f"{8 * (r['words_read'] + r['words_written']) / 1e6:.1f}"])
+    return table(["photograph `desk`", "maps", "candidates", "against the reference", "clocks, Verilog", "clocks, gates of `y8head.bit`", "ms at 100 MHz", "MB on the bus"], rows, ["---", "---:", "---:", "---"] + ["---:"] * 4)
+
+
+PART = dict(y8_dsp_pair="packed multiplier", y8_mac_array="adder trees", y8_requant="requantiser and table", y8_linebuf="line buffer", y8_weights="weight memory", y8_head_core="control",
+            y8_class_filter="class filter", y8_marks="marks", y8_box_decoder="box decoder", y8_dma="DMA", y8_regs="register bus", y8_pl="register slices")
+
+
+def faults():
+    """Chapter 13: every deliberate fault and the test that found it."""
+    level = {"smoke": "smoke test", "random": "random tests", "network": "whole network", None: "**not found**"}
+    return table(["part", "what was changed", "found by"], [[f"[{PART[r['file']]}](../{'overlay/' if r['file'] in ('y8_dma', 'y8_regs', 'y8_pl') else ''}rtl/{r['file']}.v)", r["fault"], level[r["found"]]] for r in load("mutants")])
+
+
+BLOCKS = dict(whole=whole, faults=faults, steps=steps, expected=expected, overlay=overlay, readback=readback, official=official, budget=budget, post=post, ps=ps, ladder=ladder, implementation=implementation, scaling=scaling, thresholds=thresholds, limits=limits, single=single, precision=precision_main,
               weights=lambda: sweep_table("weight", (3, 4, 5, 6, 7, 8), "weight"), activations=lambda: sweep_table("act", (4, 5, 6, 7, 8, 10), "activation"), bias=bias, datasets=datasets, clocks=clocks,
               gated=gated_clocks, network=network, synthesis=synthesis, system=system, sizes=sizes, overview=overview)
 TEXTS = dict(gating=gating_text)
@@ -352,7 +378,11 @@ TEXTS = dict(gating=gating_text)
 def values():
     h, r, n, a, s = (load(k) for k in ("hls_csim", "rtl_sim", "rtl_network", "ps_engine", "system_sim"))
     o = load("check_official")["largest_difference"]
-    arm = [x for x in a if x["build"].endswith("arm")]
+    arm, glue = ([x for x in a if x["build"].endswith("arm") and k in x] for k in ("words", "bytes"))
+    ran, units, wrong = load("random_layers"), load("units"), load("mutants")
+    whole = {k: load(f"network_{k}") for k in ("verilog", "bitstream")}
+    nets = lambda k: f"{len(whole[k])} frames, {sum(x['maps'] for x in whole[k])} maps, {same(sum(not x['equal'] or x['errors'] > 0 for x in whole[k]))}"
+    by = lambda level: sum(x["found"] == level for x in wrong)
     layers = sum(len(x["layers"]) for x in r if x["memory"] == "ideal") + len(n["layers"])
     runs = {k: [x for x in load(f"overlay_{k}") if "work" in x] for k in ("verilog", "bitstream")}
     frames = lambda k: f"{len(runs[k])} frames, {sum(x['candidates'] for x in runs[k])} records, {same(sum(not x['equal'] or x['errors'] > 0 for x in runs[k]))}"
@@ -362,19 +392,27 @@ def values():
                 rtl=f"{words(sum(x['words'] for x in r))} words in {len(r)} simulations, {same(sum(not x.get('ok', True) for x in r))}",
                 net=f"{words(sum(x['words'] for x in n['layers']))} words, {same(sum(x['errors'] for x in n['layers']))}",
                 arm=f"{words(sum(x['words'] for x in arm))} logits of {len(arm)} photographs, {same(sum(x['int8_differences'] for x in arm))}",
-                clocks=f"{layers} layer runs, **equal**", overlay=frames("verilog"), bitstream=frames("bitstream"),
+                clocks=f"{layers} layer runs, **equal**", overlay=frames("verilog"), bitstream=frames("bitstream"), overlaynet=nets("verilog"), gatesnet=nets("bitstream"),
+                glue=f"{sum(x['bytes'] for x in glue) / 1e6:.0f} million bytes of {len(glue)} photographs, {same(sum(x['differences'] for x in glue))}",
+                layers=f"{ran['layers']:,} layers and {ran['groups']} groups with marked cells, {words(ran['words'])} words, {same(ran['failures'])}",
+                units=f"{words(sum(x['results'] for x in units.values()))} results, {same(sum(not x['equal'] for x in units.values()))}",
+                mutants=f"{len(wrong) - by(None)} of {len(wrong)} deliberate faults found", mutantcount=str(len(wrong)), mutantlevels=f"{by('smoke')} by the smoke test, {by('random')} by the random tests, {by('network')} by the whole network",
                 system=f"{len(s)} photographs, {same(sum(not (x['features_equal'] and x['records_equal'] and x['detections_equal']) for x in s))}")
 
 
 def main(check=False):
     stale = []
     val = values()
-    for p in [ROOT / "README.md", ROOT / "overlay" / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
+    for p in [ROOT / "README.md", *(ROOT / d / "README.md" for d in ("overlay", "sim")), *sorted((ROOT / "docs").glob("*.md"))]:
         if not p.exists():
             continue
         old = new = p.read_text()
-        for m in re.finditer(r"<!-- (table|text):(\w+) -->\n.*?<!-- end -->", old, re.S):
-            f = (BLOCKS if m[1] == "table" else TEXTS).get(m[2])
+        for m in re.finditer(r"<!-- (table|text|log):(\w+) -->\n.*?<!-- end -->", old, re.S):
+            if m[1] == "log":
+                path = R / "logs" / f"{m[2]}.log"
+                f = (lambda: m[0].split("\n", 1)[1].rsplit("\n", 1)[0]) if check or not path.exists() else (lambda: f"```text\n{path.read_text().strip(chr(10))}\n```")
+            else:
+                f = (BLOCKS if m[1] == "table" else TEXTS).get(m[2])
             if f is None:
                 print(f"{p.name}: no generator for {m[1]}:{m[2]}")
                 continue

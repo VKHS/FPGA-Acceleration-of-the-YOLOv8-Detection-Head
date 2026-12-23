@@ -13,9 +13,11 @@ different arithmetic. This repository shows what that is worth on a small FPGA:
 
 * a **processor-only engine** for the two Cortex-A9 cores, with a NEON loop that never waits;
 * a **feature-to-box accelerator** in HLS C++ and in Verilog: 288 multiply-accumulates per clock on 144 DSP slices, with threshold, box decoding and candidate packing in logic;
+* the **whole network on the same engine**: all 63 convolutions and the six additions, layer after layer, for a frame seven times as fast as on the processor;
 * a **finished overlay**: [`y8head.bit` and `y8head.hwh`](overlay/README.md) for the PYNQ-Z2, and the [Python program of the processor side](pynq/README.md), with three notebooks;
+* **smoke tests and demos** that [check themselves](docs/13-smoke-tests-and-demos.md), on the board or on a PC, among them a live camera in the browser;
 * a **precision study** that varies weights, activations and coordinates of the class branch and the box branch separately, measured at loose and at strict IoU;
-* a **chain of checks** from the published network to the bits in the configuration file, in which every word of every implementation is compared.
+* a **chain of checks** from the published network to the bits in the configuration file, in which every word of every implementation is compared, and <!-- v:mutants -->50 of 50 deliberate faults found<!-- /v -->.
 
 <p align="center"><img src="figures/diagrams/overview.png" width="100%"></p>
 
@@ -25,6 +27,7 @@ The project starts with the simplest input that can show an error and adds one d
 
 | step | input | question | run it |
 |---|---|---|---|
+| 0 | patterns, eight filters, five photographs | does every part of the board work? | `pynq/smoke.py` |
 | 1 | a drawn picture, one layer | do registers, DMA and arithmetic work? | [`1_first_layer.ipynb`](pynq/notebooks/1_first_layer.ipynb) |
 | 2 | **COCO8**, 8 photographs | does the logic find the same boxes as the processor alone? | [`2_simple_coco8.ipynb`](pynq/notebooks/2_simple_coco8.ipynb), `pynq/run.py --dataset coco8 --processor` |
 | 3 | **COCO128**, 128 photographs | how fast is it on everyday scenes? | [`3_medium_datasets.ipynb`](pynq/notebooks/3_medium_datasets.ipynb), `pynq/run.py --dataset coco128` |
@@ -38,9 +41,14 @@ On a PYNQ-Z2, in a terminal of its Jupyter page ([over ssh](docs/12-board.md#122
 ```bash
 cd /home/xilinx/jupyter_notebooks
 git clone https://github.com/VKHS/FPGA-Acceleration-of-the-YOLOv8-Detection-Head yolov8 && cd yolov8
+python3 pynq/smoke.py --hardware                 # does the overlay work? ten seconds, no weights needed
 python3 pynq/setup_board.py                      # once: compiles the engine, downloads weights and COCO8
-python3 pynq/run.py --dataset coco8 --processor  # loads overlay/y8head.bit, with and without the logic
+python3 pynq/run.py --dataset coco8 --processor --logic all      # all convolutions in the logic, and again without it
+python3 demos/live.py                            # USB camera; the page is at http://<address of the board>:8000
 ```
+
+<p align="center"><a href="docs/13-smoke-tests-and-demos.md#live"><img src="figures/demos/live.gif" width="55%"></a></p>
+<p align="center"><sub>The demo <code>live.py</code> with all convolutions in the logic, on the simulated overlay; time of the logic from counted clocks, time of the processor from the model</sub></p>
 
 Accuracy of the integer detector, dataset by dataset:
 
@@ -64,15 +72,17 @@ Accuracy of the integer detector, dataset by dataset:
 | **head in logic**, every cell | 52.6 ms | RTL simulation, 125 MHz |
 | **head in logic**, boxes only at candidates | 32.1 ms on average over COCO val2017 | RTL clock model, 125 MHz |
 | **head in logic**, the supplied `y8head.bit` | 40 ms on average over COCO8 | simulation of its gates, 100 MHz |
+| **all 63 convolutions in logic**, the supplied `y8head.bit` | 151 ms | simulation of its gates, 100 MHz |
 | complete frame: processor only | 1,219 to 1,371 ms | model |
-| complete frame: head in logic | 804 to 910 ms | model + RTL |
-| complete frame: all convolutions in logic | 126 to 134 ms | model + RTL |
+| complete frame: head in logic | 812 to 918 ms | model + RTL, 100 MHz |
+| complete frame: all convolutions in logic | 160 to 181 ms | model + RTL, 100 MHz |
 | resources of the XC7Z020 | 8,970 LUT (17 %), 148 DSP (67 %), 79 BRAM36 (56 %) | synthesis |
-| clock | 126 to 135 MHz | place and route, three seeds |
+| clock | 126 to 135 MHz; the supplied file runs at 100 MHz | place and route, three seeds |
 <!-- end -->
 
 Accuracies are measured on the datasets, clock counts come from cycle-accurate simulation of the Verilog, processor times from a model of the Cortex-A9 that executes the real machine code. No board was
-available: the bitstream has been [read back into gates and simulated](docs/09-verification.md#96-the-bits-themselves) with the driver, but not yet loaded into a chip, and no number was measured on one. [Chapter 12](docs/12-board.md) is the recipe for doing so.
+available: the bitstream has been [read back into gates and simulated](docs/09-verification.md#96-the-bits-themselves) with the driver, but not yet loaded into a chip, and no number was measured on one. [Chapter 12](docs/12-board.md) is the recipe for doing so, and
+`pynq/smoke.py` writes a report with the numbers that are missing here.
 
 ## Contents
 
@@ -88,8 +98,9 @@ available: the bitstream has been [read back into gates and simulated](docs/09-v
 | 8 | [Precision of the two branches](docs/08-precision.md) | weights, activations, coordinates, at loose and strict IoU |
 | 9 | [Verification](docs/09-verification.md) | who is compared with whom, on how many words, down to the bits of the file |
 | 10 | [Results](docs/10-results.md) | from COCO8 to COCO val2017: accuracy, clocks, resources |
-| 11 | [The system](docs/11-system.md) | overlay, buffers, transfers, frame time of every split |
-| 12 | [On the board](docs/12-board.md) | from one layer to COCO val2017: files, commands, what to measure |
+| 11 | [The system](docs/11-system.md) | overlay, buffers and caches, the whole network in the logic, frame time of every split |
+| 12 | [On the board](docs/12-board.md) | from one register to COCO val2017: files, commands, what to measure |
+| 13 | [Smoke tests and demos](docs/13-smoke-tests-and-demos.md) | does it work, what can it do, and would the tests notice a mistake? |
 | | [References](docs/references.md) | papers, manuals, tools, photographs |
 
 ## A short tour
@@ -127,9 +138,18 @@ With fewer bits the class branch loses a similar share of the AP at every IoU li
 
 <p align="center"><a href="docs/08-precision.md"><img src="figures/results/precision_bits.png" width="100%"></a></p>
 
+On one photograph, from the demo `what_and_where.py`: three bits in the class branch lose a truck, three bits in the box branch move the corners.
+
+<p align="center"><a href="docs/13-smoke-tests-and-demos.md#what-and-where"><img src="figures/demos/what_and_where_airport_640.png" width="100%"></a></p>
+
 ### What it does for the whole detector
 
 <p align="center"><a href="docs/11-system.md"><img src="figures/diagrams/partitions.png" width="100%"></a></p>
+
+The last row needs no other hardware, only a DMA that can move a range of channels inside a wider map. The maps of the network never move:
+
+<p align="center"><a href="docs/11-system.md#what-the-whole-network-needs-beyond-the-head"><img src="figures/diagrams/strides.png" width="100%"></a></p>
+<p align="center"><a href="docs/11-system.md#114-the-frame-time"><img src="figures/diagrams/frame.png" width="100%"></a></p>
 
 <p align="center"><a href="docs/10-results.md"><img src="figures/results/qualitative.png" width="100%"></a></p>
 
@@ -139,16 +159,23 @@ The file for the chip is made with open-source tools, so it gets a test of its o
 
 <p align="center"><a href="docs/09-verification.md#96-the-bits-themselves"><img src="figures/diagrams/bitstream.png" width="100%"></a></p>
 
+### Would the tests notice a mistake?
+
+Faults are put into the Verilog on purpose, one at a time, and the tests have to find them:
+
+<p align="center"><a href="docs/13-smoke-tests-and-demos.md#135-do-the-tests-notice-a-mistake"><img src="figures/diagrams/faults.png" width="100%"></a></p>
+
 ## Try it without a board
 
 ```bash
 git clone https://github.com/VKHS/FPGA-Acceleration-of-the-YOLOv8-Detection-Head && cd FPGA-Acceleration-of-the-YOLOv8-Detection-Head
 pip install -r requirements.txt && sudo apt-get install -y g++ verilator
 
+python scripts/smoke.py                            # does every part work? a minute, no download
 python -m pytest -q tests                          # a whole head with random weights on the Verilog and the HLS C++, no download
 python experiments/full_network.py coco8:640       # accuracy on eight images: floating point, integer head, integer throughout
 python sim/test_rtl.py --images 1                  # a real photograph through the Verilog, every word compared
-python pynq/setup_board.py && python pynq/run.py --dataset coco8 --simulate      # the board program on the simulated overlay
+python pynq/setup_board.py && python demos/tour.py --simulate      # the board's programs on the simulated overlay: all demos, one page
 ```
 
 [`scripts/run_all.sh`](scripts/run_all.sh) reproduces everything, with the time of every step. GitHub runs the tests on each push and keeps the result files as artifacts; the workflow can also be started by hand with a larger
@@ -163,10 +190,11 @@ dataset (*Actions → verification → Run workflow*).
 | [`hls/`](hls/README.md), [`rtl/`](rtl/README.md) | the accelerator in C++ and in Verilog |
 | [`sim/`](sim/README.md), [`tb/`](tb), [`tests/`](tests) | verification |
 | [`overlay/`](overlay/README.md) | **bitstream and hardware description**, the Verilog around the accelerator, and the tools that make and check the file |
-| [`pynq/`](pynq/README.md) | **the program of the processor**: driver, setup, measurements, notebooks |
+| [`pynq/`](pynq/README.md) | **the program of the processor**: driver, setup, smoke test, measurements, notebooks |
+| [`demos/`](demos/README.md) | programs to watch that check themselves; a live camera in the browser |
 | [`syn/`](syn/README.md), [`impl/`](impl/README.md), [`vivado/`](vivado/README.md) | synthesis, place and route of the accelerator, block design for AMD's tools |
 | [`experiments/`](experiments/README.md), [`results/`](results/README.md), [`figures/`](figures/README.md) | studies, numbers, figures |
-| [`docs/`](docs/README.md), [`data/`](data/README.md) | the twelve chapters; datasets and weights (downloaded, not stored) |
+| [`docs/`](docs/README.md), [`data/`](data/README.md) | the thirteen chapters; datasets and weights (downloaded, not stored) |
 
 ## License and credits
 

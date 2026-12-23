@@ -17,7 +17,7 @@ def partitions():
     plans = [("a", "Processor only", "PPPPPP", "", rows[0]),
              ("b", "Head in logic, all logits returned", "PPLLPP", "1.21 MB of logits", rows[1]),
              ("c", "Gated head in logic, candidates returned", "PPLGLP", "16 bytes per candidate", rows[2]),
-             ("d", "All convolutions in logic, gated head", "LLLGLP", "maps stay in DRAM; pooling, upsampling\nand additions on the processor", rows[4])]
+             ("d", "All convolutions in logic, gated head", "LLLGLP", "maps stay in DRAM; 3 maxima and\n2 upsamplings on the processor", rows[4])]
     top = max(r["latency"][0] for r in rows)
     X0, W = 7.1, 2.75
     c.text(0.3, 5.72, "who computes what", color=SOFT, ha="left")
@@ -44,7 +44,7 @@ def partitions():
     c.rect(X0, 0.12, 0.2, 0.15, PS)
     c.text(X0 + 0.28, 0.195, "processor (model, two cores)", ha="left")
     c.rect(X0 + 2.12, 0.12, 0.2, 0.15, PL)
-    c.text(X0 + 2.4, 0.195, "logic, 125 MHz", ha="left")
+    c.text(X0 + 2.4, 0.195, "logic, 100 MHz", ha="left")
     return c.save("partitions")
 
 
@@ -166,7 +166,9 @@ def verification():
     sys.path.insert(0, str(ROOT / "scripts"))
     h, r, n, a, s, o, b = (load(k) for k in ("hls_csim", "rtl_sim", "rtl_network", "ps_engine", "system_sim", "check_official", "overlay_bitstream"))
     m = lambda v: f"{v / 1e6:.1f} million"
-    arm = [x for x in a if x["build"].endswith("arm")]
+    arm = [x for x in a if x["build"].endswith("arm") and "words" in x]
+    whole = [x for k in ("verilog", "bitstream") for x in load(f"network_{k}")]
+    assert all(x["equal"] and not x["errors"] for x in whole)
     assert all(x["ok"] for x in h) and all(x["ok"] for x in r) and not sum(x["errors"] for x in n["layers"]) and not sum(x["int8_differences"] for x in arm)
     assert all(x["features_equal"] and x["records_equal"] and x["detections_equal"] for x in s)
     assert all(x["equal"] and not x["errors"] for x in b if "work" in x)
@@ -192,13 +194,13 @@ def verification():
     for x, t, k, sub, n1, n2 in cols:
         c.arrow([(x + 1.15, bus), (x + 1.15, 2.93)])
         c.block(x, 1.95, 2.3, 0.98, t, f"{sub}\n{n1} {n2}", kind=k)
-    c.block(3.0, 0.35, 5.0, 1.0, "The whole system", f"ARM code, board driver and overlay in one loop:\nfeature maps, records and detections of {len(s)} frames equal", kind="none", lw=1.6)
+    c.block(3.0, 0.35, 5.0, 1.0, "The whole system", f"ARM code, board driver and overlay in one loop: {len(s)} frames;\nall 63 convolutions through driver and overlay: every map", kind="none", lw=1.6)
     for x0, x1 in ((4.15, 4.15), (9.55, 7.2)):
         c.arrow([(x0, 1.95), (x0, 1.62), (x1, 1.62), (x1, 1.35)] if x0 != x1 else [(x0, 1.95), (x1, 1.35)])
     c.block(0.3, 0.35, 2.3, 1.0, "Clock model", "equal to the simulation\nin every layer", kind="none")
     c.arrow([(3.5, 1.95), (3.5, 1.62), (1.45, 1.62), (1.45, 1.35)])
     photos = sum("640 x 640" in x.get("test", "") for x in b)
-    c.block(8.4, 0.35, 2.3, 1.0, "Bitstream", f"gates read back from y8head.bit:\n{photos} frames equal, clocks too", kind="pl")
+    c.block(8.4, 0.35, 2.3, 1.0, "Bitstream", f"gates read back from y8head.bit:\n{photos} heads, 2 whole networks", kind="pl")
     c.arrow([(8.0, 0.85), (8.4, 0.85)])
     return c.save("verification")
 

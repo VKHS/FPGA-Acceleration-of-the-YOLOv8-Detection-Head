@@ -57,15 +57,15 @@ Framework from Verilog to Bitstream for Commercial FPGAs", FCCM 2019, [doi:10.11
 ## Photographs
 
 All photographs in the figures belong to COCO val2017 and are published on Flickr under the licence
-[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). They are shown scaled, with boxes and labels added.
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). They are shown scaled, with boxes and labels added. The files themselves are in [`demos/photos/`](../demos/photos/README.md).
 
 | COCO image | used in | source |
 |---|---|---|
-| 301421 | all figures of the running example, detections | [Flickr 2511994966](https://farm4.staticflickr.com/3222/2511994966_2a82bf9b43_z.jpg) |
-| 29596 | detections | [Flickr 4724268948](https://farm2.staticflickr.com/1174/4724268948_f93c2cb404_z.jpg) |
-| 333772 | detections | [Flickr 4212612461](https://farm5.staticflickr.com/4038/4212612461_ca16f4e7fb_z.jpg) |
-| 495054 | detections | [Flickr 3697328838](https://farm3.staticflickr.com/2662/3697328838_11da7136fc_z.jpg) |
-| 514376 | detections | [Flickr 8750726399](https://farm3.staticflickr.com/2842/8750726399_6f14b42d73_z.jpg) |
+| 301421 | all figures of the running example, detections, demos | [Flickr 2511994966](https://farm4.staticflickr.com/3222/2511994966_2a82bf9b43_z.jpg) |
+| 29596 | detections, smoke test | [Flickr 4724268948](https://farm2.staticflickr.com/1174/4724268948_f93c2cb404_z.jpg) |
+| 333772 | detections, smoke test | [Flickr 4212612461](https://farm5.staticflickr.com/4038/4212612461_ca16f4e7fb_z.jpg) |
+| 495054 | detections, demos | [Flickr 3697328838](https://farm3.staticflickr.com/2662/3697328838_11da7136fc_z.jpg) |
+| 514376 | detections, demos | [Flickr 8750726399](https://farm3.staticflickr.com/2842/8750726399_6f14b42d73_z.jpg) |
 
 ---
-[Contents](README.md)
+[Contents](README.md) · previous: [13 · Smoke tests and demos](13-smoke-tests-and-demos.md)

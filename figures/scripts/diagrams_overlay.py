@@ -11,11 +11,11 @@ def block_design():
     c.text(0.3, 6.33, "The overlay: two ports of the processing system, a DMA, and the accelerator", size=BASE + 1, ha="left")
     c.frame(0.25, 0.3, 3.1, 5.75, "Processing system", kind="ps", fill="#f7f5fe")
     c.frame(4.15, 0.3, 6.6, 5.75, "Programmable logic, one clock: FCLK0, 100 MHz", kind="pl", fill="#f7fcfa")
-    c.block(0.45, 4.5, 2.7, 1.12, "Cortex-A9 × 2", "backbone and neck with NEON;\nthree transfers per layer;\nNMS on the candidates", kind="ps")
+    c.block(0.45, 4.5, 2.7, 1.12, "Cortex-A9 × 2", "starts three transfers per layer;\npixels, 3 maxima, 2 upsamplings;\nNMS on the candidates", kind="ps")
     c.block(0.45, 3.2, 2.7, 0.62, "DDR3 controller", "512 MB, 16 bit, 1,050 Mb/s per pin", kind="mem")
     c.arrow([(1.0, 4.5), (1.0, 3.82)], both=True, color=PS)
     c.lines(0.45, 2.83, ["contiguous buffers (CMA)"], ha="left", color=SOFT)
-    b = [("18 layer headers", "0.97 MB, fixed"), ("P3, P4, P5", "0.72 MB"), ("two working maps", "0.51 MB each"), ("records", "16 bytes each")]
+    b = [("69 layer headers", "3.5 MB, fixed"), ("pixels", "3.3 MB, one word each"), ("maps", "6.0 MB, shared in time"), ("records", "16 bytes each")]
     for i, (t, s) in enumerate(b):
         c.block(0.45, 2.2 - i * 0.53, 2.7, 0.46, "", kind="mem", radius=0.03)
         c.text(0.55, 2.43 - i * 0.53, t, ha="left", bold=True, size=TICK)
@@ -27,9 +27,9 @@ def block_design():
     # DMA
     c.frame(4.4, 1.25, 3.55, 2.95, "DMA", kind="none")
     c.arrow([(5.0, 4.55), (5.0, 4.2)], color=SOFT)
-    c.block(4.6, 2.75, 1.45, 0.95, "Read bursts", "up to 16 words,\n64 words ahead", kind="none")
+    c.block(4.6, 2.75, 1.45, 0.95, "Read bursts", "up to 16 words,\nruns and gaps", kind="none")
     c.block(6.35, 2.75, 1.4, 0.95, "FIFO", "64 words\nof 64 bits", kind="mem")
-    c.block(4.6, 1.45, 1.45, 0.95, "Write bursts", "up to 16 words,\nthe rest at TLAST", kind="none")
+    c.block(4.6, 1.45, 1.45, 0.95, "Write bursts", "up to 16 words,\nruns and gaps", kind="none")
     c.block(6.35, 1.45, 1.4, 0.95, "FIFO", "64 words\nof 64 bits", kind="mem")
     for y, way in ((3.22, 1), (1.92, -1)):
         p = [(3.8, y), (4.6, y)] if way > 0 else [(4.6, y), (3.8, y)]
@@ -45,13 +45,55 @@ def block_design():
     c.ax.plot([3.8, 3.8], [1.92, 3.5], color=PL, lw=2, zorder=2)
     c.arrow([(3.8, 3.5), (3.15, 3.5)], both=True, color=PL, lw=2)
     c.lines(3.78, 4.02, ["HP0", "64 bit"], color=SOFT)
-    c.block(8.85, 1.25, 1.65, 2.95, "Accelerator", "18 layers per frame\non one engine;\n\nno registers:\nthe header of a layer\ncarries weights and\nconfiguration", kind="pl", lw=2)
+    c.block(8.85, 1.25, 1.65, 2.95, "Accelerator", "63 convolutions and\n6 additions per frame\non one engine;\n\nno registers:\nthe header of a layer\ncarries weights and\nconfiguration", kind="pl", lw=2)
     c.arrow([(9.67, 4.2), (9.67, 4.55)], color=SOFT)
     c.arrow([(7.6, 4.2), (7.6, 4.88), (8.85, 4.88)], color=SOFT)
     c.block(8.85, 4.55, 1.65, 1.02, "LEDs LD0 to LD3", "clock runs, layer in work,\ntransfer runs, error", kind="none")
     c.lines(4.4, 0.95, ["For every layer the driver starts the receiver, sends the header, sends the pixels from where they already lie,",
                         "and waits for the end of the packet. Without candidates on a scale it skips the three box layers."], ha="left", color=SOFT, gap=0.2)
     return c.save("block_design")
+
+
+def strides():
+    """Channel ranges of one buffer: which layer touches what, and how a range lies in memory."""
+    c = Canvas(11, 5.0)
+    c.text(0.3, 4.78, "One buffer serves a whole module: layers read and write channel ranges in place, so nothing is ever copied", size=BASE + 1, ha="left")
+    c.text(0.3, 4.32, "module 2 of the backbone, 48 channels: what each layer touches", ha="left", bold=True, size=NOTE)
+    x0, u = 2.55, 0.5
+    for k, t in enumerate(("first half", "second half", "bottleneck")):
+        c.text(x0 + (2 * k + 1) * u, 3.98, t, color=SOFT)
+        c.ax.plot([x0 + 2 * k * u + 0.05, x0 + 2 * (k + 1) * u - 0.05], [3.86, 3.86], color=FAINT, lw=1)
+    rows = [("1 × 1, 32 → 32", (), (0, 1, 2, 3), "from module 1"), ("3 × 3, 16 → 16", (2, 3), (), "to a map of its own"), ("3 × 3, 16 → 16", (), (4, 5), "from that map"),
+            ("addition, 1 × 1", (2, 3, 4, 5), (4, 5), "adds the shortcut"), ("1 × 1, 48 → 32", (0, 1, 2, 3, 4, 5), (), "to module 3")]
+    for i, (name, reads, writes, note) in enumerate(rows):
+        y = 3.33 - 0.52 * i
+        c.text(0.3, y + 0.17, f"{i + 1}", ha="left", bold=True, size=NOTE)
+        c.text(0.55, y + 0.17, name, ha="left", size=NOTE)
+        for w in range(6):
+            both = w in reads and w in writes
+            c.rect(x0 + w * u, y, u - 0.04, 0.34, PL if w in writes else TINT["pl"] if w in reads else "#f3f3f3", ec=PL if w in reads or w in writes else "#d9d9d9", lw=1.0)
+            if w in reads or w in writes:
+                c.text(x0 + (w + 0.46) * u, y + 0.165, "r w" if both else "w" if w in writes else "r", color=PAPER if w in writes else "#00725c", size=TICK)
+        c.text(x0 + 6 * u + 0.12, y + 0.17, note, ha="left", color=SOFT)
+    c.lines(0.3, 0.86, ["one square: 8 channels, one word of 64 bits per pixel", "r  read, w  written; layer 4 writes a pixel after it has read it"], ha="left", color=SOFT, gap=0.2)
+
+    x1 = 7.35
+    c.text(x1, 4.32, "layer 3 writes: how the DMA sees it", ha="left", bold=True, size=NOTE)
+    v = 0.52
+    for p in range(4):
+        y = 3.4 - 0.5 * p
+        c.text(x1, y + 0.17, f"pixel {p}", ha="left", color=SOFT)
+        for w in range(6):
+            on = w > 3
+            c.rect(x1 + 0.62 + w * 0.46, y, 0.42, 0.34, PL if on else "#f3f3f3", ec=PL if on else "#d9d9d9", lw=1.0)
+            c.text(x1 + 0.62 + (w + 0.46) * 0.46, y + 0.165, f"{6 * p + w}", color=PAPER if on else FAINT, size=TICK)
+    c.text(x1 + 0.62 + 5 * 0.46, 3.98, "run 2", color="#00725c", bold=True)
+    c.text(x1 + 0.62 + 2 * 0.46, 1.68, "skip 4", color=SOFT, bold=True)
+    c.arrow([(x1 + 0.62, 1.52), (x1 + 0.62 + 4 * 0.46 - 0.04, 1.52)], both=True, color=SOFT)
+    c.lines(x1, 1.2, ["address", "shape", "length"], ha="left", gap=0.22, color=SOFT)
+    c.lines(x1 + 0.62, 1.2, ["buffer + 4 words", "run 2, skip 4", "51,200 words, only what is moved"], ha="left", gap=0.22)
+    c.text(x1, 0.42, "one transfer, no work for the processor", ha="left", color=SOFT)
+    return c.save("strides")
 
 
 def bitstream():
@@ -137,6 +179,6 @@ def floorplan():
 
 
 if __name__ == "__main__":
-    fs = dict(block_design=block_design, bitstream=bitstream, floorplan=floorplan)
+    fs = dict(block_design=block_design, strides=strides, bitstream=bitstream, floorplan=floorplan)
     pick = sys.argv[1:] or list(fs)
     sys.exit(not all([fs[n]() for n in pick]))

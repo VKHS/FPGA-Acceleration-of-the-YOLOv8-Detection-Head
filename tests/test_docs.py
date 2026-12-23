@@ -1,4 +1,8 @@
-"""Every link, anchor and picture of the documents exists, and the generated tables are those of the files in results/."""
+"""Every link, anchor and picture of the documents exists, the generated tables are those of the files in results/, and the
+notebooks can be read and find what they import."""
+import ast
+import importlib
+import json
 import re
 import subprocess
 import sys
@@ -39,6 +43,21 @@ def test_every_figure_is_used():
     text = "".join(p.read_text() for p in DOCS)
     unused = [f.name for f in (ROOT / "figures").glob("*/*.png") if f.name not in text]
     assert not unused, unused
+
+
+def test_notebooks():
+    """Every cell is Python, and what it imports from this repository is there."""
+    here = {p.stem for p in (ROOT / "pynq").glob("*.py")} | {"y8head"}
+    for book in sorted((ROOT / "pynq" / "notebooks").glob("*.ipynb")):
+        for cell in json.loads(book.read_text())["cells"]:
+            if cell["cell_type"] != "code":
+                continue
+            tree = ast.parse(re.sub(r"(?m)^\s*[%!].*$", "pass", "".join(cell["source"])), book.name)
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and node.module.split(".")[0] in here:
+                    module = importlib.import_module(node.module)
+                    missing = [a.name for a in node.names if not hasattr(module, a.name) and importlib.util.find_spec(f"{node.module}.{a.name}") is None]
+                    assert not missing, f"{book.name}: {node.module} has no {', '.join(missing)}"
 
 
 def test_tables_are_current():

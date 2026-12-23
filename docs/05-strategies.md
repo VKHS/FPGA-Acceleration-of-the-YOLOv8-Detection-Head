@@ -127,8 +127,8 @@ The last strategic choice is not inside the accelerator at all. The same engine 
 
 <p align="center"><img src="../figures/diagrams/partitions.png" width="100%"></p>
 
-Accelerating the head alone, the goal of this project, brings the head from 450 to 32 ms, but the frame only from 1.22 to 0.80 s, because the processor still computes
-the other two parts. The same hardware, used for every convolution, brings the frame to about 0.13 s. Chapter 11 goes through the numbers.
+Accelerating the head alone, the goal of this project, brings the head from 450 to 40 ms at the 100 MHz of the supplied bitstream, but the frame only from 1.22 to 0.81 s, because the processor still computes
+the other two parts. The same hardware, used for every convolution, brings the frame to about 0.16 s. Chapter 11 goes through the numbers.
 
 ---
 [Contents](README.md) · previous: [4 · Fixed point](04-fixed-point.md) · next: [6 · The accelerator](06-accelerator.md)

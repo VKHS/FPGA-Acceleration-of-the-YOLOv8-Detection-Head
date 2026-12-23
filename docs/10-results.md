@@ -90,6 +90,9 @@ The engine was designed for the head, but nothing in it knows what a head is. Ev
 The head fills the array best, because the machine was built for it. Nearly half of the clocks that the backbone loses are those of the very first layer: its input has 3 channels for 8 lanes, and loading the 409,600 pixels takes as long as
 computing with them. Most of the others come from $1\times1$ layers whose 32, 48 or 80 channels do not fill the 72 lanes of Section 5.4.
 
+These are the clocks of the accelerator alone, with a memory that delivers a word in every clock. [Section 11.4](11-system.md#114-the-frame-time) follows the same layers through the driver, the DMA and the bus of the overlay, together with the six additions of
+the backbone, which are layers there as well.
+
 ## 10.6 Resources
 
 <!-- table:synthesis -->
@@ -119,7 +122,7 @@ saves 2.6 million of 6.6 million clocks. Clock frequency and placed resources ar
 | clocks of the head | counted in the simulation of the Verilog on 8 photographs; from the clock model, equal in every layer, on the other images |
 | LUT, flip-flops, DSP, block RAM, clock frequency | synthesis, placement and routing with open-source tools for the XC7Z020-1 |
 | time on the processor | model of the Cortex-A9 that executes the real machine code (Section 3.4) |
-| frame time of the system | sum of the last two. DMA, bus and register accesses are not included; in the simulation of the overlay they add 0.2 to 0.3 % to the clocks of the head |
+| frame time of the system | sum of the last two. For the head, DMA and bus are not included; in the simulation of the overlay they add 0.2 to 0.3 % to its clocks. For the other layers they are. The driver's register accesses and cache operations are not |
 | anything on a real board | not measured yet; [Chapter 12](12-board.md) says how |
 
 ## 10.8 Repeat it
@@ -130,6 +133,7 @@ python experiments/full_network.py coco8:640 coco128:640          # simple datas
 python experiments/full_network.py voc07test:640 coco2017val:640  # medium datasets: an hour on two cores, 1.3 GB of downloads
 python experiments/candidate_study.py coco8 coco128 coco2017val   # thresholds, limits, clocks of every image
 python sim/test_rtl_network.py                                    # 63 convolutions, clock by clock
+python sim/test_network.py --sizes 320 480 640                    # the same through driver, DMA and bus of the overlay
 python scripts/tables.py                                          # all tables of these chapters
 ```
 

@@ -427,7 +427,7 @@ def size_tradeoff():
     sizes = (640, 480, 320)
     name = next(d for d in ("coco2017val", "coco128") if all((RESULTS / f"full_{d}_{n}.json").exists() for n in sizes))
     ap = {n: 100 * load(f"full_{name}_{n}")["modes"]["complete"]["single"]["AP"] for n in sizes}
-    arr = [("processor only", "processor only", PS, "o"), ("head in logic, every cell", "head in logic, all logits returned", "#418fe6", "s"), ("all convolutions in logic, every cell", "all convolutions in logic", PL, "D")]
+    arr = [("processor only", "processor only", PS, "o"), ("head in logic", "gated head in logic, candidates returned", "#418fe6", "s"), ("all convolutions in logic", "all convolutions in logic, gated head", PL, "D")]
     fig, ax = plt.subplots(figsize=(11, 4.1), gridspec_kw=dict(left=0.075, right=0.985, top=0.87, bottom=0.125))
     for lab, key, c, mk in arr:
         below = key == "processor only"
@@ -444,7 +444,7 @@ def size_tradeoff():
     ax.set_xticks([30, 50, 100, 200, 500, 1000], ["30", "50", "100", "200", "500", "1,000"])
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_xlim(28, 1700)
-    ax.set_xlabel("latency of one frame, milliseconds (bands: low to high memory latency)")
+    ax.set_xlabel("latency of one frame, milliseconds (logic at 100 MHz; bands: low to high memory latency of the processor)")
     ax.set_ylabel(f"AP on {NAMES[name]}, %")
     ax.set_ylim(min(ap.values()) - 3, max(ap.values()) + 2.5)
     ax.legend(loc="lower right", title="numbers at the marks: input size", title_fontsize=TICK)

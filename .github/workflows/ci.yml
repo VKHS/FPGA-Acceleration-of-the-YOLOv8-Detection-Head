@@ -9,11 +9,34 @@ on:
         type: choice
         options: [none, coco128, voc07test, coco2017val]
         default: none
+      faults:
+        description: "put faults into the Verilog, one at a time, and count how many the tests find (an hour)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
+  smoke:
+    name: Smoke test, every part once, no download
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Verilator and the Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          pip install -r requirements.txt
+      - name: The repository
+        run: python scripts/smoke.py
+      - name: The hardware steps of the board's smoke test, simulated
+        run: python pynq/smoke.py --simulate --hardware
+
   unit:
     name: unit tests, random layers on the RTL and the HLS C++
+    needs: smoke
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -27,11 +50,16 @@ jobs:
           pip install -r requirements.txt
       - name: Lint the RTL, AXI shell on top
         run: verilator --lint-only -Wall -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME -Wno-PINCONNECTEMPTY --top-module y8_head_axis rtl/*.v
-      - name: Arithmetic, evaluation code, a whole head with random weights
+      - name: Arithmetic, evaluation code, a whole head with random weights, faulty boards, wrong detectors
         run: python -m pytest -q tests
+      - name: Multiplier, requantiser and box decoder alone
+        run: python sim/test_units.py
+      - name: Random layers, other ones with every run
+        run: python sim/random_layers.py --cases 400 --seed ${{ github.run_number }}
 
   coco8:
     name: COCO8, real weights and photographs, every word compared
+    needs: smoke
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -66,6 +94,7 @@ jobs:
 
   system:
     name: ARM code in QEMU, board driver and RTL in one loop
+    needs: smoke
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -94,6 +123,7 @@ jobs:
 
   board:
     name: Overlay, the board's Python programs and the notebooks, simulated
+    needs: smoke
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -111,10 +141,13 @@ jobs:
           pip install -r requirements.txt nbconvert ipykernel matplotlib
       - name: Registers, DMA, slow memory, errors, a photograph
         run: python sim/test_overlay.py --images 1
+      - name: The whole network, every map, also with a slow memory and without shaped transfers
+        run: python sim/test_network.py --sizes 320 640 --slow
       - name: The set-up and the command line of the board
         run: |
           python pynq/setup_board.py
           python pynq/run.py --simulate --dataset coco8 --images 2
+          python pynq/run.py --simulate --dataset coco8 --images 2 --logic all --processor
       - name: Notebooks, first layer and COCO8
         env:
           Y8_SIMULATE: "1"
@@ -124,10 +157,48 @@ jobs:
           name: board-simulated
           path: |
             results/overlay_verilog.json
+            results/network_verilog.json
             build/notebooks/*.ipynb
+
+  demos:
+    name: Smoke test and demos with Python 3.8 and NumPy 1.20, simulated
+    needs: smoke
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v5
+        with:
+          path: data
+          key: yolov8n-coco8
+      - name: Install Verilator, the Python of a PYNQ 2.7 image, and packages of its time
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          pip install uv
+          uv venv --python 3.8 old
+          uv pip install --python old/bin/python numpy==1.20.3 pillow==8.4.0 opencv-python-headless==4.5.4.60 matplotlib==3.3.4
+      - name: Smoke test of the board, all thirteen steps
+        run: |
+          old/bin/python pynq/setup_board.py
+          old/bin/python pynq/smoke.py --simulate
+      - name: All demos and their page
+        run: old/bin/python demos/tour.py --simulate
+      - uses: actions/upload-artifact@v6
+        with:
+          name: demos-simulated
+          path: |
+            build/demos/tour.html
+            build/demos/tour.json
+            build/demos/*.png
+            build/demos/*.jpg
+            pynq/files/smoke_report.*
 
   bitstream:
     name: The gates in y8head.bit, read back and simulated
+    needs: smoke
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -152,6 +223,8 @@ jobs:
         run: python overlay/bitstream.py same overlay/y8head.bit --database prjxray-db
       - name: Bits to gates, gates through the test bench of the Verilog
         run: python sim/test_overlay.py --bitstream overlay/y8head.bit --database prjxray-db --images 0
+      - name: The whole network on the gates
+        run: python sim/test_network.py --bitstream overlay/y8head.bit --database prjxray-db --sizes 320
       - uses: actions/upload-artifact@v6
         with:
           name: bitstream
@@ -159,6 +232,7 @@ jobs:
             overlay/y8head.bit
             overlay/y8head.hwh
             results/overlay_bitstream.json
+            results/network_bitstream.json
 
   synthesis:
     name: Yosys synthesis for the Zynq-7020
@@ -178,6 +252,28 @@ jobs:
         with:
           name: synthesis
           path: results/synthesis.json
+
+  faults:
+    name: Do the tests notice a mistake?
+    if: github.event_name == 'workflow_dispatch' && inputs.faults
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Verilator and the Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          pip install -r requirements.txt
+      - name: One fault at a time
+        run: python sim/mutants.py --no-network
+      - uses: actions/upload-artifact@v6
+        with:
+          name: faults
+          path: results/mutants.json
 
   study:
     name: dataset study

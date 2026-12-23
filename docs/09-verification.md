@@ -16,10 +16,16 @@ comparisons that leads from the published network to the bits in the configurati
 | integer reference → Verilog, head | every output word | Verilator, 8 photographs, gated and dense, ideal and irregular memory | <!-- v:rtl -->10.0 million words in 32 simulations, **equal**<!-- /v --> |
 | integer reference → Verilog, all 63 convolutions | every output word | Verilator, one photograph | <!-- v:net -->1.9 million words, **equal**<!-- /v --> |
 | integer reference → ARM code | every logit | Cortex-A9 binary in QEMU | <!-- v:arm -->9.7 million logits of 8 photographs, **equal**<!-- /v --> |
+| integer reference → ARM code between the layers | every byte of the maps | the same, pixels, maxima, upsamplings | <!-- v:glue -->46 million bytes of 8 photographs, **equal**<!-- /v --> |
 | clock model → Verilog | clocks of every layer | counted in the simulation | <!-- v:clocks -->318 layer runs, **equal**<!-- /v --> |
 | ARM code + driver + overlay | feature maps, records, detections | all three in one loop | <!-- v:system -->8 photographs, **equal**<!-- /v --> |
-| Verilog of the overlay → integer reference | candidate records | driver, registers, DMA, two memories, errors and resets | <!-- v:overlay -->12 frames, 174 records, **equal**<!-- /v --> |
-| **bitstream** → integer reference | candidate records | gates read back from `y8head.bit`, same test | <!-- v:bitstream -->12 frames, 174 records, **equal**<!-- /v --> |
+| Verilog of the overlay → integer reference, head | candidate records | driver, registers, DMA, two memories, errors and resets | <!-- v:overlay -->12 frames, 174 records, **equal**<!-- /v --> |
+| Verilog of the overlay → integer reference, whole network | every map in the DRAM, the records | driver, shaped transfers, caches, three sizes | <!-- v:overlaynet -->5 frames, 280 maps, **equal**<!-- /v --> |
+| Verilog of the overlay → integer reference, random layers | the whole output buffer | any kernel, stride, size, channels and gaps, random memory | <!-- v:layers -->1,000 layers and 200 groups with marked cells, 1.8 million words, **equal**<!-- /v --> |
+| multiplier, requantiser, box decoder alone → arithmetic in C++ | every result | all operands of the multiplier, random and extreme ones for the others | <!-- v:units -->52.3 million results, **equal**<!-- /v --> |
+| **bitstream** → integer reference, head | candidate records | gates read back from `y8head.bit`, same test | <!-- v:bitstream -->12 frames, 174 records, **equal**<!-- /v --> |
+| **bitstream** → integer reference, whole network | every map in the DRAM, the records | the same gates | <!-- v:gatesnet -->2 frames, 112 maps, **equal**<!-- /v --> |
+| the tests themselves | do they notice a fault? | one deliberate fault at a time in the Verilog | <!-- v:mutants -->50 of 50 deliberate faults found<!-- /v --> |
 
 ## 9.2 One test vector for everybody
 
@@ -64,11 +70,21 @@ photograph
 processor program and the simulator both map into their memory. The test bench plays the processing system on the pins of the PS7 block and checks the AXI rules in every clock: addresses inside the buffers, no burst across a
 boundary, signals that stay until they are accepted, the right number of words.
 
+**Caches at their worst.** On the board a forgotten cache operation shows on some days and not on others, because lines leave a cache by themselves. In the simulation they never do. The processor sees what it saw before until it calls `invalidate`, the logic
+sees nothing that the processor has written until it calls `flush`, both work on whole lines of 32 bytes, and a transfer over lines that have not been flushed stops the test. `Board(whole_buffers=True)` gives `flush` and `invalidate` the meaning that they
+have in PYNQ 4.0, the whole buffer instead of the slice.
+
 [`sim/test_overlay.py`](../sim/test_overlay.py) uses the same board for what can go wrong: a memory that answers after 150 clocks and then in half of the clocks, a receiver with too little room, and resets at 25 random moments of
 a layer, after each of which the layer must run as if it were the first. The random resets were worth the effort: with a reset of a single clock, a word of the accelerator could slip into a register slice that was already empty, and the
 next map came out one word too long. The overlay now clears everything for 24 clocks.
 
-Not exercised are the DRAM controller, the caches, and the physical clock; the place-and-route result covers the timing of the logic.
+[`sim/test_network.py`](../sim/test_network.py) sends a photograph through all 63 convolutions and looks at the DRAM after every one of the 56 steps before the head. A wrong map is found where it arises and not three layers later.
+
+[`sim/random_layers.py`](../sim/random_layers.py) leaves YOLOv8n behind. It draws the kernel, the stride, width and height, the number of channels, weights, multipliers and tables, puts input and output as channel ranges into wider maps full of noise, and
+compares the whole output buffer: the words of the layer, and the noise around them. The first cases are the numbers of channels at which the control changes its behaviour, the others are random, and so is the memory. Then come groups of four layers that work as
+the head does, a class layer that marks cells and three layers that compute only those.
+
+Not exercised are the DRAM controller, the time that cache operations take, and the physical clock; the place-and-route result covers the timing of the logic.
 
 ## 9.6 The bits themselves
 
@@ -91,23 +107,30 @@ million set bits is unknown to the database that gives the bits their meaning.
 | read back from `y8head.bit` |  |
 |---|---|
 | bits without a meaning | 0 |
-| closed switches | 256,675 |
-| cells | 11,527 look-up tables, 1,220 as memory or shift register, 13,387 flip-flops, 1,206 carry chains, 148 DSP slices, 158 block RAM halves |
+| closed switches | 255,236 |
+| cells | 11,663 look-up tables, 1,220 as memory or shift register, 13,606 flip-flops, 1,216 carry chains, 148 DSP slices, 158 block RAM halves |
 | inputs of the processor block | 200 driven by the logic, 1,553 at zero, 21 at one |
 
 | simulation of the gates | candidates | records | clocks in work | clocks of the Verilog | bus errors |
 |---|---:|---|---:|---:|---:|
 | 128 × 128, prompt memory | 9 | equal | 282,105 | 282,105 | 0 |
-| 128 × 128, slow, irregular memory | 9 | equal | 488,488 | 488,488 | 0 |
-| 000000000009.jpg, 640 × 640 | 29 | equal | 4,015,681 | 4,015,681 | 0 |
-| 000000000025.jpg, 640 × 640 | 10 | equal | 3,937,008 | 3,937,008 | 0 |
-| 000000000030.jpg, 640 × 640 | 13 | equal | 3,941,196 | 3,941,196 | 0 |
-| 000000000034.jpg, 640 × 640 | 10 | equal | 3,936,845 | 3,936,845 | 0 |
-| 000000000036.jpg, 640 × 640 | 17 | equal | 3,947,042 | 3,947,042 | 0 |
-| 000000000042.jpg, 640 × 640 | 11 | equal | 3,943,595 | 3,943,595 | 0 |
-| 000000000049.jpg, 640 × 640 | 39 | equal | 4,082,254 | 4,082,254 | 0 |
-| 000000000061.jpg, 640 × 640 | 9 | equal | 4,054,661 | 4,054,661 | 0 |
+| the same after an error and four resets | 9 | equal | 282,105 | 282,105 | 0 |
+| 128 × 128, slow, irregular memory | 9 | equal | 488,570 | 488,570 | 0 |
+| the same after an error and four resets | 9 | equal | 488,633 | 488,633 | 0 |
+| 000000000009.jpg, 640 × 640 | 29 | equal | 4,015,691 | 4,015,691 | 0 |
+| 000000000025.jpg, 640 × 640 | 10 | equal | 3,937,018 | 3,937,018 | 0 |
+| 000000000030.jpg, 640 × 640 | 13 | equal | 3,941,206 | 3,941,206 | 0 |
+| 000000000034.jpg, 640 × 640 | 10 | equal | 3,936,855 | 3,936,855 | 0 |
+| 000000000036.jpg, 640 × 640 | 17 | equal | 3,947,052 | 3,947,052 | 0 |
+| 000000000042.jpg, 640 × 640 | 11 | equal | 3,943,605 | 3,943,605 | 0 |
+| 000000000049.jpg, 640 × 640 | 39 | equal | 4,082,264 | 4,082,264 | 0 |
+| 000000000061.jpg, 640 × 640 | 9 | equal | 4,054,671 | 4,054,671 | 0 |
 <!-- end -->
+
+The hardest of these rows is the fourth: a transfer that is too long, a reset, three more at random moments of a layer, and a memory that hesitates irregularly. The gates and the Verilog still need the same number of clocks.
+
+The gates also pass the nine hardware steps of the board's smoke test, the same program that a user starts first ([Section 13.2](13-smoke-tests-and-demos.md#132-the-board-step-by-step)), and they run the whole network: [Section 11.4](11-system.md#114-the-frame-time)
+has the table, with the clocks of both.
 
 **What the test found.** The first file that met its timing failed here: registers, DMA and clock counts were right, the pixels were wrong. Following all 13,640 flip-flops of that file and their namesakes in the Verilog clock by clock
 led to two faults of the synthesis program, Yosys 0.33. Neither shows in a resource or a timing report.
@@ -125,18 +148,26 @@ The unused inputs of the processor block deserve a look as well: an interrupt or
 
 [`tests/`](../tests) needs no download. It checks the packed multiplication exhaustively, the requantiser, the decoder against the exact softmax, the memory layout of the
 weights, NMS and average precision on cases that can be worked out by hand, and runs a complete head with random weights on a 128 × 128 input through the Verilog and
-the HLS C++, with clock counts.
+the HLS C++, with clock counts. The overlay gets random layers, a candidate list that is too long, and resets at random moments; the smoke test gets faulty boards, and the demos a detector that is wrong in one bit.
+
+Whether all this would notice a mistake is a question of its own. [Section 13.5](13-smoke-tests-and-demos.md#135-do-the-tests-notice-a-mistake) puts <!-- v:mutantcount -->50<!-- /v --> faults into the Verilog, one at a time, and counts.
 
 ```bash
-python -m pytest -q tests                 # 1 minute
+python scripts/smoke.py                   # every part once, a minute at most
+python -m pytest -q tests                 # 2 minutes
 python sim/test_hls.py                    # C simulation, all of COCO8
 python sim/test_rtl.py                    # Verilog, all of COCO8, two memories
 python sim/test_clocks.py                 # clock model against the counts of the previous run
 python sim/test_rtl_network.py            # 63 convolutions
 python sim/test_ps.py                     # ARM engine in QEMU
 python sim/test_overlay.py                # registers, DMA, errors, a photograph
+python sim/test_network.py --sizes 320 480 640 --slow      # the whole network, every map
+python sim/random_layers.py --cases 1000  # layers of every shape
+python sim/test_units.py                  # multiplier, requantiser, box decoder alone
+python sim/mutants.py                     # faults on purpose, half an hour
 python sim/test_system.py                 # everything together
 python sim/test_overlay.py --bitstream overlay/y8head.bit --database prjxray-db      # the gates in the file
+python sim/test_network.py --bitstream overlay/y8head.bit --database prjxray-db --sizes 320 640
 ```
 
 The same commands run on GitHub's machines on every push ([`ci.yml`](../.github/workflows/ci.yml)) and keep their result files as artifacts.
