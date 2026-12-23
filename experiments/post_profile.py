@@ -6,7 +6,6 @@ the time of one call (five calls minus one, divided by four, so that start-up, r
 A fit, time = a + b * candidates + c * comparisons, then carries the result to the means of all 5,000 images.
 """
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -17,8 +16,8 @@ for d in (".", "sim", "experiments", "ps/profile"):
 
 import numpy as np
 from a9model import analyse, read_disassembly
-from ps_profile import B, seconds
-from test_ps import ARM
+from ps_profile import B, counted, seconds
+from test_ps import ARM, SOURCES
 from vectors import BOX_BITS, CLS_BITS, DECODE, branches
 
 from y8head import core, data
@@ -31,13 +30,12 @@ LIMITS = (10, 25, 50, 100, 200, 300, 500, 1000)
 
 def main(n=40):
     exe, rec, out, dis = (B / f for f in ("y8ps_post", "records.bin", "post.txt", "post_dis.txt"))
-    subprocess.run([*ARM, "-std=c++17", "-pthread", str(ROOT / "ps" / "engine.cpp"), str(ROOT / "ps" / "main.cpp"), "-o", str(exe)], check=True)
+    subprocess.run([*ARM, *SOURCES, "-o", str(exe)], check=True)
     dis.write_text(subprocess.run(["arm-linux-gnueabihf-objdump", "-d", "--no-show-raw-insn", str(exe)], check=True, capture_output=True, text=True).stdout)
     code, blocks = read_disassembly(dis), {}
 
     def once(repeat):
-        subprocess.run([os.environ["QEMU_ARM"], "-cpu", "cortex-a9", "-plugin", f"{B}/libtbcount.so,out={out},cache=1", str(exe), "--records", str(rec), "--repeat", str(repeat)],
-                       check=True, capture_output=True)
+        counted(exe, out, "--records", rec, "--repeat", repeat)
         return seconds(analyse(out, *code, cache=blocks))
 
     def milliseconds(records):

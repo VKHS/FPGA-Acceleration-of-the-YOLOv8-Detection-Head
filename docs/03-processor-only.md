@@ -118,7 +118,7 @@ python sim/test_ps.py --images 2         # ARM binary in QEMU: 0 of 1,209,600 lo
 On the board the same source compiles natively. The program prints wall-clock times for backbone, neck and head:
 
 ```bash
-g++ -O3 -mcpu=cortex-a9 -mfpu=neon -std=c++17 -pthread ps/engine.cpp ps/main.cpp -o y8ps
+g++ -O3 -mcpu=cortex-a9 -mfpu=neon -std=c++17 -pthread ps/engine.cpp ps/glue.cpp ps/main.cpp -o y8ps
 ./y8ps yolov8n_int8.bin frame.rgb --threads 2 --repeat 5
 ```
 

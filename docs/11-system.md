@@ -138,6 +138,8 @@ A photograph through the whole chain, in the simulation of the overlay. After ev
 | 320 × 320, without strided transfers | 56 | 27 | **equal** | 4,097,990 |  | 41.0 | 12.8 |
 <!-- end -->
 
+Here the backbone and the neck compute with integers as well, and the photograph has 63 candidates. In the figures of the other chapters, where only the head does, it has 60.
+
 ```bash
 python sim/test_network.py --sizes 320 480 640 --slow
 ```

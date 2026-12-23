@@ -19,14 +19,13 @@ from y8head.fullnet import IntNetwork, load_stats
 
 BUILD = ROOT / "build" / "ps"
 ARM = ["arm-linux-gnueabihf-g++", "-O3", "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard", "-marm", "-static"]
+SOURCES = ["-std=c++17", "-Wall", "-pthread", *(str(ROOT / "ps" / f) for f in ("engine.cpp", "glue.cpp", "main.cpp"))]
 
 
 def build():
     BUILD.mkdir(parents=True, exist_ok=True)
-    src = [str(ROOT / "ps" / f) for f in ("engine.cpp", "glue.cpp", "main.cpp")]
-    flags = ["-std=c++17", "-Wall", "-pthread"]
-    subprocess.run([*ARM, *flags, *src, "-o", str(BUILD / "y8ps_arm")], check=True)
-    subprocess.run(["g++", "-O3", "-march=native", *flags, *src, "-o", str(BUILD / "y8ps_native")], check=True)
+    subprocess.run([*ARM, *SOURCES, "-o", str(BUILD / "y8ps_arm")], check=True)
+    subprocess.run(["g++", "-O3", "-march=native", *SOURCES, "-o", str(BUILD / "y8ps_native")], check=True)
     for k in ("int8", "float32"):
         export_ps.export(BUILD / f"yolov8n_{k}.bin", k)
 

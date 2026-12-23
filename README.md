@@ -17,7 +17,7 @@ different arithmetic. This repository shows what that is worth on a small FPGA:
 * a **finished overlay**: [`y8head.bit` and `y8head.hwh`](overlay/README.md) for the PYNQ-Z2, and the [Python program of the processor side](pynq/README.md), with three notebooks;
 * **smoke tests and demos** that [check themselves](docs/13-smoke-tests-and-demos.md), on the board or on a PC, among them a live camera in the browser;
 * a **precision study** that varies weights, activations and coordinates of the class branch and the box branch separately, measured at loose and at strict IoU;
-* a **chain of checks** from the published network to the bits in the configuration file, in which every word of every implementation is compared, and <!-- v:mutants -->50 of 50 deliberate faults found<!-- /v -->.
+* a **chain of checks** from the published network to the bits in the configuration file, in which every word of every implementation is compared. The tests were tested, too: <!-- v:mutants -->50 of 50 deliberate faults found<!-- /v -->.
 
 <p align="center"><img src="figures/diagrams/overview.png" width="100%"></p>
 

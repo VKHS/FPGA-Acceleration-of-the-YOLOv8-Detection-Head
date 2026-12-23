@@ -33,10 +33,19 @@ THREADS2 = 1.92              # speed-up of 8-bit convolutions on two cores, mean
 B = ROOT / "build" / "ps"
 
 
+def counted(exe, out, *args):
+    """Run an ARM program in QEMU with the plugin, which writes its counts to `out`."""
+    plugin = B / "libtbcount.so"
+    if not plugin.exists() or not os.environ.get("QEMU_ARM"):
+        sys.exit(f"needed: {plugin}, and QEMU_ARM, a qemu-arm that was built with plugins. ps/README.md has the commands, under \"Profile\"")
+    r = subprocess.run([os.environ["QEMU_ARM"], "-cpu", "cortex-a9", "-plugin", f"{plugin},out={out},cache=1", str(exe), *map(str, args)], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"{exe} {' '.join(map(str, args))} in QEMU: {(r.stderr or r.stdout)[-500:]}")
+
+
 def run(*args):
     out = B / "profile.txt"
-    cmd = [os.environ["QEMU_ARM"], "-cpu", "cortex-a9", "-plugin", f"{B}/libtbcount.so,out={out},cache=1", str(B / "y8ps_arm"), *map(str, args)]
-    subprocess.run(cmd, check=True, capture_output=True)
+    counted(B / "y8ps_arm", out, *args)
     return analyse(out, *CODE)
 
 

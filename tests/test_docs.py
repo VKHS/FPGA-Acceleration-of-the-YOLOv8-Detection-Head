@@ -1,9 +1,11 @@
-"""Every link, anchor and picture of the documents exists, the generated tables are those of the files in results/, and the
-notebooks can be read and find what they import."""
+"""Every link, anchor and picture of the documents exists, the commands name programs and options that exist, the generated
+tables are those of the files in results/, and the notebooks can be read and find what they import."""
 import ast
 import importlib
 import json
+import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -43,6 +45,52 @@ def test_every_figure_is_used():
     text = "".join(p.read_text() for p in DOCS)
     unused = [f.name for f in (ROOT / "figures").glob("*/*.png") if f.name not in text]
     assert not unused, unused
+
+
+def commands():
+    """Every command of the documents as (document, words): the lines of the code blocks, and `python ...` in the text."""
+    for p in DOCS:
+        text = p.read_text()
+        blocks = "\n".join(re.findall(r"```bash\n(.*?)```", text, re.S)).replace("\\\n", " ")
+        for line in blocks.splitlines() + re.findall(r"`(python3? [^`]+)`", re.sub(r"```.*?```", "", text, flags=re.S)):
+            words = shlex.split(line, comments=True)
+            while words:
+                end = words.index("&&") if "&&" in words else len(words)
+                command = [w for i, w in enumerate(words[:end]) if not (re.match(r"\w+=", w) and all("=" in v for v in words[:i]))]     # without NAME=value in front
+                if command:
+                    yield p.relative_to(ROOT), command
+                words = words[end + 1:]
+
+
+def options(script):
+    """What a program understands, from its text. The demos have theirs from demos/common.py, further ones as name=dict(...)."""
+    text = script.read_text()
+    if script.parent.name == "demos":
+        text += (script.parent / "common.py").read_text() + "".join(f'"--{n.replace("_", "-")}"' for n in re.findall(r"(\w+)=dict\(", text))
+    return set(re.findall(r'"(--[\w-]+)"', text))
+
+
+def test_commands(tmp_path):
+    seen, bad = 0, []
+    for p, words in commands():
+        name = words[0]
+        if name in ("python", "python3"):
+            script = ROOT / (words[2].replace(".", "/") + ".py" if words[1] == "-m" else words[1])
+            if words[1:3] == ["-m", "pytest"]:
+                continue
+            unknown = [w for w in words[2:] if w.startswith("--") and w.split("=")[0] not in options(script)] if script.exists() else ["no such file"]
+        elif name.endswith(".sh") and "path/to" not in name:
+            unknown = [] if os.access(ROOT / name, os.X_OK) else ["no such program"]
+        elif name == "g++":                                       # the engine for the board: here without the options for its processor
+            words = [w.replace("-O3", "-O0") for w in words if not w.startswith(("-mcpu", "-mfpu"))]
+            words[words.index("-o") + 1] = str(tmp_path / "program")
+            r = subprocess.run(words, cwd=ROOT, capture_output=True, text=True)
+            unknown = [r.stderr[-300:]] if r.returncode else []
+        else:
+            continue
+        seen += 1
+        bad += [f"{p}: {' '.join(words)}: {u}" for u in unknown]
+    assert seen > 60 and not bad, "\n".join(bad)
 
 
 def test_notebooks():
