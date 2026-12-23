@@ -1,11 +1,13 @@
 """Numbers and cell positions of one run of overlay/build.sh, for the documents and the figure of the chip.
 
-    python overlay/summary.py build/overlay/f125_s1_m64 --database prjxray-db
+    python overlay/summary.py build/overlay/f125_s1 --database prjxray-db
+    python overlay/summary.py --sources                       # digest of the Verilog, to see whether a bitstream belongs to it
 
 Writes results/overlay_build.json and results/overlay_cells.npz. Names below the top are lost in synthesis for many cells, so a
 cell without a name of its own belongs to the part of the design with which it shares most of its wires.
 """
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -17,6 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 PARTS = [("DMA, registers", r"u_pl\.(u_dma|u_regs|u_in|u_out|[a-z_]+\b(?!\.)|beat)|^[a-z_]+\b(?!\.)"), ("line buffer", r"u_core\.u_lb"), ("weight memory", r"u_core\.u_w\b"),
          ("multipliers, adder trees", r"u_core\.u_mac"), ("requantisation, table", r"u_core\.lane"), ("class filter, box decoder", r"u_core\.\\?decode"), ("control, packets", r"u_core\.")]
 KINDS = {"SLICE_LUTX": 0, "SLICE_FFX": 1, "CARRY4": 2, "SELMUX2_1": 5, "DSP48E1_DSP48E1": 3, "RAMB36E1_RAMB36E1": 4, "RAMB18E1_RAMB18E1": 6}
+
+
+def sources():
+    """Digest of the Verilog that goes into the bitstream. Comments and spaces do not count: they change no gate."""
+    files = sorted((ROOT / "rtl").glob("*.v")) + sorted((ROOT / "overlay" / "rtl").glob("*.v"))
+    code = [re.sub(r"\s+", " ", re.sub(r"//[^\n]*|/\*.*?\*/", "", p.read_text(), flags=re.S)) for p in files]
+    return hashlib.sha256("".join([*code, (ROOT / "rtl" / "exp_table.hex").read_text()]).encode()).hexdigest()[:16]
 
 
 def part_of(name):
@@ -81,9 +90,12 @@ def chip(database):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("run")
-    ap.add_argument("--database", required=True)
+    ap.add_argument("run", nargs="?")
+    ap.add_argument("--database")
+    ap.add_argument("--sources", action="store_true")
     a = ap.parse_args()
+    if a.sources:
+        return print(sources())
     run = Path(a.run)
     log = (run / "pnr.log").read_text()
     use = {k: (int(u), int(n)) for k, u, n in re.findall(r"Info:\s+([A-Z0-9_]+):\s+(\d+)/\s*(\d+)\s+\d+%", log)}
@@ -91,7 +103,7 @@ def main():
     for k, n in re.findall(r"^\s+([A-Z0-9_]+)\s+(\d+)$", (run / "stat.txt").read_text(), re.M):
         stat[k] += int(n)
     wires = re.findall(r"iter=\d+ wires=(\d+) overused=0 ", log)
-    d = dict(run=run.name, mhz=float(re.findall(r"Max frequency for clock '\S+': ([\d.]+) MHz", log)[-1]), lut=sum(v for k, v in stat.items() if re.match(r"LUT\d", k)), lut_halves=use["SLICE_LUTX"], ff=use["SLICE_FFX"][0],
+    d = dict(run=run.name, sources=(run / "sources.txt").read_text().strip(), mhz=float(re.findall(r"Max frequency for clock '\S+': ([\d.]+) MHz", log)[-1]), lut=sum(v for k, v in stat.items() if re.match(r"LUT\d", k)), lut_halves=use["SLICE_LUTX"], ff=use["SLICE_FFX"][0],
              ff_of=use["SLICE_FFX"][1], carry4=stat["CARRY4"], dsp=use["DSP48E1_DSP48E1"][0], bram36=use["RAMB36E1_RAMB36E1"][0] + use["RAMB18E1_RAMB18E1"][0] / 2, wires=int(wires[-1]),
              iterations=len(re.findall(r"iter=\d+ wires", log)), features=sum(1 for l in open(run / "top.fasm") if l.strip() and l[0] != "#"))
     c = cells(run / "placed.json")

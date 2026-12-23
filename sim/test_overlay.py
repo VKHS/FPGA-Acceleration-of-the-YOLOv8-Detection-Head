@@ -8,6 +8,7 @@ both programs map into memory. tb/tb_overlay.cpp plays the processing system on 
 protocol in every clock.
 """
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -19,7 +20,7 @@ from vectors import BOX_BITS, CLS_BITS, DECODE, ROOT, FloatReference, branches, 
 
 sys.path[:0] = [str(ROOT / "pynq"), str(ROOT / "overlay")]
 from export_program import export
-from y8pynq import HeadAccelerator
+from y8pynq import HeadAccelerator, Span
 
 
 def window(maps, cells):
@@ -60,6 +61,16 @@ def registers(board):
     assert 1000 < m.read(0x64) - a < 1100                          # clock counter
 
 
+def board_smoke(board, about):
+    """The nine hardware steps of the smoke test that a user runs on the board (pynq/smoke.py)."""
+    import smoke
+
+    steps = smoke.run(smoke.Session(board, hardware=True), show=lambda line: None)
+    passed = sum(ok for _, ok, *_ in steps)
+    print(f"{about + ', smoke test of the board':44s} {passed} of 9 steps" + ("" if passed == 9 else f": {steps[-1][0]}, {steps[-1][2]}"), flush=True)
+    return dict(test=f"{about}, smoke test of the board", equal=passed == 9, steps=passed, errors=board.counters()["errors"] + board.close())
+
+
 def recovery(board, head):
     """A receiver that is too short reports an error, a reset clears it."""
     head.recv.start(head.maps[0], 0, 100)
@@ -79,8 +90,10 @@ def recovery(board, head):
 
 def resets(board, head, times, seed):
     """A reset at a random moment of the first layer must leave nothing behind: the layer then runs as if it were the first."""
-    words = len(head.features[0])
-    out, n = head._layer(0, head.features[0], words)
+    words, out = len(head.features[0]), head.maps[0]
+    first = lambda: head.layer(Span(head.header, 0, int(head.layers[0, 0])), Span(head.features[0], 0, words), Span(out, 0, len(out)))
+    n = first()
+    out.invalidate()
     expected = np.array(out[:n])
     rng = np.random.default_rng(seed)
     for _ in range(times):
@@ -92,8 +105,31 @@ def resets(board, head, times, seed):
         board.run(int(rng.integers(1, 12000)))
         head.reset()
         out[:] = 0
-        _, m = head._layer(0, head.features[0], words)
+        out.flush()
+        m = first()
+        out.invalidate()
         assert m == n and np.array_equal(out[:n], expected), "a reset left something behind"
+
+
+def gates(bitstream, database):
+    """The bits of the file as gates, compiled: (program, what was found). Kept until the file or the reader changes."""
+    note, exe = ROOT / "build" / "readback.json", ROOT / "build" / "rtl" / "readback" / "tb_overlay"
+    parts = [Path(bitstream), ROOT / "overlay" / "readback.py", ROOT / "tb" / "readback_cells.v", ROOT / "tb" / "ps7_model.v", ROOT / "tb" / "tb_overlay.cpp"]
+    digest = hashlib.sha256(b"".join(p.read_bytes() for p in parts)).hexdigest()
+    if exe.exists() and note.exists() and (old := json.loads(note.read_text()))["digest"] == digest:
+        return exe, old["info"]
+    from readback import LEDS, readback
+
+    t = time.time()
+    note.parent.mkdir(exist_ok=True)
+    info = readback(bitstream, database, ROOT / "build" / "readback.v", LEDS)
+    print(f"read back in {time.time() - t:.0f} s: {info['switches']:,} closed switches, {info['bits_without_meaning']} bits without meaning, "
+          + ", ".join(f"{v:,} {k}" for k, v in sorted(info["cells"].items(), key=lambda c: -c[1])), flush=True)
+    t = time.time()
+    exe = compile_overlay([ROOT / "build" / "readback.v", ROOT / "tb" / "readback_cells.v"], "readback", force=True)
+    print(f"compiled in {time.time() - t:.0f} s", flush=True)
+    note.write_text(json.dumps(dict(digest=digest, info=info)))
+    return exe, info
 
 
 def main():
@@ -105,19 +141,11 @@ def main():
     a = ap.parse_args()
     rows, exe, about = [], None, "Verilog"
     if a.bitstream:
-        from readback import LEDS, readback
-
-        t = time.time()
-        (ROOT / "build").mkdir(exist_ok=True)
-        info = readback(a.bitstream, a.database, ROOT / "build" / "readback.v", LEDS)
-        print(f"read back in {time.time() - t:.0f} s: {info['switches']:,} closed switches, {info['bits_without_meaning']} bits without meaning, "
-              + ", ".join(f"{v:,} {k}" for k, v in sorted(info["cells"].items(), key=lambda c: -c[1])), flush=True)
-        t = time.time()
-        exe = compile_overlay([ROOT / "build" / "readback.v", ROOT / "tb" / "readback_cells.v"], "readback")
-        print(f"compiled in {time.time() - t:.0f} s", flush=True)
+        exe, info = gates(a.bitstream, a.database)
         about = "bitstream"
         rows.append(dict(test="read back", **info))
     exe = exe or compile_overlay()
+    rows.append(board_smoke(Board(exe=exe), about))
     ref = FloatReference(ROOT / "data" / "yolov8n.pt")
     box, cls = branches(BOX_BITS, CLS_BITS)
     ds = data.load(a.dataset, ROOT / "data", max(a.images, 1))
@@ -134,9 +162,11 @@ def main():
         head, row = check(board, folder / "program_small.npz", small, record_words(rec), conf, f"{about}, {size} x {size}, {name}")
         rows.append(row)
         recovery(board, head)
-        resets(board, head, 3 if a.bitstream else 25, 1)
+        resets(board, head, 3, 1)                                  # as many for the gates as for the Verilog: then the clocks can be compared
         _, row = check(board, None, small, record_words(rec), conf, f"{about}, after an error and a reset", head)
         rows.append(row)
+        if not a.bitstream:                                        # the gates are fifteen times slower
+            resets(board, head, 22, 2)
         row["errors"] += board.close()
     if a.images:
         export(folder / "program_full.npz")

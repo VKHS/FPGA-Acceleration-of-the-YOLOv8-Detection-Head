@@ -1,15 +1,14 @@
-read back in 25 s: 256,675 closed switches, 0 bits without meaning, 13,387 flip-flop, 11,527 LUT, 1,206 CARRY4, 1,144 LUT as memory, 290 MUXF7/F8, 158 RAMB18, 148 DSP48E1, 76 LUT as shift register, 7 clock buffer
-compiled in 167 s
-bitstream, 128 x 128, prompt memory             9 candidates equal    282,105 clocks in work,   286,913 in all,  1.02 MB on the bus, 0 protocol errors, 9 s
-bitstream, after an error and a reset           9 candidates equal    282,105 clocks in work,   286,913 in all,  1.02 MB on the bus, 0 protocol errors, 9 s
-bitstream, 128 x 128, slow, irregular memory    9 candidates equal    488,488 clocks in work,   492,732 in all,  1.02 MB on the bus, 0 protocol errors, 14 s
-bitstream, after an error and a reset           9 candidates equal    488,349 clocks in work,   492,594 in all,  1.02 MB on the bus, 0 protocol errors, 14 s
-bitstream, 000000000009.jpg, 640 x 640         29 candidates equal  4,015,681 clocks in work, 4,020,883 in all,  4.59 MB on the bus, 0 protocol errors, 143 s
-bitstream, 000000000025.jpg, 640 x 640         10 candidates equal  3,937,008 clocks in work, 3,941,484 in all,  4.25 MB on the bus, 0 protocol errors, 143 s
-bitstream, 000000000030.jpg, 640 x 640         13 candidates equal  3,941,196 clocks in work, 3,945,524 in all,  4.26 MB on the bus, 0 protocol errors, 146 s
-bitstream, 000000000034.jpg, 640 x 640         10 candidates equal  3,936,845 clocks in work, 3,940,979 in all,  4.25 MB on the bus, 0 protocol errors, 142 s
-bitstream, 000000000036.jpg, 640 x 640         17 candidates equal  3,947,042 clocks in work, 3,951,079 in all,  4.26 MB on the bus, 0 protocol errors, 146 s
-bitstream, 000000000042.jpg, 640 x 640         11 candidates equal  3,943,595 clocks in work, 3,947,544 in all,  4.26 MB on the bus, 0 protocol errors, 144 s
-bitstream, 000000000049.jpg, 640 x 640         39 candidates equal  4,082,254 clocks in work, 4,088,667 in all,  5.09 MB on the bus, 0 protocol errors, 155 s
-bitstream, 000000000061.jpg, 640 x 640          9 candidates equal  4,054,661 clocks in work, 4,060,892 in all,  5.08 MB on the bus, 0 protocol errors, 160 s
-13 results, 0 failures
+bitstream, smoke test of the board           9 of 9 steps
+bitstream, 128 x 128, prompt memory             9 candidates equal    282,105 clocks in work,   287,063 in all,  1.02 MB on the bus, 0 protocol errors, 12 s
+bitstream, after an error and a reset           9 candidates equal    282,105 clocks in work,   287,063 in all,  1.02 MB on the bus, 0 protocol errors, 14 s
+bitstream, 128 x 128, slow, irregular memory    9 candidates equal    488,570 clocks in work,   492,974 in all,  1.02 MB on the bus, 0 protocol errors, 23 s
+bitstream, after an error and a reset           9 candidates equal    488,633 clocks in work,   492,974 in all,  1.02 MB on the bus, 0 protocol errors, 16 s
+bitstream, 000000000009.jpg, 640 x 640         29 candidates equal  4,015,691 clocks in work, 4,021,033 in all,  4.59 MB on the bus, 0 protocol errors, 191 s
+bitstream, 000000000025.jpg, 640 x 640         10 candidates equal  3,937,018 clocks in work, 3,941,604 in all,  4.25 MB on the bus, 0 protocol errors, 193 s
+bitstream, 000000000030.jpg, 640 x 640         13 candidates equal  3,941,206 clocks in work, 3,945,644 in all,  4.26 MB on the bus, 0 protocol errors, 190 s
+bitstream, 000000000034.jpg, 640 x 640         10 candidates equal  3,936,855 clocks in work, 3,941,099 in all,  4.25 MB on the bus, 0 protocol errors, 199 s
+bitstream, 000000000036.jpg, 640 x 640         17 candidates equal  3,947,052 clocks in work, 3,951,199 in all,  4.26 MB on the bus, 0 protocol errors, 212 s
+bitstream, 000000000042.jpg, 640 x 640         11 candidates equal  3,943,605 clocks in work, 3,947,664 in all,  4.26 MB on the bus, 0 protocol errors, 177 s
+bitstream, 000000000049.jpg, 640 x 640         39 candidates equal  4,082,264 clocks in work, 4,088,847 in all,  5.09 MB on the bus, 0 protocol errors, 175 s
+bitstream, 000000000061.jpg, 640 x 640          9 candidates equal  4,054,671 clocks in work, 4,061,072 in all,  5.08 MB on the bus, 0 protocol errors, 166 s
+14 results, 0 failures

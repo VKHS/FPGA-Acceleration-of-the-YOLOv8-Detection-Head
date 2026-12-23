@@ -15,6 +15,7 @@ CONTROL = [("RS", 0, 1, "read-write", "run"), ("Reset", 2, 1, "read-write", "cle
 STATUS = [("Halted", 0, 1, "read-only", "not running"), ("Idle", 1, 1, "read-only", "the last transfer is complete"),
           ("DMAIntErr", 4, 1, "read-only", "packet longer than the buffer"), ("DMASlvErr", 5, 1, "read-only", "memory system: slave error"),
           ("DMADecErr", 6, 1, "read-only", "memory system: no such address")]
+SHAPE = [("RUN", 0, 12, "read-write", "words in a row, 0: no gaps"), ("SKIP", 16, 12, "read-write", "words to leave out after each run")]
 REGISTERS = [
     ("MM2S_DMACR", 0x00, "read-write", "memory to stream: control", CONTROL), ("MM2S_DMASR", 0x04, "read-only", "memory to stream: status", STATUS),
     ("MM2S_SA", 0x18, "read-write", "memory to stream: physical address", []),
@@ -25,6 +26,9 @@ REGISTERS = [
     ("IDENT", 0x60, "read-only", "0x59384844", []), ("CLOCKS", 0x64, "read-only", "clocks since the start", []),
     ("WORK", 0x68, "read-write", "clocks with a layer in work; a write clears it", []),
     ("STATE", 0x6C, "read-only", "phase of the accelerator, channels at work, FIFO levels", []), ("WAITING", 0x70, "read-only", "bytes still to hand over", []),
+    ("MM2S_SHAPE", 0x74, "read-write", "memory to stream: shape of the next transfer, used up by its start", SHAPE),
+    ("S2MM_SHAPE", 0x78, "read-write", "stream to memory: shape of the next transfer, used up by its start", SHAPE),
+    ("VERSION", 0x7C, "read-only", "2: transfers with a shape", []), ("SPARE", 0x80, "read-write", "keeps what is written, for tests of the bus", []),
 ]
 
 
@@ -76,7 +80,7 @@ def hwh(mhz=100.0, stamp=None):
     module = lambda name, vlnv, kind, *children, **more: tag("MODULE", dict(COREREVISION=1, FULLNAME=f"/{name}", HWVERSION=vlnv.split(":")[-1], INSTANCE=name, IPTYPE="PERIPHERAL",
         IS_ENABLE=1, MODCLASS="PERIPHERAL", MODTYPE=kind, VLNV=vlnv, **more), *children, indent=2)
     modules = [
-        module("dma", "vkhs:overlay:y8_dma:1.0", "y8_dma",
+        module("dma", "vkhs:overlay:y8_dma:2.0", "y8_dma",
                tag("ADDRESSBLOCKS", {}, tag("ADDRESSBLOCK", dict(ACCESS="read-write", INTERFACE="S_AXI", NAME="Reg", RANGE=DMA_RANGE, USAGE="register"), registers(5), indent=4), indent=3),
                parameters({"C_BASEADDR": f"0x{DMA_BASE:08X}", "C_HIGHADDR": f"0x{DMA_BASE + DMA_RANGE - 1:08X}", "LENGTH_WIDTH": 23, "BURST_WORDS": 16}, 3),
                tag("PORTS", {}, port("I", "clk", "ps_FCLK_CLK0", ("ps", "FCLK_CLK0"), kind="clk", CLKFREQUENCY=f"{real * 1e6:.0f}"),

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <!-- Written by overlay/hwh.py for the overlay that overlay/build.sh makes with Yosys and nextpnr. Vivado was not involved. -->
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sat Dec 19 02:50:42 2026" VIVADOVERSION="none">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec 23 10:21:32 2026" VIVADOVERSION="none">
   <SYSTEMINFO ARCH="zynq" BOARD="tul.com.tw:pynq-z2:part0:1.0" DEVICE="7z020" NAME="y8head" PACKAGE="clg400" SPEEDGRADE="-1"/>
   <EXTERNALPORTS>
     <PORT DIR="O" LEFT="3" NAME="led" RIGHT="0" SIGIS="undef" SIGNAME="dma_led">
@@ -11,7 +11,7 @@
   </EXTERNALPORTS>
   <EXTERNALINTERFACES/>
   <MODULES>
-    <MODULE COREREVISION="1" FULLNAME="/dma" HWVERSION="1.0" INSTANCE="dma" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="y8_dma" VLNV="vkhs:overlay:y8_dma:1.0">
+    <MODULE COREREVISION="1" FULLNAME="/dma" HWVERSION="2.0" INSTANCE="dma" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="y8_dma" VLNV="vkhs:overlay:y8_dma:2.0">
       <ADDRESSBLOCKS>
         <ADDRESSBLOCK ACCESS="read-write" INTERFACE="S_AXI" NAME="Reg" RANGE="65536" USAGE="register">
           <REGISTERS>
@@ -272,6 +272,84 @@
               <PROPERTY NAME="ADDRESS_OFFSET" VALUE="112"/>
               <PROPERTY NAME="SIZE" VALUE="32"/>
               <PROPERTY NAME="ACCESS" VALUE="read-only"/>
+              <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
+              <PROPERTY NAME="RESET_VALUE" VALUE="0"/>
+              <FIELDS/>
+            </REGISTER>
+            <REGISTER NAME="MM2S_SHAPE">
+              <PROPERTY NAME="DESCRIPTION" VALUE="memory to stream: shape of the next transfer, used up by its start"/>
+              <PROPERTY NAME="ADDRESS_OFFSET" VALUE="116"/>
+              <PROPERTY NAME="SIZE" VALUE="32"/>
+              <PROPERTY NAME="ACCESS" VALUE="read-write"/>
+              <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
+              <PROPERTY NAME="RESET_VALUE" VALUE="0"/>
+              <FIELDS>
+                <FIELD NAME="RUN">
+                  <PROPERTY NAME="DESCRIPTION" VALUE="words in a row, 0: no gaps"/>
+                  <PROPERTY NAME="ADDRESS_OFFSET" VALUE="0"/>
+                  <PROPERTY NAME="ACCESS" VALUE="read-write"/>
+                  <PROPERTY NAME="MODIFIED_READ_VALUES" VALUE=""/>
+                  <PROPERTY NAME="WRITE_CONSTRAINT" VALUE="0"/>
+                  <PROPERTY NAME="READ_ACTION" VALUE=""/>
+                  <PROPERTY NAME="BIT_OFFSET" VALUE="0"/>
+                  <PROPERTY NAME="BIT_WIDTH" VALUE="12"/>
+                </FIELD>
+                <FIELD NAME="SKIP">
+                  <PROPERTY NAME="DESCRIPTION" VALUE="words to leave out after each run"/>
+                  <PROPERTY NAME="ADDRESS_OFFSET" VALUE="16"/>
+                  <PROPERTY NAME="ACCESS" VALUE="read-write"/>
+                  <PROPERTY NAME="MODIFIED_READ_VALUES" VALUE=""/>
+                  <PROPERTY NAME="WRITE_CONSTRAINT" VALUE="0"/>
+                  <PROPERTY NAME="READ_ACTION" VALUE=""/>
+                  <PROPERTY NAME="BIT_OFFSET" VALUE="16"/>
+                  <PROPERTY NAME="BIT_WIDTH" VALUE="12"/>
+                </FIELD>
+              </FIELDS>
+            </REGISTER>
+            <REGISTER NAME="S2MM_SHAPE">
+              <PROPERTY NAME="DESCRIPTION" VALUE="stream to memory: shape of the next transfer, used up by its start"/>
+              <PROPERTY NAME="ADDRESS_OFFSET" VALUE="120"/>
+              <PROPERTY NAME="SIZE" VALUE="32"/>
+              <PROPERTY NAME="ACCESS" VALUE="read-write"/>
+              <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
+              <PROPERTY NAME="RESET_VALUE" VALUE="0"/>
+              <FIELDS>
+                <FIELD NAME="RUN">
+                  <PROPERTY NAME="DESCRIPTION" VALUE="words in a row, 0: no gaps"/>
+                  <PROPERTY NAME="ADDRESS_OFFSET" VALUE="0"/>
+                  <PROPERTY NAME="ACCESS" VALUE="read-write"/>
+                  <PROPERTY NAME="MODIFIED_READ_VALUES" VALUE=""/>
+                  <PROPERTY NAME="WRITE_CONSTRAINT" VALUE="0"/>
+                  <PROPERTY NAME="READ_ACTION" VALUE=""/>
+                  <PROPERTY NAME="BIT_OFFSET" VALUE="0"/>
+                  <PROPERTY NAME="BIT_WIDTH" VALUE="12"/>
+                </FIELD>
+                <FIELD NAME="SKIP">
+                  <PROPERTY NAME="DESCRIPTION" VALUE="words to leave out after each run"/>
+                  <PROPERTY NAME="ADDRESS_OFFSET" VALUE="16"/>
+                  <PROPERTY NAME="ACCESS" VALUE="read-write"/>
+                  <PROPERTY NAME="MODIFIED_READ_VALUES" VALUE=""/>
+                  <PROPERTY NAME="WRITE_CONSTRAINT" VALUE="0"/>
+                  <PROPERTY NAME="READ_ACTION" VALUE=""/>
+                  <PROPERTY NAME="BIT_OFFSET" VALUE="16"/>
+                  <PROPERTY NAME="BIT_WIDTH" VALUE="12"/>
+                </FIELD>
+              </FIELDS>
+            </REGISTER>
+            <REGISTER NAME="VERSION">
+              <PROPERTY NAME="DESCRIPTION" VALUE="2: transfers with a shape"/>
+              <PROPERTY NAME="ADDRESS_OFFSET" VALUE="124"/>
+              <PROPERTY NAME="SIZE" VALUE="32"/>
+              <PROPERTY NAME="ACCESS" VALUE="read-only"/>
+              <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
+              <PROPERTY NAME="RESET_VALUE" VALUE="0"/>
+              <FIELDS/>
+            </REGISTER>
+            <REGISTER NAME="SPARE">
+              <PROPERTY NAME="DESCRIPTION" VALUE="keeps what is written, for tests of the bus"/>
+              <PROPERTY NAME="ADDRESS_OFFSET" VALUE="128"/>
+              <PROPERTY NAME="SIZE" VALUE="32"/>
+              <PROPERTY NAME="ACCESS" VALUE="read-write"/>
               <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
               <PROPERTY NAME="RESET_VALUE" VALUE="0"/>
               <FIELDS/>

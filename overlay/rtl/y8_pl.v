@@ -26,14 +26,16 @@ module y8_pl (
     wire [63:0] f_data, g_data, s_data, m_data, w_data;
     wire        f_valid, f_ready, g_valid, g_ready, s_valid, s_ready, m_last, m_valid, m_ready, w_last, w_valid, w_ready, core_rst, error;
     wire [3:0]  state;
+    reg  [3:0]  seen;                       // the state as the DMA and the LEDs see it, one clock later: they sit at the other end
     wire [1:0]  busy;
+    always @(posedge clk) seen <= state;
     y8_dma u_dma (.clk(clk), .rst(rst), .we(we), .wa(wa), .wd(wd), .ra(ra), .rd(rd),
         .araddr(hp_araddr), .arlen(hp_arlen), .arvalid(hp_arvalid), .arready(hp_arready),
         .rdata(hp_rdata), .rresp(hp_rresp), .rvalid(hp_rvalid), .rready(hp_rready),
         .awaddr(hp_awaddr), .awlen(hp_awlen), .awvalid(hp_awvalid), .awready(hp_awready),
         .wdata(hp_wdata), .wlast(hp_wlast), .wvalid(hp_wvalid), .wready(hp_wready), .bresp(hp_bresp), .bvalid(hp_bvalid), .bready(hp_bready),
         .m_tdata(f_data), .m_tvalid(f_valid), .m_tready(f_ready), .s_tdata(w_data), .s_tlast(w_last), .s_tvalid(w_valid), .s_tready(w_ready),
-        .core_rst(core_rst), .core_state(state), .busy(busy), .error(error));
+        .core_rst(core_rst), .core_state(seen), .busy(busy), .error(error));
 
     // the accelerator sits away from the edge of the processing system: register slices on the way
     reg c_rst, d_rst;
@@ -48,7 +50,7 @@ module y8_pl (
     reg [26:0] beat;
     always @(posedge clk) begin
         beat <= rst ? 27'b0 : beat + 1'b1;
-        led  <= {error, |busy, state != 0, beat[26]};
+        led  <= {error, |busy, seen != 0, beat[26]};
     end
 endmodule
 

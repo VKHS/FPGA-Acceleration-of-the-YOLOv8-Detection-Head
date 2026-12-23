@@ -1,29 +1,30 @@
 {
  "run": "f125_s1",
- "mhz": 127.44,
- "lut": 8626,
+ "sources": "2ff8adeca6438785",
+ "mhz": 122.28,
+ "lut": 8735,
  "lut_halves": [
-  16419,
+  16613,
   106400
  ],
- "ff": 13387,
+ "ff": 13606,
  "ff_of": 106400,
- "carry4": 1185,
+ "carry4": 1197,
  "dsp": 148,
  "bram36": 79.0,
- "wires": 699295,
+ "wires": 701233,
  "iterations": 7,
- "features": 529933,
+ "features": 531195,
  "parts": {
   "DMA, registers": {
-   "lut": 1594,
-   "ff": 1229,
-   "carry4": 99,
+   "lut": 1791,
+   "ff": 1439,
+   "carry4": 109,
    "dsp": 0,
    "bram36": 0.0
   },
   "line buffer": {
-   "lut": 1574,
+   "lut": 1572,
    "ff": 1425,
    "carry4": 4,
    "dsp": 0,
@@ -37,7 +38,7 @@
    "bram36": 64.0
   },
   "multipliers, adder trees": {
-   "lut": 6343,
+   "lut": 6349,
    "ff": 2196,
    "carry4": 768,
    "dsp": 144,
@@ -53,14 +54,14 @@
   "class filter, box decoder": {
    "lut": 3605,
    "ff": 1435,
-   "carry4": 164,
+   "carry4": 165,
    "dsp": 0,
    "bram36": 1.0
   },
   "control, packets": {
-   "lut": 1993,
-   "ff": 4121,
-   "carry4": 135,
+   "lut": 1986,
+   "ff": 4130,
+   "carry4": 134,
    "dsp": 0,
    "bram36": 0.0
   }
