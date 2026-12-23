@@ -1,0 +1,14 @@
+ 1/13  ok    files      y8head.bit and y8head.hwh are the tested ones
+ 2/13  ok    bitstream  "Y8HD", version 2
+ 3/13  ok    clock      the counter follows the clock
+ 4/13  ok    registers  68 patterns written and read back
+ 5/13  ok    reset      both channels run, the accelerator waits
+ 6/13  ok    memory     0.03 MB from DRAM through the logic and back, 706 MB/s
+ 7/13  ok    strides    channels 24 to 39 of 1600 pixels into another map, its other channels untouched
+ 8/13  ok    one layer  eight 3 x 3 filters, 131,072 pixels equal to NumPy, 33,984 clocks
+ 9/13  ok    errors     a result that is too long is reported, a reset clears it, the next layer is right
+10/13  ok    head       1 photograph, 4 boxes as expected, 11.3 ms in the logic
+11/13  ok    network    1 photograph, 4 boxes as expected, 41.5 ms in the logic
+12/13  ok    processor  the same boxes, bit for bit, without the logic
+13/13  ok    endurance  the same frame once more, every candidate word equal
+13 steps passed, 0 failed -> pynq/files/smoke_report.md
