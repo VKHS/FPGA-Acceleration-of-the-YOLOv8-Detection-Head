@@ -1,0 +1,352 @@
+[
+ {
+  "file": "y8_dsp_pair",
+  "fault": "activations above 127 count as negative",
+  "found": "smoke",
+  "how": "memory: 3848 of 4096 words differ, 4096 have come",
+  "seconds": 33.8
+ },
+ {
+  "file": "y8_dsp_pair",
+  "fault": "the second slice takes its operand a clock early",
+  "found": "smoke",
+  "how": "memory: 4096 of 4096 words differ, 4096 have come",
+  "seconds": 37.7
+ },
+ {
+  "file": "y8_mac_array",
+  "fault": "the borrow between packed products is forgotten",
+  "found": "random",
+  "how": "109 of 100 random layers, first case 1 of seed 5: 1x1, 45 x 13, 511 -> 4 channels, views 64/65+1 -> 1/8+0",
+  "seconds": 53.5
+ },
+ {
+  "file": "y8_mac_array",
+  "fault": "a sign is not extended in the adder tree",
+  "found": "smoke",
+  "how": "one layer: wrong pixels: {'sharpen': 15434, 'horizontal': 16310, 'vertical': 16149, 'diagonal': 16355, 'Laplace': 15864, 'negative': 16384}",
+  "seconds": 42.8
+ },
+ {
+  "file": "y8_requant",
+  "fault": "rounding by a quarter instead of a half",
+  "found": "smoke",
+  "how": "one layer: wrong pixels: {'blur': 3721, 'horizontal': 1307, 'vertical': 1179, 'diagonal': 529, 'Laplace': 1564}",
+  "seconds": 34.9
+ },
+ {
+  "file": "y8_requant",
+  "fault": "no saturation in front of the table",
+  "found": "random",
+  "how": "120 of 100 random layers, first case 0 of seed 5: 1x1, 38 x 18, 1 -> 36 channels, views 1/1+0 -> 5/12+2",
+  "seconds": 34.2
+ },
+ {
+  "file": "y8_requant",
+  "fault": "10-bit logits saturate one step too low",
+  "found": "random",
+  "how": "a full candidate list",
+  "seconds": 49.2
+ },
+ {
+  "file": "y8_requant",
+  "fault": "table read one entry too far for odd indices",
+  "found": "smoke",
+  "how": "memory: 3690 of 4096 words differ, 4096 have come",
+  "seconds": 38.0
+ },
+ {
+  "file": "y8_linebuf",
+  "fault": "the border is zero instead of the zero point",
+  "found": "random",
+  "how": "53 of 100 random layers, first case 16 of seed 5: 3x3, 45 x 37, 5 -> 52 channels, views 1/3+0 -> 7/12+2",
+  "seconds": 53.5
+ },
+ {
+  "file": "y8_linebuf",
+  "fault": "the window is one row too low",
+  "found": "smoke",
+  "how": "one layer: wrong pixels: {'identity': 4024, 'blur': 5778, 'sharpen': 11477, 'horizontal': 8493, 'vertical': 2082, 'diagonal': 7170, 'Laplace': 11819, 'negative': 4024}",
+  "seconds": 35.4
+ },
+ {
+  "file": "y8_linebuf",
+  "fault": "1 x 1 layers read their input as a window",
+  "found": "smoke",
+  "how": "memory: 3072 of 4096 words differ, 4096 have come",
+  "seconds": 39.7
+ },
+ {
+  "file": "y8_weights",
+  "fault": "odd channels get their weights a clock early",
+  "found": "smoke",
+  "how": "memory: 4096 of 4096 words differ, 4096 have come",
+  "seconds": 41.2
+ },
+ {
+  "file": "y8_weights",
+  "fault": "the last beat of a weight address is dropped",
+  "found": "smoke",
+  "how": "strides: 1590 words differ",
+  "seconds": 27.4
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "accumulators are not cleared between pixels",
+  "found": "smoke",
+  "how": "memory: 4096 of 4096 words differ, 4096 have come",
+  "seconds": 42.4
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "a window starts before its last pixel has come",
+  "found": "smoke",
+  "how": "one layer: wrong pixels: {'blur': 1, 'horizontal': 1}",
+  "seconds": 39.0
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "a new pixel overwrites one that is still needed",
+  "found": "smoke",
+  "how": "one layer: wrong pixels: {'blur': 6354, 'sharpen': 10811, 'horizontal': 12483, 'vertical': 1817, 'diagonal': 11892, 'Laplace': 9266}",
+  "seconds": 38.7
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "stride 2 skips columns but no rows",
+  "found": "random",
+  "how": "RuntimeError: DMA error, status 0x10: packet longer than the buffer",
+  "seconds": 42.4
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "the right border is not recognised",
+  "found": "random",
+  "how": "52 of 100 random layers, first case 16 of seed 5: 3x3, 45 x 37, 5 -> 52 channels, views 1/3+0 -> 7/12+2",
+  "seconds": 53.7
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "no room is kept for results that are on their way",
+  "found": "smoke",
+  "how": "strides: 868 words differ",
+  "seconds": 38.5
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "wide 1 x 1 layers stop a step too early",
+  "found": "random",
+  "how": "1 of 100 random layers, first case 11 of seed 5: 1x1, 8 x 15, 367 -> 12 channels, views 46/52+0 -> 2/8+5",
+  "seconds": 53.3
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "half a word is lost if the output groups are odd in number",
+  "found": "random",
+  "how": "TimeoutError: the transfer did not end, status 0x0; Accelerator.status() tells more",
+  "seconds": 56.0
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "a compact map is unpacked with the wrong marks",
+  "found": "random",
+  "how": "TimeoutError: the transfer did not end, status 0x0; Accelerator.status() tells more",
+  "seconds": 54.1
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "the marks are read one row late",
+  "found": "random",
+  "how": "RuntimeError: DMA error, status 0x10: packet longer than the buffer",
+  "seconds": 50.0
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "the next layer does not wait for the marks",
+  "found": "random",
+  "how": "TimeoutError: the transfer did not end, status 0x0; Accelerator.status() tells more",
+  "seconds": 39.0
+ },
+ {
+  "file": "y8_head_core",
+  "fault": "the pause at the end of a layer is too short",
+  "found": "smoke",
+  "how": "memory: 3 of 4096 words differ, 4093 have come",
+  "seconds": 35.1
+ },
+ {
+  "file": "y8_class_filter",
+  "fault": "a score equal to the threshold passes",
+  "found": "random",
+  "how": "random head",
+  "seconds": 50.2
+ },
+ {
+  "file": "y8_class_filter",
+  "fault": "of two equal classes the later one wins",
+  "found": "random",
+  "how": "random head",
+  "seconds": 51.9
+ },
+ {
+  "file": "y8_class_filter",
+  "fault": "a full candidate list is not reported",
+  "found": "random",
+  "how": "5 of 100 random layers, first case 101 of seed 5: marked cells: 1892 of 43 x 44, channels [24, 16, 16, 12]",
+  "seconds": 54.1
+ },
+ {
+  "file": "y8_class_filter",
+  "fault": "a full candidate list is written over from the start",
+  "found": "random",
+  "how": "5 of 100 random layers, first case 101 of seed 5: marked cells: 1892 of 43 x 44, channels [24, 16, 16, 12]",
+  "seconds": 55.1
+ },
+ {
+  "file": "y8_marks",
+  "fault": "the marks of the scale before stay",
+  "found": "random",
+  "how": "RuntimeError: DMA error, status 0x10: packet longer than the buffer",
+  "seconds": 50.3
+ },
+ {
+  "file": "y8_marks",
+  "fault": "the row above a candidate is not marked",
+  "found": "random",
+  "how": "random head",
+  "seconds": 47.5
+ },
+ {
+  "file": "y8_marks",
+  "fault": "the left neighbour of a candidate is not marked",
+  "found": "random",
+  "how": "random head",
+  "seconds": 41.8
+ },
+ {
+  "file": "y8_marks",
+  "fault": "the row below a candidate is not marked",
+  "found": "random",
+  "how": "5 of 100 random layers, first case 101 of seed 5: marked cells: 1892 of 43 x 44, channels [24, 16, 16, 12]",
+  "seconds": 49.4
+ },
+ {
+  "file": "y8_box_decoder",
+  "fault": "far logits wrap around in the exponential table",
+  "found": "random",
+  "how": "random head",
+  "seconds": 35.0
+ },
+ {
+  "file": "y8_box_decoder",
+  "fault": "the quotient is cut off instead of rounded",
+  "found": "random",
+  "how": "random head",
+  "seconds": 29.2
+ },
+ {
+  "file": "y8_box_decoder",
+  "fault": "distances start at the edge of a cell, not at its centre",
+  "found": "random",
+  "how": "random head",
+  "seconds": 35.8
+ },
+ {
+  "file": "y8_box_decoder",
+  "fault": "the lower edge ignores the scale",
+  "found": "random",
+  "how": "random head",
+  "seconds": 24.3
+ },
+ {
+  "file": "y8_dma",
+  "fault": "reads ignore the gaps",
+  "found": "smoke",
+  "how": "strides: 3198 words differ",
+  "seconds": 26.6
+ },
+ {
+  "file": "y8_dma",
+  "fault": "writes ignore the gaps",
+  "found": "smoke",
+  "how": "strides: 5118 words differ",
+  "seconds": 19.6
+ },
+ {
+  "file": "y8_dma",
+  "fault": "a run is one word too long after the first",
+  "found": "smoke",
+  "how": "strides: 3195 words differ",
+  "seconds": 23.1
+ },
+ {
+  "file": "y8_dma",
+  "fault": "bursts run across the pages of the memory",
+  "found": "random",
+  "how": "2 of 100 random layers, first the bus protocol was violated",
+  "seconds": 35.6
+ },
+ {
+  "file": "y8_dma",
+  "fault": "requests without room for the answer",
+  "found": "smoke",
+  "how": "memory: TimeoutError: the transfer did not end, status 0x0; Accelerator.status() tells more",
+  "seconds": 30.3
+ },
+ {
+  "file": "y8_dma",
+  "fault": "a result that is too long is not reported",
+  "found": "smoke",
+  "how": "errors: a result that is too long was not noticed",
+  "seconds": 14.4
+ },
+ {
+  "file": "y8_dma",
+  "fault": "the end of a packet is taken one word early",
+  "found": "smoke",
+  "how": "strides: 1 words differ",
+  "seconds": 13.9
+ },
+ {
+  "file": "y8_dma",
+  "fault": "WLAST comes one word early",
+  "found": "random",
+  "how": "3 of 100 random layers, first the bus protocol was violated",
+  "seconds": 21.8
+ },
+ {
+  "file": "y8_dma",
+  "fault": "a reset does not wait for words that are under way",
+  "found": "random",
+  "how": "resets at random moments: the transfer did not end, status 0x0; Accelerator.status() tells more",
+  "seconds": 30.3
+ },
+ {
+  "file": "y8_dma",
+  "fault": "a reset lasts a single clock",
+  "found": "smoke",
+  "how": "errors: RuntimeError: DMA error, status 0x10: packet longer than the buffer",
+  "seconds": 15.3
+ },
+ {
+  "file": "y8_regs",
+  "fault": "read data are taken a clock too early",
+  "found": "smoke",
+  "how": "bitstream: the identification reads 0x00000002 and not 0x59384844",
+  "seconds": 13.2
+ },
+ {
+  "file": "y8_pl",
+  "fault": "a reset leaves words in the register slices",
+  "found": "smoke",
+  "how": "errors: the error is still there after a reset",
+  "seconds": 14.3
+ },
+ {
+  "file": "y8_pl",
+  "fault": "a register slice loses a word when it is stopped",
+  "found": "smoke",
+  "how": "strides: 2883 words differ",
+  "seconds": 14.1
+ }
+]

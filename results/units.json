@@ -1,0 +1,14 @@
+{
+ "y8_dsp_pair": {
+  "results": 33292804,
+  "equal": true
+ },
+ "y8_requant": {
+  "results": 17999976,
+  "equal": true
+ },
+ "y8_box_decoder": {
+  "results": 1024500,
+  "equal": true
+ }
+}
