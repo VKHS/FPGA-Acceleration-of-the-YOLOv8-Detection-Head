@@ -36,8 +36,8 @@ threshold on the logit (Section 1.2) needs only comparisons, and only the few su
 <!-- table:post -->
 | from logits to boxes, 8-bit version, one core | milliseconds |
 |---|---:|
-| every sigmoid, every softmax, then the threshold | 97.2 to 130.9 |
-| threshold on the logit, then 4 × 16 table lookups per survivor | 2.5 to 6.8 |
+| every sigmoid, every softmax, then the threshold | 97.3 to 131.3 |
+| threshold on the logit, then 4 × 16 table lookups per survivor | 2.6 to 7.3 |
 <!-- end -->
 
 ## 3.2 The inner loop, clock by clock
@@ -78,7 +78,8 @@ The times come from a model of the processor that executes the real machine code
 1. the ARM program runs in QEMU, an emulator that executes the instructions but knows nothing of time. A plugin of 100 lines
    ([`tbcount.c`](../ps/profile/tbcount.c)) counts how often each block of instructions runs and follows every memory access through a model of the
    two data caches;
-2. [`a9model.py`](../ps/profile/a9model.py) schedules every block on the pipeline of the Cortex-A9 with the timing tables of ARM's reference manual [5, 6];
+2. [`a9model.py`](../ps/profile/a9model.py) schedules every block on the pipeline of the Cortex-A9 with the timing tables of ARM's reference manual [5, 6].
+   QEMU also ends a block where a page of 4 KB ends; such pieces are joined first, or the cost of a loop would depend on where the linker has put it;
 3. cache misses are charged with latencies measured on Zynq-7000 boards. Two published measurements disagree by a factor of four, depending on how
    well the prefetcher does [8, 9]; both are used and give the range.
 
@@ -87,10 +88,10 @@ The times come from a model of the processor that executes the real machine code
 <!-- table:ps -->
 | version | MAC | memory | MAC per clock, one core | one core, s | two cores, s | frames per second |
 |---|---:|---:|---:|---:|---:|---:|
-| float32, 640 × 640 | 4,371 M | 23.0 MB | 1.03 | 7.62 to 11.18 | **3.97 to 5.82** | 0.2 to 0.3 |
-| int8, 640 × 640 | 4,371 M | 8.2 MB | 2.97 | 2.34 to 2.63 | **1.22 to 1.37** | 0.7 to 0.8 |
-| int8, 480 × 480 | 2,459 M | 6.0 MB | 2.93 | 1.33 to 1.50 | **0.69 to 0.78** | 1.3 to 1.4 |
-| int8, 320 × 320 | 1,093 M | 4.4 MB | 2.96 | 0.59 to 0.68 | **0.31 to 0.35** | 2.8 to 3.3 |
+| float32, 640 × 640 | 4,371 M | 23.0 MB | 1.03 | 7.63 to 11.20 | **3.97 to 5.83** | 0.2 to 0.3 |
+| int8, 640 × 640 | 4,371 M | 8.2 MB | 2.95 | 2.35 to 2.64 | **1.22 to 1.37** | 0.7 to 0.8 |
+| int8, 480 × 480 | 2,459 M | 6.0 MB | 2.92 | 1.34 to 1.51 | **0.70 to 0.79** | 1.3 to 1.4 |
+| int8, 320 × 320 | 1,093 M | 4.4 MB | 2.94 | 0.59 to 0.68 | **0.31 to 0.35** | 2.8 to 3.2 |
 <!-- end -->
 
 As a cross-check: TensorFlow Lite with 8-bit ResNet-18 on a PYNQ-Z1 is reported at 1.05 s with two threads for 1.8 GMAC [7]. Scaled to

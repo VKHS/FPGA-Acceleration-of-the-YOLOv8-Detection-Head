@@ -1,0 +1,4 @@
+int8     640: one core 2.35 to 2.64 s, two cores 1.22 to 1.37 s {'backbone': 0.942, 'neck': 0.482, 'head': 0.833, 'post': 0.001, 'post_naive': 0.086, 'between': 0.003, 'handoff': 0.001}
+float32  640: one core 7.63 to 11.20 s, two cores 3.97 to 5.83 s {'backbone': 2.851, 'neck': 1.415, 'head': 2.245, 'post': 0.007, 'post_naive': 0.091}
+int8     480: one core 1.34 to 1.51 s, two cores 0.70 to 0.79 s {'backbone': 0.536, 'neck': 0.275, 'head': 0.472, 'post': 0.001, 'post_naive': 0.049, 'between': 0.002, 'handoff': 0.0}
+int8     320: one core 0.59 to 0.68 s, two cores 0.31 to 0.35 s {'backbone': 0.236, 'neck': 0.121, 'head': 0.209, 'post': 0.0, 'post_naive': 0.022, 'between': 0.001, 'handoff': 0.0}

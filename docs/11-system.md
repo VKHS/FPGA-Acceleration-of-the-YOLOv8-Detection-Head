@@ -87,11 +87,11 @@ rate of the DDR3 memory.
 <!-- table:system -->
 | arrangement, 640 × 640 | processor, ms | logic, ms | frame latency, ms | faster by | frames per second, overlapped |
 |---|---:|---:|---:|---:|---:|
-| processor only | 1,219 to 1,371 |  | **1,219 to 1,371** | 1.0 × | 0.7 to 0.8 |
-| head in logic, all logits returned | 774 to 885 | 65.8 | **840 to 951** | 1.5 × | 1.1 to 1.3 |
-| gated head in logic, candidates returned | 772 to 878 | 40.1 | **812 to 918** | 1.5 × | 1.1 to 1.3 |
-| all convolutions in logic, all logits returned | 13 to 38 | 175.9 | **188 to 214** | 6.5 × | 5.7 |
-| all convolutions in logic, gated head | 10 to 31 | 150.2 | **160 to 181** | 7.6 × | 6.7 |
+| processor only | 1,225 to 1,378 |  | **1,225 to 1,378** | 1.0 × | 0.7 to 0.8 |
+| head in logic, all logits returned | 779 to 890 | 65.8 | **845 to 956** | 1.5 × | 1.1 to 1.3 |
+| gated head in logic, candidates returned | 776 to 883 | 40.1 | **816 to 923** | 1.5 × | 1.1 to 1.3 |
+| all convolutions in logic, all logits returned | 13 to 40 | 175.9 | **189 to 216** | 6.5 × | 5.7 |
+| all convolutions in logic, gated head | 10 to 33 | 150.2 | **161 to 183** | 7.6 × | 6.7 |
 <!-- end -->
 
 Processor times are those of the model in Section 3.4 (two cores for the network, one for what lies between the layers; low and high memory latency). Logic times are clock counts of the Verilog at 100 MHz, the clock of the file in
@@ -103,7 +103,7 @@ front of it the table has the counts of the overlay, which are 2 % above those o
 The head takes about 36 % of the time of the processor-only version. Even an infinitely fast accelerator for the head would speed the detector up by a factor of 1.6 at most. The gated head reaches
 almost all of this: what remains is the backbone and the neck.
 
-The same engine can compute those as well, without a change in its Verilog: all 63 convolutions of YOLOv8n run on it, and the six additions of the backbone too. The processor hands over the pixels and keeps three maxima and two upsamplings, 10 to 31 ms of
+The same engine can compute those as well, without a change in its Verilog: all 63 convolutions of YOLOv8n run on it, and the six additions of the backbone too. The processor hands over the pixels and keeps three maxima and two upsamplings, 10 to 33 ms of
 work. The frame becomes **seven to eight times** faster than on the processor alone.
 
 <p align="center"><img src="../figures/diagrams/frame.png" width="100%"></p>
@@ -151,9 +151,9 @@ With a DMA that has no shapes, such as AMD's in the block design for Vivado, the
 <!-- table:sizes -->
 | input | AP on COCO val2017, integer throughout | small objects | processor only, ms | head in logic, ms | all convolutions in logic, ms |
 |---|---:|---:|---:|---:|---:|
-| 640 × 640 | 36.1 | 17.4 | 1,219 to 1,371 | 812 to 918 | 160 to 181 |
-| 480 × 480 | 33.7 | 13.3 | 694 to 785 | 464 to 527 | 92 to 103 |
-| 320 × 320 | 27.6 | 6.2 | 308 to 353 | 205 to 236 | 43 to 48 |
+| 640 × 640 | 36.1 | 17.4 | 1,225 to 1,378 | 816 to 923 | 161 to 183 |
+| 480 × 480 | 33.7 | 13.3 | 698 to 789 | 466 to 530 | 92 to 104 |
+| 320 × 320 | 27.6 | 6.2 | 309 to 355 | 206 to 237 | 43 to 48 |
 <!-- end -->
 
 From 640 to 480 pixels the detector loses 2.4 points of AP and needs 57 % of the time. At 320 it needs a quarter of the time and loses 8.5 points; the AP of small objects falls to about a third. The hardware is the same in all

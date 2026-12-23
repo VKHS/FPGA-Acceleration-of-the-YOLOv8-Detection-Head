@@ -131,9 +131,9 @@ boxes_ps, *_ = det.processor_only(frame, conf=0.4)  # the same detector without 
 | head, clocks in the logic | `det.head.clocks`, a counter in the overlay | 3.9 to 4.3 million clocks, as in simulation |
 | all convolutions, clocks in the logic | the same with `logic="all"` | 14.9 to 15.3 million |
 | the same, as the processor sees them | `det.ms`, the entries that end in "PL" | the clocks, and the driver's register accesses and cache operations |
-| what lies between the layers | `det.ms["between them, PS"]`, `det.ms["pixels, PS"]` | Section 11.4: 10 to 31 ms together, without cache operations |
+| what lies between the layers | `det.ms["between them, PS"]`, `det.ms["pixels, PS"]` | Section 11.4: 10 to 33 ms together, without cache operations |
 | backbone and neck | `det.ms["backbone and neck, PS"]` | Section 3.4: 0.77 to 0.88 s |
-| processor-only frame | `det.processor_only` | 1.22 to 1.37 s |
+| processor-only frame | `det.processor_only` | 1.22 to 1.38 s |
 | transfer volume | sum of `det.head.trace` × 8 bytes | Section 11.3 |
 | accuracy | `pynq/run.py --dataset …` | the table in Section 12.6 |
 | power | a USB power meter between supply and board, idle and running | not modelled here |

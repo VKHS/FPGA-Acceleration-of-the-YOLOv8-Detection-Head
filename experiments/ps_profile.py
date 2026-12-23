@@ -10,6 +10,7 @@ Needs a qemu-arm built with --enable-plugins (QEMU_ARM) and the compiled plugin 
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -34,13 +35,15 @@ B = ROOT / "build" / "ps"
 
 
 def counted(exe, out, *args):
-    """Run an ARM program in QEMU with the plugin, which writes its counts to `out`."""
-    plugin = B / "libtbcount.so"
-    if not plugin.exists() or not os.environ.get("QEMU_ARM"):
+    """Run an ARM program of build/ps in QEMU with the plugin, which writes its counts to `out`. Arguments and environment lie on
+    the program's stack and move it, and with it the simulated cache lines: here they are the same in every folder and every shell."""
+    plugin, qemu = B / "libtbcount.so", shutil.which(os.environ.get("QEMU_ARM", ""))
+    if not plugin.exists() or not qemu:
         sys.exit(f"needed: {plugin}, and QEMU_ARM, a qemu-arm that was built with plugins. ps/README.md has the commands, under \"Profile\"")
-    r = subprocess.run([os.environ["QEMU_ARM"], "-cpu", "cortex-a9", "-plugin", f"{plugin},out={out},cache=1", str(exe), *map(str, args)], capture_output=True, text=True)
+    words = [a.name if isinstance(a, Path) else str(a) for a in (exe, *args)]
+    r = subprocess.run([os.path.abspath(qemu), "-cpu", "cortex-a9", "-plugin", f"{plugin},out={out},cache=1", *words], cwd=B, env={}, capture_output=True, text=True)
     if r.returncode:
-        sys.exit(f"{exe} {' '.join(map(str, args))} in QEMU: {(r.stderr or r.stdout)[-500:]}")
+        sys.exit(f"{' '.join(words)} in QEMU: {(r.stderr or r.stdout)[-500:]}")
 
 
 def run(*args):
@@ -101,7 +104,7 @@ if __name__ == "__main__":
         parts = {"backbone": t[0], "neck": t[1] - t[0], "head": t[2] - t[1], "post": seconds(fast) - start - t[2], "post_naive": seconds(slow) - start - t[2]}
         if kind == "int8":                                   # the three maps copied into the accelerator's buffers; all maps there
             parts["between"] = between(net, rgb)
-            parts["handoff"] = seconds(profile(kind, size, 1, "--skip-post", "--features", str(B / "features.bin"))) - start - t[1]
+            parts["handoff"] = seconds(profile(kind, size, 1, "--skip-post", "--features", B / "features.bin")) - start - t[1]
         macs = sum(r["macs"] for r in conv_table(size))
         tot = t[2] + parts["post"]
         rec = dict(arena_bytes=arena, data_bytes=blob, macs=macs, clocks=runs[2]["clocks"], instructions=runs[2]["instructions"],

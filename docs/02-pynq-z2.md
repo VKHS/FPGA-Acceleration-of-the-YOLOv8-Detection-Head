@@ -56,8 +56,8 @@ only at the start of a layer. This holds for the whole head. With weights and in
 <!-- table:budget -->
 | one frame, 640 × 640 | two Cortex-A9 cores (model) | accelerator of Chapter 6, 125 MHz |
 |---|---:|---:|
-| the head, 1,811 M MAC | 447 to 495 ms | 52.6 ms |
-| all 63 convolutions, 4,371 M MAC | 1,219 to 1,371 ms | 136 ms |
+| the head, 1,811 M MAC | 449 to 497 ms | 52.6 ms |
+| all 63 convolutions, 4,371 M MAC | 1,225 to 1,378 ms | 136 ms |
 <!-- end -->
 
 ## 2.3 What the numbers decide

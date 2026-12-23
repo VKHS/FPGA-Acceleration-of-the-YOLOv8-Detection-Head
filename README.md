@@ -68,14 +68,14 @@ Accuracy of the integer detector, dataset by dataset:
 |---|---|---|
 | **accuracy** of the integer head, COCO val2017 | 36.64 AP, floating point 36.71 | evaluated |
 | the same with integer backbone and neck | 36.13 AP | evaluated |
-| **head on two Cortex-A9 cores** | 447 to 495 ms | ARM code, processor model |
+| **head on two Cortex-A9 cores** | 449 to 497 ms | ARM code, processor model |
 | **head in logic**, every cell | 52.6 ms | RTL simulation, 125 MHz |
 | **head in logic**, boxes only at candidates | 32.1 ms on average over COCO val2017 | RTL clock model, 125 MHz |
 | **head in logic**, the supplied `y8head.bit` | 40 ms on average over COCO8 | simulation of its gates, 100 MHz |
 | **all 63 convolutions in logic**, the supplied `y8head.bit` | 151 ms | simulation of its gates, 100 MHz |
-| complete frame: processor only | 1,219 to 1,371 ms | model |
-| complete frame: head in logic | 812 to 918 ms | model + RTL, 100 MHz |
-| complete frame: all convolutions in logic | 160 to 181 ms | model + RTL, 100 MHz |
+| complete frame: processor only | 1,225 to 1,378 ms | model |
+| complete frame: head in logic | 816 to 923 ms | model + RTL, 100 MHz |
+| complete frame: all convolutions in logic | 161 to 183 ms | model + RTL, 100 MHz |
 | resources of the XC7Z020 | 8,970 LUT (17 %), 148 DSP (67 %), 79 BRAM36 (56 %) | synthesis |
 | clock | 126 to 135 MHz; the supplied file runs at 100 MHz | place and route, three seeds |
 <!-- end -->

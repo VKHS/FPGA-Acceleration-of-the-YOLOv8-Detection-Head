@@ -5,7 +5,8 @@ Model: two instructions decoded per clock; one NEON/VFP instruction issued per c
 clock; integer instructions run ahead of a waiting NEON queue. Issue cycles, operand and result cycles of the NEON and
 VFP instructions are those of the Cortex-A9 NEON MPE Technical Reference Manual (ARM DDI 0409, tables 3-2 to 3-9).
 A consumer may issue when  t >= t_producer + result - source + 1;  an accumulator fed by a multiply is forwarded.
-Every block is scheduled in steady state: several copies back to back, the growth per copy is its cost.
+Every block is scheduled in steady state: several copies back to back, the growth per copy is its cost. QEMU also ends a block
+where a page of 4 KB ends. Such pieces are joined first, or the cost of a loop would depend on where the linker has put it.
 """
 from __future__ import annotations
 
@@ -181,15 +182,31 @@ def read_disassembly(path):
     return code, names
 
 
+def join(blocks, code):
+    """Puts blocks together that were cut by the end of a page and not by a branch. blocks: {(address, instructions): executions}"""
+    blocks = defaultdict(int, blocks)
+    for pc, n in sorted(blocks, reverse=True):                      # from behind: the rest of a block is complete when its turn comes
+        end = pc + 4 * n
+        rest = max((k for k in blocks if k[0] == end), key=blocks.get, default=None) if end % 4096 == 0 else None
+        if rest is None or decode(code.get(end - 4, "nop"))[0] == "branch":
+            continue
+        both = min(blocks[pc, n], blocks[rest])
+        blocks[pc, n] -= both
+        blocks[rest] -= both
+        blocks[pc, n + rest[1]] += both
+    return {k: v for k, v in blocks.items() if v}
+
+
 def analyse(profile, code, names, cache={}):
     """Totals of one run: clocks of the pipeline model, instructions, NEON instructions, per function, cache line."""
-    clocks, insns, neon, per, mem = 0.0, 0, 0, defaultdict(float), {}
+    clocks, insns, neon, per, mem, blocks = 0.0, 0, 0, defaultdict(float), {}, defaultdict(int)
     for line in open(profile):
         f = line.split()
         if f[0] == "M":
             mem = {f[i]: int(f[i + 1]) for i in range(1, len(f), 2)}
-            continue
-        pc, n, count = int(f[1], 16), int(f[2]), int(f[3])
+        else:
+            blocks[int(f[1], 16), int(f[2])] += int(f[3])
+    for (pc, n), count in join(blocks, code).items():
         key = (pc, n)
         if key not in cache:
             block = tuple(code.get(pc + 4 * i, "nop") for i in range(n))
